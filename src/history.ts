@@ -74,6 +74,25 @@ export function mountHistory() {
 	lines.tabIndex = 0;
 	lines.setAttribute('role', 'region');
 	lines.ariaLabel = 'Story';
+	lines.setAttribute('aria-controls', panel.id);
+	lines.setAttribute(
+		'aria-description',
+		'Press Enter to toggle the message log.',
+	);
+	lines.addEventListener('click', () => {
+		// Dragging across a message to copy it should leave the log alone.
+		const selection = window.getSelection();
+		if (
+			selection &&
+			!selection.isCollapsed &&
+			lines.contains(selection.anchorNode)
+		)
+			return;
+		toggle.click();
+	});
+	lines.addEventListener('keydown', (event) => {
+		if (event.key === 'Enter' && !event.repeat) toggle.click();
+	});
 	const previousMessages = board.querySelector('.consoleOld')!;
 	const latest = board.querySelector('.console')!;
 	const clock = document.getElementById('readoutClock')!;
