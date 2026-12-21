@@ -6,6 +6,7 @@ for (const file of [
 	'mobile-title.png',
 	'test.mp3',
 	'styles',
+	'patchnotes.html',
 	'patch1notes.html',
 	'patch2notes.html',
 ])

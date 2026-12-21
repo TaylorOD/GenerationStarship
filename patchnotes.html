@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Patch notes | Universal Paperclips</title>
+		<style>
+			:root {
+				color-scheme: dark;
+				font:
+					100%/1.6 system-ui,
+					sans-serif;
+				background: #10191e;
+				color: #f5f9fa;
+			}
+			body {
+				max-width: 44rem;
+				margin: auto;
+				padding: clamp(1rem, 5vw, 3rem);
+			}
+			a {
+				color: #92efd0;
+				text-underline-offset: 0.2em;
+			}
+			a:focus-visible {
+				outline: 3px solid currentColor;
+				outline-offset: 4px;
+			}
+			nav {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1.25rem;
+				justify-content: space-between;
+			}
+			nav a {
+				display: inline-flex;
+				align-items: center;
+				min-height: 44px;
+			}
+			header {
+				margin: 2rem 0;
+			}
+			h1,
+			h2,
+			h3 {
+				line-height: 1.25;
+				margin: 0.35em 0;
+			}
+			h1 {
+				font-size: clamp(2rem, 6vw, 3rem);
+			}
+			h3 {
+				margin-top: 1.5rem;
+				color: #92efd0;
+			}
+			section {
+				border-top: 1px solid #50636b;
+				padding: 1.5rem 0;
+			}
+			time,
+			header p {
+				color: #bfd0d6;
+				font: 600 0.9rem/1.5 monospace;
+			}
+			ul {
+				padding-left: 1.2em;
+			}
+			li {
+				margin: 0.6em 0;
+			}
+			li::marker {
+				color: #92efd0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav aria-label="Game links">
+			<a href="./">Play Universal Paperclips</a
+			><a href="https://github.com/TaylorOD/UniversalPaperclips">Source code</a>
+		</nav>
+		<main>
+			<header>
+				<p>Universal Paperclips</p>
+				<h1>Patch notes</h1>
+				<a href="#current">My patch</a> &nbsp;
+				<a href="#unofficial">RandomDude4</a> &nbsp;
+				<a href="#original">Frank Lantz</a>
+			</header>
+			<section id="current">
+				<time datetime="2026-12-20">December 20, 2026</time>
+				<h2>Mobile and the code cleanup</h2>
+				<p>
+					I wanted to make Paperclips easier to play on my phone and easier to
+					work on. I kept the original prices, timing, projects and endings.
+				</p>
+				<h3>Playing on a phone</h3>
+				<ul>
+					<li>
+						Added Mobile alongside Classic, Paper and High contrast. Classic
+						keeps the dark look of RandomDude4’s patch.
+					</li>
+					<li>
+						Kept the message board at the top. Open Log to read up to 500
+						messages from this session. The list stays still while you read.
+						Reopen it to catch up.
+					</li>
+					<li>
+						Added Home, Lab, Projects and Systems. Each section remembers where
+						you were scrolling. The buttons stay in place as you unlock new
+						ones.
+					</li>
+					<li>
+						Moved the Make Paperclip button within thumb’s reach. Moved
+						navigation to the side in landscape and used the extra width on
+						tablets for a second column.
+					</li>
+					<li>
+						Made the default text a little smaller. You can increase it to 125%,
+						150% or 200% on the title screen.
+					</li>
+					<li>
+						Kept small totals exact and shortened large ones. The label above
+						the story shows the current stage. The accent color changes with it.
+					</li>
+					<li>
+						Aligned prices, quantities and units with their buttons. Available
+						actions have a brighter fill and solid border. Unavailable ones have
+						a dark fill and dashed border.
+					</li>
+				</ul>
+				<h3>Later in the game</h3>
+				<ul>
+					<li>
+						Gave projects their own cards with the cost and description
+						together.
+					</li>
+					<li>
+						Reworked investments, tournament results and the payoff grid for
+						smaller screens.
+					</li>
+					<li>
+						Grouped factory, drone and power controls. Made bulk purchase labels
+						match the quantities on the buttons.
+					</li>
+					<li>
+						Resized the battle view. Centered all eight probe values between
+						their arrows and moved the explanations below.
+					</li>
+				</ul>
+				<h3>Accessibility</h3>
+				<ul>
+					<li>
+						Added keyboard shortcuts to reach navigation and close the Log. Made
+						focus easier to see and added a button for the tournament grid.
+					</li>
+					<li>
+						Added control names and descriptions for screen readers. Story
+						announcements use whole messages and leave out the ticking clock.
+					</li>
+					<li>
+						Improved contrast, supported forced colors and reduced flashing.
+						Open Log in Mobile to mute music or reduce motion.
+					</li>
+				</ul>
+				<h3>Saves</h3>
+				<p>
+					Older compatible saves still load. The game checks each save, keeps a
+					backup and tries the previous copy if the latest one is damaged. If it
+					cannot read any copy, it pauses autosave for that slot. Incompatible
+					saves stay separate.
+				</p>
+				<h3>Code and tests</h3>
+				<ul>
+					<li>
+						Moved the game to TypeScript. Split shared state into nine groups,
+						cleaned up names, removed unused code and put the 96 projects in a
+						catalog.
+					</li>
+					<li>
+						Centralized the timers. The simulation can run without a browser.
+						The browser reads inputs before a turn and paints the results
+						afterward. Themes share controls and project cards.
+					</li>
+					<li>
+						Added tests for formulas, upgrades, saves and comparisons with the
+						earlier patches. Separate simulations can play through all three
+						endings.
+					</li>
+					<li>
+						Added automated formatting, lint, accessibility and memory checks.
+						Chromium, Firefox and WebKit check all four themes against saved
+						screenshots on Windows and Linux.
+					</li>
+				</ul>
+			</section>
+			<section>
+				<time datetime="2024-01-19">January 19, 2024</time>
+				<h2>First cleanup</h2>
+				<p>
+					I started by formatting the source, fixing spelling and cleaning up
+					the shared variables and main loop.
+				</p>
+			</section>
+			<section id="unofficial">
+				<time datetime="2023-07-23">July 23, 2023</time>
+				<h2>RandomDude4’s patch 2.1.1</h2>
+				<p>
+					Improved the layout on small screens, made the HTML easier to read and
+					fixed a few display issues.
+				</p>
+			</section>
+			<section>
+				<time datetime="2023-07-21">July 21, 2023</time>
+				<h2>RandomDude4’s patch 2.1.0</h2>
+				<ul>
+					<li>
+						Added dark mode, adjusted fonts, inverted the quantum chip colors
+						and gave the console more lines.
+					</li>
+					<li>
+						Added a game clock and showed hundredths of a second in timing
+						messages. The clock waits for the first action. Selecting it opens
+						reset options for the current universe and prestige.
+					</li>
+					<li>
+						Added support for mobile browsers, fixed visual bugs and removed
+						ads, mobile app links and analytics.
+					</li>
+				</ul>
+				<a href="https://github.com/RandomDude4/UniversalPaperclips"
+					>RandomDude4’s unofficial patch</a
+				>
+			</section>
+			<section id="original">
+				<h2>Frank Lantz’s original patches</h2>
+				<p>The original notes include spoilers.</p>
+				<ul>
+					<li>
+						<a href="patch2notes.html">Patch 2</a> covers performance, strategy
+						and Yomi.
+					</li>
+					<li>
+						<a href="patch1notes.html">Patch 1</a> covers endings, factories,
+						swarm controls, energy and other fixes.
+					</li>
+				</ul>
+				<a href="https://www.decisionproblem.com/paperclips/"
+					>Play the original game</a
+				>
+			</section>
+		</main>
+	</body>
+</html>
