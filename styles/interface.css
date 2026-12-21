@@ -846,3 +846,60 @@ body :focus-visible {
 	visibility: hidden !important;
 	opacity: 0 !important;
 }
+
+/* Center labels, units and counts on the same line as their button. */
+:root[data-theme='mobile'] :is(.engineText6, .engineText7, .engineText10),
+:root[data-theme='mobile'] .button2 {
+	vertical-align: middle;
+}
+:root[data-theme='mobile'] :is(.engineText6, .engineText7, .engineText10) {
+	line-height: 1.4;
+}
+:root[data-theme='mobile'] .button2 {
+	margin-block: 0.35rem;
+}
+:root[data-theme='mobile'] :is(#processorDisplay, #memoryDisplay) {
+	height: auto;
+}
+@media (max-width: 930px), (pointer: coarse) {
+	:is(.engineText6, .engineText7, .engineText10) {
+		vertical-align: middle;
+		line-height: 1.4;
+	}
+}
+
+:root[data-theme='mobile'] #page #containerColumns .purchaseRow {
+	display: inline-flex;
+	width: 100%;
+	align-items: center;
+	gap: 0.6rem;
+	vertical-align: middle;
+}
+:root[data-theme='mobile'] #page #containerColumns .purchaseRow .purchaseCount {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+:root[data-theme='mobile'] #page #containerColumns .purchaseRow .button2 {
+	flex: 0 1 auto;
+	min-width: 44px;
+	max-width: 60%;
+	width: auto;
+	margin-inline: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+:root[data-theme='mobile']
+	#containerColumns
+	:is(#memoryDisplay, #processorDisplay) {
+	display: block;
+}
+:root[data-theme='mobile'] :is(#memoryDisplay, #processorDisplay) + br {
+	display: none;
+}
+:root[data-theme='mobile']
+	#containerColumns
+	:is(#memoryDisplay, #processorDisplay)
+	.purchaseRow
+	.button2 {
+	width: 7rem;
+}

@@ -83,15 +83,21 @@
 						<br />
 						<div id="factoryDiv" style="display: none">
 							<p class="engineText5">
-								<button
-									class="button2"
-									id="btnMakeFactory"
-									data-action="makeFactory"
-									disabled=""
+								<span class="purchaseRow"
+									><button
+										class="button2"
+										id="btnMakeFactory"
+										data-action="makeFactory"
+										disabled=""
+									>
+										Clip Factory
+									</button>
+									<span class="purchaseCount"
+										><span class="engineText6" id="factoryLevelDisplay"
+											>0</span
+										></span
+									></span
 								>
-									Clip Factory
-								</button>
-								<span class="engineText6" id="factoryLevelDisplay">0</span>
 							</p>
 							<div class="toolTip3">
 								<span id="factoryRebootToolTip" class="toolTipText3"
@@ -139,14 +145,20 @@
 						<br />
 						<div id="harvesterDiv" style="display: none">
 							<p class="engineText5">
-								<button
-									class="button2"
-									id="btnMakeHarvester"
-									data-action="makeHarvester1"
+								<span class="purchaseRow"
+									><button
+										class="button2"
+										id="btnMakeHarvester"
+										data-action="makeHarvester1"
+									>
+										&nbsp; Harvester Drone &nbsp;
+									</button>
+									<span class="purchaseCount"
+										><span class="engineText6" id="harvesterLevelDisplay"
+											>0</span
+										></span
+									></span
 								>
-									&nbsp; Harvester Drone &nbsp;
-								</button>
-								<span class="engineText6" id="harvesterLevelDisplay">0</span>
 							</p>
 							<div id="harvesterMultiButtons">
 								<p class="engineText5">
@@ -194,14 +206,20 @@
 						</div>
 						<div id="wireDroneDiv" style="display: none">
 							<p class="engineText5">
-								<button
-									class="button2"
-									id="btnMakeWireDrone"
-									data-action="makeWireDrone1"
+								<span class="purchaseRow"
+									><button
+										class="button2"
+										id="btnMakeWireDrone"
+										data-action="makeWireDrone1"
+									>
+										&nbsp; &nbsp; &nbsp; Wire Drone &nbsp; &nbsp;
+									</button>
+									<span class="purchaseCount"
+										><span class="engineText6" id="wireDroneLevelDisplay"
+											>0</span
+										></span
+									></span
 								>
-									&nbsp; &nbsp; &nbsp; Wire Drone &nbsp; &nbsp;
-								</button>
-								<span class="engineText6" id="wireDroneLevelDisplay">0</span>
 							</p>
 							<div id="wireDroneMultiButtons">
 								<p class="engineText5">
@@ -313,16 +331,20 @@
 						Price per Clip: $ <span id="margin">0.25</span><br />
 						Public Demand: <span id="demand">32</span>%<br />
 						<br />
-						<button
-							class="button2"
-							id="btnExpandMarketing"
-							data-action="buyAds"
-							disabled=""
-						>
-							Marketing
-						</button>
-						<span class="engineText6"> Level: </span
-						><span class="engineText6" id="marketingLvl">1</span><br />
+						<span class="purchaseRow"
+							><button
+								class="button2"
+								id="btnExpandMarketing"
+								data-action="buyAds"
+								disabled=""
+							>
+								Marketing
+							</button>
+							<span class="purchaseCount"
+								><span class="engineText6"> Level: </span
+								><span class="engineText6" id="marketingLvl">1</span></span
+							></span
+						><br />
 						Cost: $ <span id="adCost">100.00</span><br />
 						<br />
 					</div>
@@ -332,53 +354,75 @@
 						Clips per Second: <span id="clipmakerRate">0</span><br />
 						<br />
 						<div id="wireBuyerDiv" style="display: none">
-							<button
-								class="button2"
-								id="btnToggleWireBuyer"
-								data-action="toggleWireBuyer"
+							<span class="purchaseRow"
+								><button
+									class="button2"
+									id="btnToggleWireBuyer"
+									data-action="toggleWireBuyer"
+								>
+									WireBuyer
+								</button>
+								<span class="purchaseCount"
+									><span class="engineText6" id="wireBuyerStatus"
+										>ON</span
+									></span
+								></span
 							>
-								WireBuyer
-							</button>
-							<span class="engineText6" id="wireBuyerStatus">ON</span>
 						</div>
-						<button
-							class="button2"
-							id="btnBuyWire"
-							data-action="buyWire"
-							disabled=""
-						>
-							Wire
-						</button>
-						<span class="engineText6" id="wire">1,000</span
-						><span class="engineText6"> inches</span><br />
+						<span class="purchaseRow"
+							><button
+								class="button2"
+								id="btnBuyWire"
+								data-action="buyWire"
+								disabled=""
+							>
+								Wire
+							</button>
+							<span class="purchaseCount"
+								><span class="engineText6" id="wire">1,000</span
+								><span class="engineText6"> inches</span></span
+							></span
+						><br />
 						Cost: $ <span id="wireCost">16</span><br />
 						<br />
 						<div id="autoClipperDiv" style="display: none">
 							<p class="engineText5">
-								<button
-									class="button2"
-									id="btnMakeClipper"
-									data-action="makeClipper"
-									disabled=""
+								<span class="purchaseRow"
+									><button
+										class="button2"
+										id="btnMakeClipper"
+										data-action="makeClipper"
+										disabled=""
+									>
+										AutoClippers
+									</button>
+									<span class="purchaseCount"
+										><span class="engineText6" id="clipmakerLevel2"
+											>0</span
+										></span
+									></span
 								>
-									AutoClippers
-								</button>
-								<span class="engineText6" id="clipmakerLevel2">0</span>
 							</p>
 							Cost: $ <span id="clipperCost">5.00</span><br />
 							<br />
 						</div>
 						<div id="megaClipperDiv" style="display: none">
 							<p class="engineText5">
-								<button
-									class="button2"
-									id="btnMakeMegaClipper"
-									data-action="makeMegaClipper"
-									disabled=""
+								<span class="purchaseRow"
+									><button
+										class="button2"
+										id="btnMakeMegaClipper"
+										data-action="makeMegaClipper"
+										disabled=""
+									>
+										MegaClippers
+									</button>
+									<span class="purchaseCount"
+										><span class="engineText6" id="megaClipperLevel"
+											>0</span
+										></span
+									></span
 								>
-									MegaClippers
-								</button>
-								<span class="engineText6" id="megaClipperLevel">0</span>
 							</p>
 							Cost: $ <span id="megaClipperCost">500</span><br />
 						</div>
@@ -401,27 +445,35 @@
 							Swarm Gifts: <span id="swarmGifts">0</span><br />
 						</div>
 						<div id="processorDisplay">
-							<button
-								class="button2"
-								id="btnAddProc"
-								data-action="addProc"
-								disabled=""
+							<span class="purchaseRow"
+								><button
+									class="button2"
+									id="btnAddProc"
+									data-action="addProc"
+									disabled=""
+								>
+									Processors
+								</button>
+								<span class="purchaseCount"
+									><span class="engineText10" id="processors">1</span></span
+								></span
 							>
-								Processors
-							</button>
-							<span class="engineText10" id="processors">1</span>
 						</div>
 						<br />
 						<div id="memoryDisplay">
-							<button
-								class="button2"
-								id="btnAddMem"
-								data-action="addMem"
-								disabled=""
+							<span class="purchaseRow"
+								><button
+									class="button2"
+									id="btnAddMem"
+									data-action="addMem"
+									disabled=""
+								>
+									&nbsp; Memory &nbsp;
+								</button>
+								<span class="purchaseCount"
+									><span class="engineText10" id="memory">1</span></span
+								></span
 							>
-								&nbsp; Memory &nbsp;
-							</button>
-							<span class="engineText10" id="memory">1</span>
 						</div>
 						<br />
 						<br />
@@ -771,10 +823,18 @@
 						<br />
 						Production: <span id="powerProductionRate">0</span> MWs<br />
 						<p class="engineText5">
-							<button class="button2" id="btnMakeFarm" data-action="makeFarm1">
-								Solar Farm
-							</button>
-							<span class="engineText6" id="farmLevel">0</span>
+							<span class="purchaseRow"
+								><button
+									class="button2"
+									id="btnMakeFarm"
+									data-action="makeFarm1"
+								>
+									Solar Farm
+								</button>
+								<span class="purchaseCount"
+									><span class="engineText6" id="farmLevel">0</span></span
+								></span
+							>
 						</p>
 						<div id="farmMultiButtons">
 							<p class="engineText5">
@@ -812,14 +872,18 @@
 						Storage: <span id="storedPower">0</span> /
 						<span id="maxStorage">0</span> MW-seconds<br />
 						<p class="engineText5">
-							<button
-								class="button2"
-								id="btnMakeBattery"
-								data-action="makeBattery1"
+							<span class="purchaseRow"
+								><button
+									class="button2"
+									id="btnMakeBattery"
+									data-action="makeBattery1"
+								>
+									Battery Tower
+								</button>
+								<span class="purchaseCount"
+									><span class="engineText6" id="batteryLevel">0</span></span
+								></span
 							>
-								Battery Tower
-							</button>
-							<span class="engineText6" id="batteryLevel">0</span>
 						</p>
 						<div id="batteryMultiButtons">
 							<p class="engineText5">
