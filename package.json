@@ -1,0 +1,21 @@
+{
+	"name": "paperclips-cleanup",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test tests/*.test.js",
+		"lint": "eslint src tests",
+		"format": "prettier --write src tests",
+		"check": "npm run lint && prettier --check src tests && npm test"
+	},
+	"prettier": {
+		"useTabs": true,
+		"singleQuote": true
+	},
+	"devDependencies": {
+		"eslint": "^10.17.0",
+		"globals": "^17.15.0",
+		"playwright": "^1.66.1",
+		"prettier": "^3.10.3"
+	}
+}

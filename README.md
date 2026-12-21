@@ -1,11 +1,38 @@
-# Universal Paperclip Unofficial Patch
+# Universal Paperclips cleanup
 
-Speedrunning and dark mode patch by RandomDude based on Patch 2 of Universal Paperclip.
-The game mechanics/logic has not been changed in order to keep timing compatible with the original version.
+I started with [RandomDude4's unofficial patch](https://github.com/RandomDude4/UniversalPaperclips) of [Universal Paperclips by Frank Lantz](https://www.decisionproblem.com/paperclips/). I wanted to keep the dark mode, the speedrun clock and the game itself the same while making the code easier to read.
 
-**You can play this version of the game directly on: <https://randomdude4.github.io/UniversalPaperclips/>**
+This picks up at [7ee595fd](https://github.com/TaylorOD/GenerationStarship/commit/7ee595fdf0be4787d0037f3611620fd1f12432e2), my last cleanup before Generation Starship.
 
-All credit to the original creator Frank Lantz, source code and original game from ht<span>tps://decisionproblem.com/paperclips/
+## Run it
+
+Run `npx http-server . -a 127.0.0.1 -p 8080` from the repo and open [the title screen](http://127.0.0.1:8080/). Click the box to start. The browser loads the JavaScript modules directly so there is no build step. Opening the HTML file directly can block the imports.
+
+The game saves in your browser every five seconds. Stick with the same browser, host and port to keep using that save. Other games on the same origin can share those storage keys.
+
+## Where things live
+
+| File | What it does |
+| --- | --- |
+| [src/main.js](src/main.js) | Starts each part of the game in order |
+| [src/loop.js](src/loop.js) | Runs the main game every 10 ms and sales and saves every 100 ms |
+| [src/defaults.js](src/defaults.js) | Sets up the starting values in shared state |
+| [src/actions.js](src/actions.js) | Connects the buttons in index2.html to game functions |
+| [src/controls.js](src/controls.js) | Shows and enables controls as you progress |
+| [src/projects.js](src/projects.js) | Registers projects and handles the project list |
+| [src/storage.js](src/storage.js) | Reads and writes the original save format |
+| [tests/paperclips.test.js](tests/paperclips.test.js) | Runs both versions side by side in a browser |
+
+For example, start with [wire.js](src/wire.js) for wire prices or [probes.js](src/probes.js) for exploration. Project definitions start in [projects-early.js](src/projects-early.js). The order of the five project files in main.js matters because saves store project flags and uses by position.
+
+## Check changes
+
+Use Node 22.13 or newer and a clone that includes the history back to `7ee595fd`. Run `npm ci` and then `npm run check`. Windows uses Chrome by default. On other systems run `npx playwright install chromium` first. Set `CHROME_CHANNEL=chrome` to use installed Chrome instead.
+
+The tests run the old code from Git and the current files with the same clock and random numbers. They compare saves, project order, unlocks, buttons, text and screenshots. Later stages use preset game states so the tests can cover battles and the credits in a few seconds.
+
+## Original patch notes
+
 
 ## 2023-07-23, Patch v2.1.1
 

@@ -1,0 +1,274 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const revision = '7ee595fdf0be4787d0037f3611620fd1f12432e2';
+const origin = 'http://paperclips.test/';
+const cache = new Map();
+async function openGame(browser, legacy, viewport) {
+	const page = await browser.newPage({ viewport });
+	const errors = [];
+	page.on('pageerror', (error) => errors.push(error.message));
+	await page.route('**/*', (route) => {
+		const url = new URL(route.request().url());
+		if (url.origin + '/' !== origin) return route.abort();
+		const file = url.pathname.slice(1);
+		const key = legacy + file;
+		if (!cache.has(key))
+			cache.set(
+				key,
+				legacy
+					? execFileSync('git', ['show', revision + ':' + file], {
+							maxBuffer: 8e6,
+						})
+					: readFileSync(file),
+			);
+		const type = {
+			html: 'text/html',
+			css: 'text/css',
+			js: 'text/javascript',
+			png: 'image/png',
+			mp3: 'audio/mpeg',
+		}[file.split('.').pop()];
+		return route.fulfill({ contentType: type, body: cache.get(key) });
+	});
+	await page.addInitScript(() => {
+		let seed = 1;
+		Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+		let now = 0;
+		const jobs = new Map();
+		let nextId = 0;
+		window.setInterval = (fn, ms) => {
+			jobs.set(++nextId, { fn, ms, start: now });
+			return nextId;
+		};
+		window.clearInterval = (id) => jobs.delete(id);
+		window.setTimeout = (fn, ms) => {
+			const id = window.setInterval(() => {
+				window.clearInterval(id);
+				fn();
+			}, ms);
+			return id;
+		};
+		window.clearTimeout = window.clearInterval;
+		window.intervals = () => Array.from(jobs.values(), (job) => job.ms);
+		window.advance = (ms) => {
+			for (const until = now + ms; now < until;) {
+				now++;
+				for (const { fn, ms, start } of jobs.values())
+					if (now > start && (now - start) % ms === 0) fn();
+			}
+		};
+	});
+	await page.goto(origin + 'index.html');
+	await page.locator('a img').click({ timeout: 4000 });
+	await page.waitForLoadState();
+	return { page, errors, legacy };
+}
+
+async function sample({ page, legacy }, phase) {
+	return page.evaluate(
+		async ({ legacy, phase }) => {
+			const s = legacy ? window : (await import('./src/state.js')).state;
+			const storage = legacy ? window : await import('./src/storage.js');
+			const click = (id) => document.getElementById(id).click();
+			if (phase === 'opening')
+				for (let i = 0; i < 100; i++) click('btnMakePaperclip');
+			if (phase === 'research') {
+				Object.assign(s, {
+					funds: 500,
+					compFlag: 1,
+					projectsFlag: 1,
+					standardOps: 900,
+					operations: 900,
+					clipmakerLevel: 1,
+					qFlag: 1,
+				});
+				window.advance(100);
+				click('projectButton1');
+				if (!s.project1.flag) throw Error('project purchase failed');
+			}
+			if (phase === 'tournament') {
+				Object.assign(s, {
+					memory: 50,
+					standardOps: 40000,
+					operations: 40000,
+					strategyEngineFlag: 1,
+					investmentEngineFlag: 1,
+				});
+				s.project20.flag = 1;
+				window.advance(100);
+				click('projectButton60');
+				if (!s.project60.flag) throw Error('strategy purchase failed');
+				click('btnInvest');
+				click('btnNewTournament');
+				document.getElementById('stratPicker').value = '1';
+				window.advance(100);
+				click('btnRunTournament');
+			}
+			if (phase === 'battle')
+				Object.assign(s, {
+					probeCount: 2e7,
+					drifterCount: 3e6,
+					probeCombat: 3,
+				});
+			if (phase === 'factory')
+				Object.assign(s, {
+					humanFlag: 0,
+					factoryLevel: 2,
+					wireDroneLevel: 2,
+					harvesterLevel: 2,
+					farmLevel: 10,
+					swarmFlag: 1,
+				});
+			if (phase === 'space') {
+				Object.assign(s, {
+					spaceFlag: 1,
+					probeCount: 100,
+					probeSpeed: 1,
+					probeRep: 1,
+					probeNav: 1,
+					probeTrust: 10,
+				});
+				window.advance(100);
+				click('btnRaiseProbeHaz');
+				if (s.probeHaz !== 1) throw Error('probe adjustment failed');
+			}
+			if (phase === 'ending') {
+				s.project216.flag = 1;
+				Object.assign(s, {
+					wire: 0,
+					wireDroneLevel: 0,
+					harvesterLevel: 0,
+					probeCount: 0,
+					dismantle: 6,
+					endTimer6: 550,
+					milestoneFlag: 16,
+				});
+			}
+			window.advance(5000);
+			if (!localStorage.saveGame) throw Error('autosave failed');
+			if (phase === 'tournament' && s.tourneyInProg !== 0)
+				throw Error('unfinished tournament');
+			if (phase === 'battle' && !s.battleFlag)
+				throw Error('battle did not start');
+			if (phase === 'ending' && s.milestoneFlag !== 21)
+				throw Error('credits did not finish ' + s.endTimer6);
+			storage.save();
+			return {
+				save: { ...localStorage },
+				ids: s.projects.map((p) => p.id),
+				text: document.body.innerText,
+				projects: s.projects.map((p) => [
+					p.title,
+					p.priceTag,
+					p.description,
+					p.trigger(),
+					p.cost(),
+				]),
+				strategies: Array.from(
+					document.querySelector('#stratPicker').options,
+					(o) => o.text,
+				),
+				disabled: Array.from(
+					document.querySelectorAll('button:disabled'),
+					(b) => b.id,
+				),
+			};
+		},
+		{ legacy, phase },
+	);
+}
+
+test('compare the original patch with the modules', async (t) => {
+	const browser = await chromium.launch({
+		channel:
+			process.env.CHROME_CHANNEL ||
+			(process.platform === 'win32' ? 'chrome' : undefined),
+	});
+	t.after(() => browser.close());
+	const original = await openGame(browser, true);
+	const current = await openGame(browser, false);
+	for (const game of [original, current]) {
+		assert.deepEqual(
+			await game.page.evaluate(() => window.intervals()),
+			[16, 100, 1000, 2500, 100, 10, 100],
+		);
+	}
+	for (const phase of [
+		'opening',
+		'research',
+		'tournament',
+		'factory',
+		'space',
+		'battle',
+		'reload',
+		'ending',
+	]) {
+		await t.test(phase, async () => {
+			if (phase === 'reload') {
+				const oldSave = await original.page.evaluate(() => ({
+					...localStorage,
+				}));
+				await current.page.evaluate((data) => {
+					localStorage.clear();
+					Object.assign(localStorage, data);
+				}, oldSave);
+				await Promise.all([current.page.reload(), original.page.reload()]);
+			}
+			const expected = await sample(original, phase);
+			const actual = await sample(current, phase);
+			assert.equal(actual.ids.length, 96);
+			assert.deepEqual(actual, expected);
+			for (const game of [original, current]) assert.deepEqual(game.errors, []);
+			if (phase === 'opening' || phase === 'research') {
+				const before = await original.page.screenshot({
+						animations: 'disabled',
+					}),
+					after = await current.page.screenshot({ animations: 'disabled' });
+				if (process.env.SHOTS)
+					writeFileSync(process.env.SHOTS + '/' + phase + '.png', after);
+				assert.ok(before.equals(after), 'browser screenshots differ');
+			}
+		});
+	}
+	await t.test(
+		'manual slots do not duplicate projects or strategies',
+		async () => {
+			const result = await current.page.evaluate(async () => {
+				const { save, load } = await import('./src/storage.js');
+				const { state } = await import('./src/state.js');
+				const before = state.clips;
+				save(1);
+				state.clips = 42;
+				save(2);
+				load(1);
+				load(1);
+				const ok =
+					state.clips === before &&
+					new Set(state.activeProjects).size === state.activeProjects.length &&
+					document.querySelector('#stratPicker').options.length ===
+						state.strats.length + 1;
+				load(2);
+				return ok && state.clips === 42;
+			});
+			assert.ok(result);
+		},
+	);
+	await t.test('phone layout', async () => {
+		const viewport = { width: 390, height: 844 };
+		const a = await openGame(browser, true, viewport),
+			b = await openGame(browser, false, viewport);
+		await sample(a, 'opening');
+		await sample(b, 'opening');
+		const after = await b.page.screenshot({ animations: 'disabled' });
+		if (process.env.SHOTS)
+			writeFileSync(process.env.SHOTS + '/phone.png', after);
+		assert.ok(
+			after.equals(await a.page.screenshot({ animations: 'disabled' })),
+		);
+		assert.deepEqual(b.errors, []);
+	});
+});

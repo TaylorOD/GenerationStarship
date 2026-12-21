@@ -1,0 +1,96 @@
+import { ui } from './ui.js';
+import { revealGrid, revealResults } from './tournaments.js';
+import { toggleWireBuyer, buyWire } from './wire.js';
+import { computeQuantumOperations } from './quantum.js';
+import { investUpgrade, investDeposit, investWithdraw } from './investments.js';
+import { toggleAutoTourney, newTourney, runTourney } from './tournaments.js';
+import { clipClick, makeClipper, makeMegaClipper } from './clippers.js';
+import {
+	makeFactory,
+	makeHarvester,
+	makeWireDrone,
+	harvesterReboot,
+	wireDroneReboot,
+	factoryReboot,
+} from './factories.js';
+import { synchSwarm, entertainSwarm } from './swarm.js';
+import { makeFarm, farmReboot, makeBattery, batteryReboot } from './power.js';
+import { buyAds, raisePrice, lowerPrice } from './sales.js';
+import { addProc, addMem } from './computing.js';
+import {
+	increaseProbeTrust,
+	increaseMaxTrust,
+	adjustProbe,
+	makeProbe,
+} from './probes.js';
+import { resetButtonClock } from './reset.js';
+
+const actions = {
+	resetButtonClock,
+	clipClick1: () => clipClick(1),
+	makeFactory,
+	factoryReboot,
+	makeHarvester1: () => makeHarvester(1),
+	makeHarvester10: () => makeHarvester(10),
+	makeHarvester100: () => makeHarvester(100),
+	makeHarvester1000: () => makeHarvester(1000),
+	harvesterReboot,
+	makeWireDrone1: () => makeWireDrone(1),
+	makeWireDrone10: () => makeWireDrone(10),
+	makeWireDrone100: () => makeWireDrone(100),
+	makeWireDrone1000: () => makeWireDrone(1000),
+	wireDroneReboot,
+	makeProbe,
+	lowerPrice,
+	raisePrice,
+	buyAds,
+	toggleWireBuyer,
+	buyWire,
+	makeClipper,
+	makeMegaClipper,
+	addProc,
+	addMem,
+	entertainSwarm,
+	synchSwarm,
+	computeQuantumOperations,
+	investDeposit,
+	investWithdraw,
+	investUpgrade,
+	runTourney,
+	newTourney,
+	toggleAutoTourney,
+	makeFarm1: () => makeFarm(1),
+	makeFarm10: () => makeFarm(10),
+	makeFarm100: () => makeFarm(100),
+	farmReboot,
+	makeBattery1: () => makeBattery(1),
+	makeBattery10: () => makeBattery(10),
+	makeBattery100: () => makeBattery(100),
+	batteryReboot,
+	lowerProbeSpeed: () => adjustProbe('Speed', -1),
+	raiseProbeSpeed: () => adjustProbe('Speed', 1),
+	lowerProbeNav: () => adjustProbe('Nav', -1),
+	raiseProbeNav: () => adjustProbe('Nav', 1),
+	lowerProbeRep: () => adjustProbe('Rep', -1),
+	raiseProbeRep: () => adjustProbe('Rep', 1),
+	lowerProbeHaz: () => adjustProbe('Haz', -1),
+	raiseProbeHaz: () => adjustProbe('Haz', 1),
+	lowerProbeFac: () => adjustProbe('Fac', -1),
+	raiseProbeFac: () => adjustProbe('Fac', 1),
+	lowerProbeHarv: () => adjustProbe('Harv', -1),
+	raiseProbeHarv: () => adjustProbe('Harv', 1),
+	lowerProbeWire: () => adjustProbe('Wire', -1),
+	raiseProbeWire: () => adjustProbe('Wire', 1),
+	lowerProbeCombat: () => adjustProbe('Combat', -1),
+	raiseProbeCombat: () => adjustProbe('Combat', 1),
+	increaseProbeTrust,
+	increaseMaxTrust,
+};
+
+export function initActions() {
+	ui.tournamentStuff.addEventListener('mouseover', revealGrid);
+	ui.tournamentStuff.addEventListener('mouseout', revealResults);
+	for (const element of document.querySelectorAll('[data-action]')) {
+		element.addEventListener('click', actions[element.dataset.action]);
+	}
+}

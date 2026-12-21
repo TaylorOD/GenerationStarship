@@ -4,7 +4,7 @@
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" type="text/css" href="interface.css" />
+		<link rel="stylesheet" type="text/css" href="styles/interface.css" />
 	</head>
 	<body>
 		<div id="page">
@@ -18,7 +18,7 @@
 					<span
 						style="float: right; margin-right: 1em"
 						id="readoutClock"
-						onclick="resetButtonClock()"
+						data-action="resetButtonClock"
 					></span>
 					<br />
 					<span>&nbsp;.&nbsp;</span><span id="readout7"></span><br />
@@ -46,7 +46,7 @@
 
 			<div id="containerColumns">
 				<div id="leftColumn">
-					<button class="button2" id="btnMakePaperclip" onclick="clipClick(1)">
+					<button class="button2" id="btnMakePaperclip" data-action="clipClick1">
 						Make Paperclip</button
 					><br />
 					<br />
@@ -71,7 +71,7 @@
 								<button
 									class="button2"
 									id="btnMakeFactory"
-									onclick="makeFactory()"
+									data-action="makeFactory"
 									disabled=""
 								>
 									Clip Factory
@@ -85,7 +85,7 @@
 								<button
 									class="button2"
 									id="btnFactoryReboot"
-									onclick="factoryReboot()"
+									data-action="factoryReboot"
 									disabled=""
 								>
 									&nbsp; Disassemble All &nbsp;
@@ -127,7 +127,7 @@
 								<button
 									class="button2"
 									id="btnMakeHarvester"
-									onclick="makeHarvester(1)"
+									data-action="makeHarvester1"
 								>
 									&nbsp; Harvester Drone &nbsp;
 								</button>
@@ -138,21 +138,21 @@
 									<button
 										class="button2"
 										id="btnHarvesterx10"
-										onclick="makeHarvester(10)"
+										data-action="makeHarvester10"
 									>
 										+10
 									</button>
 									<button
 										class="button2"
 										id="btnHarvesterx100"
-										onclick="makeHarvester(100)"
+										data-action="makeHarvester100"
 									>
 										+100
 									</button>
 									<button
 										class="button2"
 										id="btnHarvesterx1000"
-										onclick="makeHarvester(1000)"
+										data-action="makeHarvester1000"
 									>
 										+1k
 									</button>
@@ -165,7 +165,7 @@
 								<button
 									class="button2"
 									id="btnHarvesterReboot"
-									onclick="harvesterReboot()"
+									data-action="harvesterReboot"
 									disabled=""
 								>
 									&nbsp; Disassemble All &nbsp;
@@ -179,7 +179,7 @@
 								<button
 									class="button2"
 									id="btnMakeWireDrone"
-									onclick="makeWireDrone(1)"
+									data-action="makeWireDrone1"
 								>
 									&nbsp; &nbsp; &nbsp; Wire Drone &nbsp; &nbsp;
 								</button>
@@ -190,21 +190,21 @@
 									<button
 										class="button2"
 										id="btnWireDronex10"
-										onclick="makeWireDrone(10)"
+										data-action="makeWireDrone10"
 									>
 										+10
 									</button>
 									<button
 										class="button2"
 										id="btnWireDronex100"
-										onclick="makeWireDrone(100)"
+										data-action="makeWireDrone100"
 									>
 										+100
 									</button>
 									<button
 										class="button2"
 										id="btnWireDronex1000"
-										onclick="makeWireDrone(1000)"
+										data-action="makeWireDrone1000"
 									>
 										+1k
 									</button>
@@ -217,7 +217,7 @@
 								<button
 									class="button2"
 									id="btnWireDroneReboot"
-									onclick="wireDroneReboot()"
+									data-action="wireDroneReboot"
 									disabled=""
 								>
 									&nbsp; Disassemble All &nbsp;
@@ -242,7 +242,7 @@
 								<button
 									class="button2"
 									id="btnMakeProbe"
-									onclick="makeProbe()"
+									data-action="makeProbe"
 									disabled=""
 								>
 									Launch Probe</button
@@ -283,10 +283,10 @@
 							Avg. Clips sold per sec: <span id="avgSales">0</span><br />
 						</div>
 						Unsold Inventory: <span id="unsoldClips">0</span><br />
-						<button class="button2" id="btnLowerPrice" onclick="lowerPrice()">
+						<button class="button2" id="btnLowerPrice" data-action="lowerPrice">
 							lower
 						</button>
-						<button class="button2" id="btnRaisePrice" onclick="raisePrice()">
+						<button class="button2" id="btnRaisePrice" data-action="raisePrice">
 							raise
 						</button>
 						Price per Clip: $ <span id="margin">0.25</span><br />
@@ -295,7 +295,7 @@
 						<button
 							class="button2"
 							id="btnExpandMarketing"
-							onclick="buyAds()"
+							data-action="buyAds"
 							disabled=""
 						>
 							Marketing
@@ -314,7 +314,7 @@
 							<button
 								class="button2"
 								id="btnToggleWireBuyer"
-								onclick="toggleWireBuyer()"
+								data-action="toggleWireBuyer"
 							>
 								WireBuyer
 							</button>
@@ -323,7 +323,7 @@
 						<button
 							class="button2"
 							id="btnBuyWire"
-							onclick="buyWire()"
+							data-action="buyWire"
 							disabled=""
 						>
 							Wire
@@ -337,7 +337,7 @@
 								<button
 									class="button2"
 									id="btnMakeClipper"
-									onclick="makeClipper()"
+									data-action="makeClipper"
 									disabled=""
 								>
 									AutoClippers
@@ -352,7 +352,7 @@
 								<button
 									class="button2"
 									id="btnMakeMegaClipper"
-									onclick="makeMegaClipper()"
+									data-action="makeMegaClipper"
 									disabled=""
 								>
 									MegaClippers
@@ -365,28 +365,7 @@
 					<br />
 					<br />
 					<br />
-					<!--
-                        <button id ="save1Button" onclick="save1()">SAVE SLOT 1</button>
-                        <button id ="load1Button" onclick="load1()">LOAD SLOT 1</button><br /> 
-                        <button id ="save2Button" onclick="save2()">SAVE SLOT 2</button>
-                        <button id ="load2Button" onclick="load2()">LOAD SLOT 2</button><br />    
-                        <button id ="resetButton" onclick="reset()">RESET ALL PROGRESS</button><br />       
-                        
-                        <button id ="freeClipsButton" onclick="cheatClips()">Free Clips</button><br />    
-                        <button id ="freeMoneyButton" onclick="cheatMoney()">Free Money</button><br />
-                        <button id ="freeTrustButton" onclick="cheatTrust()">Free Trust</button><br />        
-                        <button id ="freeOpsButton" onclick="cheatOps()">Free Ops</button><br />
-                        <button id ="freeCreatButton" onclick="cheatCreat()">Free Creativity</button><br />
-                        <button id ="freeYomiButton" onclick="cheatYomi()">Free Yomi</button><br />    
-                        <button id ="resetPrestige" onclick="resetPrestige()">Reset Prestige</button><br />     
-                            
-                        <button id ="destroyAllHumansButton" onclick="cheatHypno()">Destroy all Humans</button><br />    
-                        <button id ="freePrestigeU" onclick="cheatPrestigeU()">Free Prestige U</button>
-                        <button id ="freePrestigeS" onclick="cheatPrestigeS()">Free Prestige S</button>
-                        <button id ="debugBattleNumbers" onclick="setB()">Set Battle Number 1 to 7</button><br /> 
-                        <button id ="availMatterZero" onclick="zeroMatter()">Set Avail Matter to 0</button><br />  
-                        <button id ="refresh" onclick="refresh()">refresh()</button><br />  
-                        -->
+
 				</div>
 				<!--Right Column-->
 				<div id="middleColumn">
@@ -405,7 +384,7 @@
 							<button
 								class="button2"
 								id="btnAddProc"
-								onclick="addProc()"
+								data-action="addProc"
 								disabled=""
 							>
 								Processors
@@ -417,7 +396,7 @@
 							<button
 								class="button2"
 								id="btnAddMem"
-								onclick="addMem()"
+								data-action="addMem"
 								disabled=""
 							>
 								&nbsp; Memory &nbsp;
@@ -441,44 +420,24 @@
 							<div id="giftTimer">
 								Next gift in <span id="giftCountdown">17 seconds</span>
 							</div>
-							<div id="feedButtonDiv">
-								<button class="button2" id="btnFeedSwarm" onclick="feedSwarm()">
-									Feed the Swarm
-								</button>
-								<br />
-								Cost: <span id="swarmFeedCost">0</span> MWs
-							</div>
-							<div id="teachButtonDiv">
-								<button
-									class="button2"
-									id="btnTeachSwarm"
-									onclick="teachSwarm()"
-								>
-									Teach the Swarm</button
-								><br />
-								Cost: <span id="swarmFeedCost">0</span> MWs
-							</div>
+
+
 							<div id="entertainButtonDiv">
 								<button
 									class="button2"
 									id="btnEntertainSwarm"
-									onclick="entertainSwarm()"
+									data-action="entertainSwarm"
 								>
 									Entertain the Swarm</button
 								><br />
 								Cost: <span id="swarmEntertainCost">0</span> creat
 							</div>
-							<div id="cladButtonDiv">
-								<button class="button2" id="btnCladSwarm" onclick="cladSwarm()">
-									Clad the Swarm</button
-								><br />
-								Cost: <span id="swarmFeedCost">0</span> MWs
-							</div>
+
 							<div id="synchButtonDiv">
 								<button
 									class="button2"
 									id="btnSynchSwarm"
-									onclick="synchSwarm()"
+									data-action="synchSwarm"
 								>
 									Synchronize the Swarm</button
 								><br />
@@ -512,7 +471,7 @@
 							<div class="qChip" id="qChip8"></div>
 							<div class="qChip" id="qChip9"></div>
 							<br />
-							<button class="button2" id="btnQcompute" onclick="qComp()">
+							<button class="button2" id="btnQcompute" data-action="computeQuantumOperations">
 								Compute
 							</button>
 							<span id="qCompDisplay" style="opacity: -2.474"> &nbsp; </span>
@@ -536,13 +495,13 @@
 							<br />
 						</p>
 						<div id="investmentDiv1">
-							<button class="button2" id="btnInvest" onclick="investDeposit()">
+							<button class="button2" id="btnInvest" data-action="investDeposit">
 								&nbsp; Deposit &nbsp;</button
 							><br /><br />
 							<button
 								class="button2"
 								id="btnWithdraw"
-								onclick="investWithdraw()"
+								data-action="investWithdraw"
 							>
 								&nbsp; Withdraw
 							</button>
@@ -606,7 +565,7 @@
 						<button
 							class="button2"
 							id="btnImproveInvestments"
-							onclick="investUpgrade()"
+							data-action="investUpgrade"
 							disabled=""
 						>
 							Upgrade Investment Engine</button
@@ -626,7 +585,7 @@
 							<button
 								class="button2"
 								id="btnRunTournament"
-								onclick="runTourney()"
+								data-action="runTourney"
 								disabled=""
 							>
 								Run</button
@@ -710,7 +669,7 @@
 							<button
 								class="button2"
 								id="btnNewTournament"
-								onclick="newTourney()"
+								data-action="newTourney"
 								disabled=""
 							>
 								&nbsp; New Tournament &nbsp;
@@ -720,7 +679,7 @@
 							<button
 								class="button2"
 								id="btnToggleAutoTourney"
-								onclick="toggleAutoTourney()"
+								data-action="toggleAutoTourney"
 							>
 								AutoTourney
 							</button>
@@ -772,20 +731,20 @@
 						<br />
 						Production: <span id="powerProductionRate">0</span> MWs<br />
 						<p class="engineText5">
-							<button class="button2" id="btnMakeFarm" onclick="makeFarm(1)">
+							<button class="button2" id="btnMakeFarm" data-action="makeFarm1">
 								Solar Farm
 							</button>
 							<span class="engineText6" id="farmLevel">0</span>
 						</p>
 						<div id="farmMultiButtons">
 							<p class="engineText5">
-								<button class="button2" id="btnFarmx10" onclick="makeFarm(10)">
+								<button class="button2" id="btnFarmx10" data-action="makeFarm10">
 									+10
 								</button>
 								<button
 									class="button2"
 									id="btnFarmx100"
-									onclick="makeFarm(100)"
+									data-action="makeFarm100"
 								>
 									+100
 								</button>
@@ -793,7 +752,7 @@
 						</div>
 						<div class="toolTip3">
 							<span id="farmRebootToolTip" class="toolTipText3">+0 clips</span>
-							<button class="button2" id="btnFarmReboot" onclick="farmReboot()">
+							<button class="button2" id="btnFarmReboot" data-action="farmReboot">
 								&nbsp; Disassemble All &nbsp;
 							</button>
 						</div>
@@ -806,7 +765,7 @@
 							<button
 								class="button2"
 								id="btnMakeBattery"
-								onclick="makeBattery(1)"
+								data-action="makeBattery1"
 							>
 								Battery Tower
 							</button>
@@ -817,14 +776,14 @@
 								<button
 									class="button2"
 									id="btnBatteryx10"
-									onclick="makeBattery(10)"
+									data-action="makeBattery10"
 								>
 									+10
 								</button>
 								<button
 									class="button2"
 									id="btnBatteryx100"
-									onclick="makeBattery(100)"
+									data-action="makeBattery100"
 								>
 									+100
 								</button>
@@ -837,7 +796,7 @@
 							<button
 								class="button2"
 								id="btnBatteryReboot"
-								onclick="batteryReboot()"
+								data-action="batteryReboot"
 							>
 								&nbsp; Disassemble All &nbsp;
 							</button>
@@ -860,7 +819,7 @@
 						<button
 							class="button2"
 							id="btnLowerProbeSpeed"
-							onclick="lowerProbeSpeed()"
+							data-action="lowerProbeSpeed"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -868,7 +827,7 @@
 						<button
 							class="button2"
 							id="btnRaiseProbeSpeed"
-							onclick="raiseProbeSpeed()"
+							data-action="raiseProbeSpeed"
 							disabled=""
 						>
 							<b>&gt;</b>
@@ -881,7 +840,7 @@
 						<button
 							class="button2"
 							id="btnLowerProbeNav"
-							onclick="lowerProbeNav()"
+							data-action="lowerProbeNav"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -889,7 +848,7 @@
 						<button
 							class="button2"
 							id="btnRaiseProbeNav"
-							onclick="raiseProbeNav()"
+							data-action="raiseProbeNav"
 							disabled=""
 						>
 							<b>&gt;</b>
@@ -904,7 +863,7 @@
 						<button
 							class="button2"
 							id="btnLowerProbeRep"
-							onclick="lowerProbeRep()"
+							data-action="lowerProbeRep"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -912,7 +871,7 @@
 						<button
 							class="button2"
 							id="btnRaiseProbeRep"
-							onclick="raiseProbeRep()"
+							data-action="raiseProbeRep"
 							disabled=""
 						>
 							<b>&gt;</b>
@@ -928,7 +887,7 @@
 						<button
 							class="button2"
 							id="btnLowerProbeHaz"
-							onclick="lowerProbeHaz()"
+							data-action="lowerProbeHaz"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -936,7 +895,7 @@
 						<button
 							class="button2"
 							id="btnRaiseProbeHaz"
-							onclick="raiseProbeHaz()"
+							data-action="raiseProbeHaz"
 							disabled=""
 						>
 							<b>&gt;</b>
@@ -952,7 +911,7 @@
 						<button
 							class="button2"
 							id="btnLowerProbeFac"
-							onclick="lowerProbeFac()"
+							data-action="lowerProbeFac"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -960,7 +919,7 @@
 						<button
 							class="button2"
 							id="btnRaiseProbeFac"
-							onclick="raiseProbeFac()"
+							data-action="raiseProbeFac"
 							disabled=""
 						>
 							<b>&gt;</b>
@@ -976,7 +935,7 @@
 						<button
 							class="button2"
 							id="btnLowerProbeHarv"
-							onclick="lowerProbeHarv()"
+							data-action="lowerProbeHarv"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -984,7 +943,7 @@
 						<button
 							class="button2"
 							id="btnRaiseProbeHarv"
-							onclick="raiseProbeHarv()"
+							data-action="raiseProbeHarv"
 							disabled=""
 						>
 							<b>&gt;</b>
@@ -1000,7 +959,7 @@
 						<button
 							class="button2"
 							id="btnLowerProbeWire"
-							onclick="lowerProbeWire()"
+							data-action="lowerProbeWire"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -1008,7 +967,7 @@
 						<button
 							class="button2"
 							id="btnRaiseProbeWire"
-							onclick="raiseProbeWire()"
+							data-action="raiseProbeWire"
 							disabled=""
 						>
 							<b>&gt;</b>
@@ -1025,7 +984,7 @@
 							<button
 								class="button2"
 								id="btnLowerProbeCombat"
-								onclick="lowerProbeCombat()"
+								data-action="lowerProbeCombat"
 								disabled=""
 							>
 								<b>&lt;</b>
@@ -1033,7 +992,7 @@
 							<button
 								class="button2"
 								id="btnRaiseProbeCombat"
-								onclick="raiseProbeCombat()"
+								data-action="raiseProbeCombat"
 								disabled=""
 							>
 								<b>&gt;</b>
@@ -1056,7 +1015,7 @@
 						<button
 							class="button2"
 							id="btnIncreaseProbeTrust"
-							onclick="increaseProbeTrust()"
+							data-action="increaseProbeTrust"
 							disabled=""
 						>
 							Increase Probe Trust</button
@@ -1073,7 +1032,7 @@
 						<button
 							class="button2"
 							id="btnIncreaseMaxTrust"
-							onclick="increaseMaxTrust()"
+							data-action="increaseMaxTrust"
 							disabled=""
 						>
 							Increase Max Trust</button
@@ -1084,10 +1043,7 @@
 					</div>
 				</div>
 			</div>
-			<script type="text/javascript" src="combat.js"></script>
-			<script type="text/javascript" src="globals.js"></script>
-			<script type="text/javascript" src="projects.js"></script>
-			<script type="text/javascript" src="main.js"></script>
+			<script type="module" src="src/main.js"></script>
 		</div>
 	</body>
 </html>
