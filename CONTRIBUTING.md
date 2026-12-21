@@ -26,3 +26,11 @@ These checks use temporary saves in memory. The full playthrough runs on demand.
 ## Browser coverage
 
 Run `npx playwright install chromium firefox webkit` and `npm run browsers` to check all four themes. Windows uses installed Chrome for Chromium checks. Set `SHOTS` to a folder to keep the screenshots. Each browser compares saves between themes and checks for visual changes after a round trip through landscape. GitHub also runs the benchmark. Real phones and assistive technology still need manual review.
+
+## Comparing screenshots
+
+The browser suite checks 33 reference images on each supported platform. It covers the phone opening and desktop research state in every theme, plus Mobile projects, industry and probe design. Each image has a separate baseline for Chromium, Firefox and WebKit. Windows and Linux render different fonts, so keep those references separate. The simulation clock and random sequence are fixed.
+
+Run `npm run browsers` for comparison. A missing image, a size change or more than 100 changed pixels fails the run. Check the actual images in `visual-results` locally or in the failed workflow artifact. Review changes before updating any references. To capture a new set for your platform, build and run `node scripts/browsers.js --record`. Only commit images you inspected. For Linux, copy the reviewed replacements from the workflow artifact into `tests/screenshots/linux`.
+
+The timing check measures 460 production ticks including a layout read for each theme in each engine. The 2.5 second limit catches severe slowdowns on shared runners. Use the logged times for smaller changes.

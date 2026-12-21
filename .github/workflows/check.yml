@@ -24,6 +24,12 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check
       - run: node scripts/browsers.js
+      - uses: actions/upload-artifact@v7
+        if: failure() && hashFiles('visual-results/*.png') != ''
+        with:
+          name: changed-screenshots
+          path: visual-results
+          retention-days: 3
       - run: node --expose-gc scripts/benchmark.js
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
