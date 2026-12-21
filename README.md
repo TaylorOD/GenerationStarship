@@ -57,4 +57,3 @@ The tests run the old code from Git and the current files with the same clock an
 
 - Patch 2: <https://randomdude4.github.io/UniversalPaperclips/patch2notes.html>
 - Patch 1: <https://randomdude4.github.io/UniversalPaperclips/patch1notes.html>
-
