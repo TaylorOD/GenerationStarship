@@ -1,5 +1,5 @@
 import { navigation } from './navigation.js';
-import { run, fleet, industry } from './state.js';
+import { run, fleet, industry, business } from './state.js';
 export function mountMobile() {
 	const gift = document.getElementById('giftCountdown')!;
 	new MutationObserver(() =>
@@ -20,6 +20,11 @@ export function mountMobile() {
 		'probesTotalDisplay',
 	].map((id) => document.getElementById(id)!);
 	function updateRate() {
+		// Keep small counts and the final handmade clips exact.
+		summary.classList.toggle(
+			'exact',
+			business.clips < 1_000_000 || run.dismantle > 0,
+		);
 		const index = fleet.spaceFlag ? 2 : run.humanFlag ? 0 : 1;
 		const text =
 			values[index].textContent +
@@ -32,6 +37,7 @@ export function mountMobile() {
 		if (rate.textContent !== text) rate.textContent = text;
 	}
 	const stats = new MutationObserver(updateRate);
+	stats.observe(document.getElementById('clips')!, { childList: true });
 	for (const value of values) stats.observe(value, { childList: true });
 	updateRate();
 	const feed = document.getElementById('readout1')!;
@@ -39,7 +45,7 @@ export function mountMobile() {
 	const panels = document.getElementById('containerColumns')!;
 	function refresh() {
 		if (root.dataset.theme !== 'mobile') return;
-		summary.classList.toggle('ending', run.dismantle > 0);
+
 		const phase = fleet.spaceFlag
 			? 'Space'
 			: run.humanFlag
