@@ -8,7 +8,7 @@ This picks up at [7ee595fd](https://github.com/TaylorOD/UniversalPaperclips/comm
 
 ## Run it
 
-Run `npx http-server . -a 127.0.0.1 -p 8080` from the repo and open [the title screen](http://127.0.0.1:8080/). Click the box to start. The browser loads the JavaScript modules directly so there is no build step. Opening the HTML file directly can block the imports.
+Players can just open the link above. To run it locally, use `npm ci`, `npm run build` and `npx http-server dist -a 127.0.0.1 -p 8080`. Open [the title screen](http://127.0.0.1:8080/). Rebuild after editing TypeScript. GitHub Actions publishes the same static HTML, CSS and JavaScript from dist.
 
 The game saves in your browser every five seconds. Stick with the same browser, host and port to keep using that save. If a slot contains a Generation Starship save, Paperclips uses separate keys for that slot and leaves the old save alone.
 
@@ -16,16 +16,16 @@ The game saves in your browser every five seconds. Stick with the same browser, 
 
 | File | What it does |
 | --- | --- |
-| [src/main.js](src/main.js) | Starts each part of the game in order |
-| [src/loop.js](src/loop.js) | Runs the main game every 10 ms and sales and saves every 100 ms |
-| [src/defaults.js](src/defaults.js) | Sets up the starting values in shared state |
-| [src/actions.js](src/actions.js) | Connects the buttons in index2.html to game functions |
-| [src/controls.js](src/controls.js) | Shows and enables controls as you progress |
-| [src/projects.js](src/projects.js) | Registers projects and handles the project list |
-| [src/storage.js](src/storage.js) | Reads and writes the original save format |
+| [src/main.ts](src/main.ts) | Starts each part of the game in order |
+| [src/loop.ts](src/loop.ts) | Runs the main game every 10 ms and sales and saves every 100 ms |
+| [src/defaults.ts](src/defaults.ts) | Sets up the starting values in shared state |
+| [src/actions.ts](src/actions.ts) | Connects the buttons in index2.html to game functions |
+| [src/controls.ts](src/controls.ts) | Shows and enables controls as you progress |
+| [src/projects.ts](src/projects.ts) | Registers projects and handles the project list |
+| [src/storage.ts](src/storage.ts) | Reads and writes the original save format |
 | [tests/paperclips.test.js](tests/paperclips.test.js) | Runs both versions side by side in a browser |
 
-For example, start with [wire.js](src/wire.js) for wire prices or [probes.js](src/probes.js) for exploration. Project definitions start in [projects-early.js](src/projects-early.js). The order of the five project files in main.js matters because saves store project flags and uses by position.
+For example, start with [wire.ts](src/wire.ts) for wire prices or [probes.ts](src/probes.ts) for exploration. Project definitions start in [projects-early.ts](src/projects-early.ts). The order of the five project files in main.ts matters because saves store project flags and uses by position.
 
 ## Check changes
 
