@@ -67,7 +67,7 @@ function tick() {
 	}
 
 	if (run.welcomeIndex <= run.welcomeMessage.length) {
-		ui.readout1.innerHTML = String(
+		ui.readout1.textContent = String(
 			run.welcomeMessage.substring(0, run.welcomeIndex),
 		);
 		run.welcomeIndex++;
@@ -296,7 +296,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 10) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 10) {
@@ -305,7 +305,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 60) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 60) {
@@ -314,7 +314,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 100) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 100) {
@@ -323,7 +323,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 130) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 130) {
@@ -332,7 +332,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 150) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 150) {
@@ -341,7 +341,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 160) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 160) {
@@ -358,7 +358,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 169) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 169) {
@@ -367,7 +367,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 172) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 172) {
@@ -376,7 +376,7 @@ function updateEnding() {
 
 		if (run.endTimer4 == 174) {
 			business.wire = business.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+			ui.transWire.textContent = String(formatWithCommas(business.wire));
 		}
 
 		if (run.endTimer4 >= 174) {
@@ -481,7 +481,7 @@ function updateEnding() {
 	}
 
 	if (run.endTimer6 >= 1000 && run.milestoneFlag == 20) {
-		displayMessage('&#169; 2017 Everybody House Games');
+		displayMessage('© 2017 Everybody House Games');
 		run.milestoneFlag++;
 	}
 }

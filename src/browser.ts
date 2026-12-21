@@ -1,4 +1,5 @@
-import type { Platform, Output } from './ui.js';
+import { bindOutput } from './render.js';
+import type { Platform } from './ui.js';
 const elements = Object.fromEntries(
 	Array.from(document.querySelectorAll<HTMLElement>('[id]'), (el) => [
 		el.id,
@@ -8,7 +9,12 @@ const elements = Object.fromEntries(
 const picker = elements.stratPicker as HTMLSelectElement;
 const music = new Audio();
 export const browser: Platform = {
-	outputs: elements as unknown as Record<string, Output>,
+	outputs: Object.fromEntries(
+		Object.entries(elements).map(([key, element]) => [
+			key,
+			bindOutput(element),
+		]),
+	),
 	storage: localStorage,
 	showProject(project) {
 		const button = document.createElement('button');
@@ -25,7 +31,7 @@ export const browser: Platform = {
 			project.description,
 		);
 		elements.projectListTop.append(button);
-		return button;
+		return bindOutput(button);
 	},
 	resetStrategies() {
 		picker.options.length = 2;

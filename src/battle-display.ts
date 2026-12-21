@@ -34,10 +34,10 @@ function initRenderer() {
 							combat.honor = combat.honor - combat.leftFleetSize;
 							combat.honorCount = 1;
 						}
-						ui.battleResult.innerHTML = 'DEFEAT';
-						ui.battleResultSign.innerHTML = '-';
-						ui.honorAmount.innerHTML = String(combat.leftFleetSize);
-						ui.honorDisplay.innerHTML = String(
+						ui.battleResult.textContent = 'DEFEAT';
+						ui.battleResultSign.textContent = '-';
+						ui.honorAmount.textContent = String(combat.leftFleetSize);
+						ui.honorDisplay.textContent = String(
 							Math.round(combat.honor).toLocaleString(),
 						);
 						combat.threnodyTitle = combat.battleName;
@@ -46,7 +46,7 @@ function initRenderer() {
 					if (combat.numRightShips == 0) {
 						if (combat.honorCount == 0) {
 							combat.honorReward = combat.rightFleetSize + combat.bonusHonor;
-							ui.honorAmount.innerHTML = String(combat.honorReward);
+							ui.honorAmount.textContent = String(combat.honorReward);
 							combat.honor = combat.honor + combat.honorReward;
 
 							if (research.project134.flag == 1) {
@@ -56,9 +56,9 @@ function initRenderer() {
 							combat.honorCount = 1;
 						}
 
-						ui.battleResult.innerHTML = 'VICTORY';
-						ui.battleResultSign.innerHTML = '+';
-						ui.honorDisplay.innerHTML = String(
+						ui.battleResult.textContent = 'VICTORY';
+						ui.battleResultSign.textContent = '+';
+						ui.honorDisplay.textContent = String(
 							Math.round(combat.honor).toLocaleString(),
 						);
 					}
@@ -191,7 +191,7 @@ function initRenderer() {
 							}
 							fleet.probeCount = fleet.probeCount - combat.unitSize;
 							fleet.probesLostCombat = fleet.probesLostCombat + combat.unitSize;
-							ui.probesLostCombatDisplay.innerHTML = String(
+							ui.probesLostCombatDisplay.textContent = String(
 								formatCompactNumber(fleet.probesLostCombat),
 							);
 						} else {
@@ -201,10 +201,10 @@ function initRenderer() {
 							}
 							fleet.drifterCount = fleet.drifterCount - combat.unitSize;
 							fleet.driftersKilled = fleet.driftersKilled + combat.unitSize;
-							ui.driftersKilled.innerHTML = String(
+							ui.driftersKilled.textContent = String(
 								formatCompactNumber(fleet.driftersKilled),
 							);
-							ui.drifterCount.innerHTML = String(
+							ui.drifterCount.textContent = String(
 								formatCompactNumber(fleet.drifterCount),
 							);
 						}
@@ -402,7 +402,7 @@ export function createBattle() {
 	if (combat.unitSize < 1) {
 		combat.unitSize = 1;
 	}
-	ui.battleScale.innerHTML = String(formatCompactNumber(combat.unitSize, 0));
+	ui.battleScale.textContent = String(formatCompactNumber(combat.unitSize, 0));
 
 	let attackingDrifters = Math.random() * fleet.drifterCount;
 	if (attackingDrifters < 1) {
@@ -452,7 +452,7 @@ export function createBattle() {
 		combat.battleName = generateBattleName();
 	}
 
-	ui.battleName.innerHTML = String(combat.battleName);
+	ui.battleName.textContent = String(combat.battleName);
 
 	combat.battles.push(newBattle);
 }

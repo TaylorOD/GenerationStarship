@@ -17,17 +17,17 @@ export function adjustWirePrice() {
 		business.wirePriceCounter++;
 		const wireAdjust = 6 * Math.sin(business.wirePriceCounter);
 		business.wireCost = Math.ceil(business.wireBasePrice + wireAdjust);
-		ui.wireCost.innerHTML = String(business.wireCost);
+		ui.wireCost.textContent = String(business.wireCost);
 	}
 }
 
 export function toggleWireBuyer() {
 	if (business.wireBuyerStatus == 1) {
 		business.wireBuyerStatus = 0;
-		ui.wireBuyerStatus.innerHTML = 'OFF';
+		ui.wireBuyerStatus.textContent = 'OFF';
 	} else {
 		business.wireBuyerStatus = 1;
-		ui.wireBuyerStatus.innerHTML = 'ON';
+		ui.wireBuyerStatus.textContent = 'ON';
 	}
 }
 
@@ -38,7 +38,7 @@ export function buyWire() {
 		business.funds = business.funds - business.wireCost;
 		business.wirePurchase = business.wirePurchase + 1;
 		business.wireBasePrice = business.wireBasePrice + 0.05;
-		ui.wire.innerHTML = String(formatWithCommas(Math.floor(business.wire)));
-		ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
+		ui.wire.textContent = String(formatWithCommas(Math.floor(business.wire)));
+		ui.funds.textContent = String(formatWithCommas(business.funds, 2));
 	}
 }

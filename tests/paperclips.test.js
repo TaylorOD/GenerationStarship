@@ -277,6 +277,24 @@ test('compare the original patch with the modules', async (t) => {
 			assert.ok(result);
 		},
 	);
+	await t.test('repeated output only changes the DOM once', async () => {
+		const changes = await current.page.evaluate(async () => {
+			const { bindOutput } = await import('./src/render.js');
+			const button = document.createElement('button');
+			const observer = new MutationObserver(() => {});
+			observer.observe(button, { childList: true, attributes: true });
+			const out = bindOutput(button);
+			for (let i = 0; i < 100; i++) {
+				out.textContent = '<test>';
+				out.disabled = true;
+				out.style.display = 'none';
+			}
+			const records = observer.takeRecords().length;
+			observer.disconnect();
+			return [records, button.childElementCount];
+		});
+		assert.deepEqual(changes, [3, 0]);
+	});
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),

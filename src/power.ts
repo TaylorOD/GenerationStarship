@@ -28,11 +28,11 @@ export function makeFarm(amount: number) {
 		}
 	}
 
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.farmLevel.innerHTML = String(formatWithCommas(industry.farmLevel));
-	ui.farmCost.innerHTML = String(formatLargeNumber(industry.farmCost));
+	ui.farmLevel.textContent = String(formatWithCommas(industry.farmLevel));
+	ui.farmCost.textContent = String(formatLargeNumber(industry.farmCost));
 
 	updatePowerPrices();
 }
@@ -42,12 +42,12 @@ export function farmReboot() {
 	business.unusedClips = business.unusedClips + industry.farmBill;
 	industry.farmBill = 0;
 	updatePowerPrices();
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.farmLevel.innerHTML = String(formatWithCommas(industry.farmLevel));
+	ui.farmLevel.textContent = String(formatWithCommas(industry.farmLevel));
 	industry.farmCost = 10000000;
-	ui.farmCost.innerHTML = String(formatLargeNumber(industry.farmCost));
+	ui.farmCost.textContent = String(formatLargeNumber(industry.farmCost));
 }
 
 export function makeBattery(amount: number) {
@@ -61,11 +61,11 @@ export function makeBattery(amount: number) {
 		}
 	}
 
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.batteryLevel.innerHTML = String(formatWithCommas(industry.batteryLevel));
-	ui.batteryCost.innerHTML = String(formatLargeNumber(industry.batteryCost));
+	ui.batteryLevel.textContent = String(formatWithCommas(industry.batteryLevel));
+	ui.batteryCost.textContent = String(formatLargeNumber(industry.batteryCost));
 
 	updatePowerPrices();
 }
@@ -76,12 +76,12 @@ export function batteryReboot() {
 	industry.batteryBill = 0;
 	updatePowerPrices();
 	industry.storedPower = 0;
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.batteryLevel.innerHTML = String(formatWithCommas(industry.batteryLevel));
+	ui.batteryLevel.textContent = String(formatWithCommas(industry.batteryLevel));
 	industry.batteryCost = 1000000;
-	ui.batteryCost.innerHTML = String(formatLargeNumber(industry.batteryCost));
+	ui.batteryCost.textContent = String(formatLargeNumber(industry.batteryCost));
 }
 
 export function updatePower() {
@@ -133,31 +133,31 @@ export function updatePower() {
 			}
 		}
 
-		ui.powerProductionRate.innerHTML = String(
+		ui.powerProductionRate.textContent = String(
 			formatWithCommas(Math.round(supply * 100)),
 		);
-		ui.powerConsumptionRate.innerHTML = String(
+		ui.powerConsumptionRate.textContent = String(
 			formatWithCommas(Math.round(demand * 100)),
 		);
-		ui.storedPower.innerHTML = String(
+		ui.storedPower.textContent = String(
 			formatWithCommas(Math.round(industry.storedPower)),
 		);
-		ui.facPowConRate.innerHTML = String(
+		ui.facPowConRate.textContent = String(
 			formatWithCommas(Math.round(fDemand * 100)),
 		);
-		ui.dronePowConRate.innerHTML = String(
+		ui.dronePowConRate.textContent = String(
 			formatWithCommas(Math.round(dDemand * 100)),
 		);
-		ui.maxStorage.innerHTML = String(formatWithCommas(Math.round(cap)));
+		ui.maxStorage.textContent = String(formatWithCommas(Math.round(cap)));
 
 		if (
 			industry.factoryLevel == 0 &&
 			industry.harvesterLevel == 0 &&
 			industry.wireDroneLevel == 0
 		) {
-			ui.performance.innerHTML = String(0);
+			ui.performance.textContent = String(0);
 		} else {
-			ui.performance.innerHTML = String(
+			ui.performance.textContent = String(
 				formatWithCommas(Math.round(industry.powerMultiplier * 100)),
 			);
 		}

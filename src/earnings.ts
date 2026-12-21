@@ -45,10 +45,10 @@ export function calculateRev() {
 		business.averageSales = business.averageRevenue / business.margin;
 	}
 
-	ui.avgSales.innerHTML = String(
+	ui.avgSales.textContent = String(
 		formatWithCommas(Math.round(business.averageSales)),
 	);
-	ui.avgRev.innerHTML = String(formatWithCommas(business.averageRevenue, 2));
+	ui.avgRev.textContent = String(formatWithCommas(business.averageRevenue, 2));
 }
 
 export function initEarnings() {

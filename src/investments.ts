@@ -8,15 +8,15 @@ import { formatWithCommas } from './currency.js';
 export function investUpgrade() {
 	tournament.yomi = tournament.yomi - market.investUpgradeCost;
 	market.investLevel++;
-	ui.investmentLevel.innerHTML = String(market.investLevel);
+	ui.investmentLevel.textContent = String(market.investLevel);
 	market.stockGainThreshold = market.stockGainThreshold + 0.01;
 	market.investUpgradeCost = Math.floor(
 		Math.pow(market.investLevel + 1, Math.E) * 100,
 	);
-	ui.investUpgradeCost.innerHTML = String(
+	ui.investUpgradeCost.textContent = String(
 		formatWithCommas(market.investUpgradeCost),
 	);
-	ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+	ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
 	displayMessage(
 		'Investment engine upgraded, expected profit/loss ratio now ' +
 			market.stockGainThreshold,
@@ -27,18 +27,18 @@ export function investDeposit() {
 	market.ledger = market.ledger - Math.floor(business.funds);
 	market.bankroll = Math.floor(market.bankroll + business.funds);
 	business.funds = 0;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
+	ui.investmentBankroll.textContent = String(formatWithCommas(market.bankroll));
+	ui.funds.textContent = String(formatWithCommas(business.funds, 2));
+	ui.portValue.textContent = String(formatWithCommas(market.portfolioValue));
 }
 
 export function investWithdraw() {
 	market.ledger = market.ledger + market.bankroll;
 	business.funds = business.funds + market.bankroll;
 	market.bankroll = 0;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
+	ui.investmentBankroll.textContent = String(formatWithCommas(market.bankroll));
+	ui.funds.textContent = String(formatWithCommas(business.funds, 2));
+	ui.portValue.textContent = String(formatWithCommas(market.portfolioValue));
 }
 
 export function stockShop() {
@@ -112,16 +112,16 @@ export function createStock(dollars: number) {
 	market.stocks.push(newStock);
 	market.portfolioSize = market.stocks.length;
 	market.bankroll = market.bankroll - price * shares;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
+	ui.investmentBankroll.textContent = String(formatWithCommas(market.bankroll));
+	ui.secValue.textContent = String(formatWithCommas(market.securitiesValue));
+	ui.portValue.textContent = String(formatWithCommas(market.portfolioValue));
 }
 
 export function sellStock() {
 	market.bankroll = market.bankroll + market.stocks[0].total;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
+	ui.investmentBankroll.textContent = String(formatWithCommas(market.bankroll));
+	ui.secValue.textContent = String(formatWithCommas(market.securitiesValue));
+	ui.portValue.textContent = String(formatWithCommas(market.portfolioValue));
 	market.stocks.splice(0, 1);
 	market.portfolioSize = market.stocks.length;
 }
@@ -251,26 +251,26 @@ export function initInvestments() {
 
 		market.portfolioValue = market.bankroll + market.securitiesValue;
 
-		ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
-		ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
+		ui.secValue.textContent = String(formatWithCommas(market.securitiesValue));
+		ui.portValue.textContent = String(formatWithCommas(market.portfolioValue));
 
 		market.portfolioSize = market.stocks.length;
 
 		for (let i = 1; i <= market.portfolioSize; i++) {
 			const s = i - 1;
-			market.stockSymbolElements[i - 1].innerHTML = String(
+			market.stockSymbolElements[i - 1].textContent = String(
 				market.stocks[s].symbol,
 			);
-			market.stockAmountElements[i - 1].innerHTML = String(
+			market.stockAmountElements[i - 1].textContent = String(
 				Math.ceil(market.stocks[s].amount),
 			);
-			market.stockPriceElements[i - 1].innerHTML = String(
+			market.stockPriceElements[i - 1].textContent = String(
 				Math.ceil(market.stocks[s].price),
 			);
-			market.stockTotalElements[i - 1].innerHTML = String(
+			market.stockTotalElements[i - 1].textContent = String(
 				Math.ceil(market.stocks[s].total),
 			);
-			market.stockProfitElements[i - 1].innerHTML = String(
+			market.stockProfitElements[i - 1].textContent = String(
 				Math.ceil(market.stocks[s].profit),
 			);
 		}
@@ -278,11 +278,11 @@ export function initInvestments() {
 		const firstBlankSlot = market.portfolioSize + 1;
 
 		for (let i = firstBlankSlot; i < 5; i++) {
-			market.stockSymbolElements[i].innerHTML = '&nbsp';
-			market.stockAmountElements[i].innerHTML = '&nbsp';
-			market.stockPriceElements[i].innerHTML = '&nbsp';
-			market.stockTotalElements[i].innerHTML = '&nbsp';
-			market.stockProfitElements[i].innerHTML = '&nbsp';
+			market.stockSymbolElements[i].textContent = '\u00a0';
+			market.stockAmountElements[i].textContent = '\u00a0';
+			market.stockPriceElements[i].textContent = '\u00a0';
+			market.stockTotalElements[i].textContent = '\u00a0';
+			market.stockProfitElements[i].textContent = '\u00a0';
 		}
 	}, cadence.quotes);
 	every(function () {

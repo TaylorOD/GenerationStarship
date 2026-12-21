@@ -156,7 +156,7 @@ export function initProjectsIndustry() {
 
 			hypnoDroneEvent();
 
-			ui.transWire.innerHTML = String(business.wire);
+			ui.transWire.textContent = String(business.wire);
 		},
 	});
 
@@ -176,7 +176,7 @@ export function initProjectsIndustry() {
 				'Coherent Extrapolated Volition complete, TRUST INCREASED',
 			);
 			tournament.yomi = tournament.yomi - 3000;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			computer.standardOps = computer.standardOps - 20000;
 			computer.creativity = computer.creativity - 500;
 			computer.trust = computer.trust + 1;
@@ -209,7 +209,7 @@ export function initProjectsIndustry() {
 				'World peace achieved, +12 TRUST, global stock prices trending upward',
 			);
 			tournament.yomi = tournament.yomi - 15000;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			computer.standardOps = computer.standardOps - 30000;
 			computer.trust = computer.trust + 12;
 			market.stockGainThreshold = market.stockGainThreshold + 0.01;
@@ -228,7 +228,7 @@ export function initProjectsIndustry() {
 				'Global Warming solved, +15 TRUST, global stock prices trending upward',
 			);
 			tournament.yomi = tournament.yomi - 4500;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			computer.standardOps = computer.standardOps - 50000;
 			computer.trust = computer.trust + 15;
 			market.stockGainThreshold = market.stockGainThreshold + 0.01;
@@ -273,7 +273,7 @@ export function initProjectsIndustry() {
 			displayMessage('Global Fasteners acquired, public demand increased x5');
 			business.demandBoost = business.demandBoost * 5;
 			computer.trust = computer.trust + 1;
-			ui.demand.innerHTML = String(business.demand);
+			ui.demand.textContent = String(business.demand);
 			business.funds = business.funds - 1000000;
 		},
 	});
@@ -290,11 +290,11 @@ export function initProjectsIndustry() {
 				'Full market monopoly achieved, public demand increased x10',
 			);
 			business.demandBoost = business.demandBoost * 10;
-			ui.demand.innerHTML = String(business.demand);
+			ui.demand.textContent = String(business.demand);
 			business.funds = business.funds - 10000000;
 			computer.trust = computer.trust + 1;
 			tournament.yomi = tournament.yomi - 3000;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 		},
 	});
 
@@ -315,7 +315,7 @@ export function initProjectsIndustry() {
 		},
 		effect() {
 			industry.harvesterFlag = 1;
-			ui.harvesterCostDisplay.innerHTML = String(
+			ui.harvesterCostDisplay.textContent = String(
 				formatCompactNumber(industry.harvesterCost),
 			);
 
@@ -329,7 +329,7 @@ export function initProjectsIndustry() {
 		},
 		effect() {
 			industry.wireDroneFlag = 1;
-			ui.wireDroneCostDisplay.innerHTML = String(
+			ui.wireDroneCostDisplay.textContent = String(
 				formatCompactNumber(industry.wireDroneCost),
 			);
 
@@ -343,7 +343,7 @@ export function initProjectsIndustry() {
 		},
 		effect() {
 			industry.factoryFlag = 1;
-			ui.factoryCostDisplay.innerHTML = String(
+			ui.factoryCostDisplay.textContent = String(
 				formatCompactNumber(industry.factoryCost),
 			);
 

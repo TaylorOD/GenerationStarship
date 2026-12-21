@@ -22,90 +22,96 @@ import { formatLargeNumber } from './numbers.js';
 export function refresh() {
 	////////
 
-	ui.driftersKilled.innerHTML = String(formatLargeNumber(fleet.driftersKilled));
-	ui.availableMatterDisplay.innerHTML = String(
+	ui.driftersKilled.textContent = String(
+		formatLargeNumber(fleet.driftersKilled),
+	);
+	ui.availableMatterDisplay.textContent = String(
 		formatLargeNumber(industry.availableMatter),
 	);
-	ui.honorDisplay.innerHTML = String(
+	ui.honorDisplay.textContent = String(
 		formatWithCommas(Math.round(combat.honor)),
 	);
-	ui.clipmakerLevel2.innerHTML = String(business.clipmakerLevel);
-	ui.clipperCost.innerHTML = String(formatWithCommas(business.clipperCost, 2));
-	ui.acquiredMatterDisplay.innerHTML = String(
+	ui.clipmakerLevel2.textContent = String(business.clipmakerLevel);
+	ui.clipperCost.textContent = String(
+		formatWithCommas(business.clipperCost, 2),
+	);
+	ui.acquiredMatterDisplay.textContent = String(
 		formatLargeNumber(industry.acquiredMatter),
 	);
-	ui.nanoWire.innerHTML = String(formatLargeNumber(business.wire));
-	ui.probesBornDisplay.innerHTML = String(
+	ui.nanoWire.textContent = String(formatLargeNumber(business.wire));
+	ui.probesBornDisplay.textContent = String(
 		formatLargeNumber(fleet.probeDescendents),
 	);
-	ui.probesTotalDisplay.innerHTML = String(formatLargeNumber(fleet.probeCount));
-	ui.probesLaunchedDisplay.innerHTML = String(
+	ui.probesTotalDisplay.textContent = String(
+		formatLargeNumber(fleet.probeCount),
+	);
+	ui.probesLaunchedDisplay.textContent = String(
 		formatWithCommas(fleet.probeLaunchLevel),
 	);
-	ui.probeCostDisplay.innerHTML = String(formatLargeNumber(fleet.probeCost));
-	ui.probeCombatDisplay.innerHTML = String(fleet.probeCombat);
-	ui.probeWireDisplay.innerHTML = String(fleet.probeWire);
-	ui.probeHarvDisplay.innerHTML = String(fleet.probeHarv);
-	ui.probeFacDisplay.innerHTML = String(fleet.probeFac);
-	ui.probeRepDisplay.innerHTML = String(fleet.probeRep);
-	ui.probeHazDisplay.innerHTML = String(fleet.probeHaz);
-	ui.probeNavDisplay.innerHTML = String(fleet.probeNav);
-	ui.probeSpeedDisplay.innerHTML = String(fleet.probeSpeed);
-	ui.probeTrustDisplay.innerHTML = String(fleet.probeTrust);
-	ui.memory.innerHTML = String(computer.memory);
-	ui.processors.innerHTML = String(computer.processors);
-	ui.margin.innerHTML = String(business.margin.toFixed(2));
-	ui.marketingLvl.innerHTML = String(business.marketingLevel);
-	ui.adCost.innerHTML = String(formatWithCommas(business.adCost, 2));
-	ui.factoryCostDisplay.innerHTML = String(
+	ui.probeCostDisplay.textContent = String(formatLargeNumber(fleet.probeCost));
+	ui.probeCombatDisplay.textContent = String(fleet.probeCombat);
+	ui.probeWireDisplay.textContent = String(fleet.probeWire);
+	ui.probeHarvDisplay.textContent = String(fleet.probeHarv);
+	ui.probeFacDisplay.textContent = String(fleet.probeFac);
+	ui.probeRepDisplay.textContent = String(fleet.probeRep);
+	ui.probeHazDisplay.textContent = String(fleet.probeHaz);
+	ui.probeNavDisplay.textContent = String(fleet.probeNav);
+	ui.probeSpeedDisplay.textContent = String(fleet.probeSpeed);
+	ui.probeTrustDisplay.textContent = String(fleet.probeTrust);
+	ui.memory.textContent = String(computer.memory);
+	ui.processors.textContent = String(computer.processors);
+	ui.margin.textContent = String(business.margin.toFixed(2));
+	ui.marketingLvl.textContent = String(business.marketingLevel);
+	ui.adCost.textContent = String(formatWithCommas(business.adCost, 2));
+	ui.factoryCostDisplay.textContent = String(
 		formatLargeNumber(industry.factoryCost),
 	);
-	ui.factoryLevelDisplay.innerHTML = String(industry.factoryLevel);
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.factoryLevelDisplay.textContent = String(industry.factoryLevel);
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.wireDroneCostDisplay.innerHTML = String(
+	ui.wireDroneCostDisplay.textContent = String(
 		formatLargeNumber(industry.wireDroneCost),
 	);
-	ui.wireDroneLevelDisplay.innerHTML = String(industry.wireDroneLevel);
-	ui.harvesterCostDisplay.innerHTML = String(
+	ui.wireDroneLevelDisplay.textContent = String(industry.wireDroneLevel);
+	ui.harvesterCostDisplay.textContent = String(
 		formatLargeNumber(industry.harvesterCost),
 	);
-	ui.harvesterLevelDisplay.innerHTML = String(industry.harvesterLevel);
-	ui.megaClipperCost.innerHTML = String(
+	ui.harvesterLevelDisplay.textContent = String(industry.harvesterLevel);
+	ui.megaClipperCost.textContent = String(
 		formatWithCommas(business.megaClipperCost),
 	);
-	ui.megaClipperLevel.innerHTML = String(business.megaClipperLevel);
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
-	ui.investUpgradeCost.innerHTML = String(
+	ui.megaClipperLevel.textContent = String(business.megaClipperLevel);
+	ui.investmentBankroll.textContent = String(formatWithCommas(market.bankroll));
+	ui.secValue.textContent = String(formatWithCommas(market.securitiesValue));
+	ui.portValue.textContent = String(formatWithCommas(market.portfolioValue));
+	ui.investUpgradeCost.textContent = String(
 		formatWithCommas(market.investUpgradeCost),
 	);
-	ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
-	ui.investmentLevel.innerHTML = String(market.investLevel);
-	ui.prestigeUcounter.innerHTML = String(run.prestigeU + 1);
-	ui.prestigeScounter.innerHTML = String(run.prestigeS + 1);
-	ui.newTourneyCost.innerHTML = String(
+	ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
+	ui.investmentLevel.textContent = String(market.investLevel);
+	ui.prestigeUcounter.textContent = String(run.prestigeU + 1);
+	ui.prestigeScounter.textContent = String(run.prestigeS + 1);
+	ui.newTourneyCost.textContent = String(
 		formatWithCommas(tournament.tournamentCost),
 	);
 	tournament.tournamentInProgress = 0;
-	ui.maxTrustDisplay.innerHTML = String(formatWithCommas(fleet.maxTrust));
+	ui.maxTrustDisplay.textContent = String(formatWithCommas(fleet.maxTrust));
 	ui.victoryDiv.style.visibility = 'hidden';
-	ui.probeTrustCostDisplay.innerHTML = String(
+	ui.probeTrustCostDisplay.textContent = String(
 		formatWithCommas(fleet.probeTrustCost),
 	);
 	ui.tournamentResultsTable.style.display = 'none';
-	ui.farmCost.innerHTML = String(formatLargeNumber(industry.farmCost));
-	ui.batteryCost.innerHTML = String(formatLargeNumber(industry.batteryCost));
-	ui.farmLevel.innerHTML = String(formatWithCommas(industry.farmLevel));
-	ui.batteryLevel.innerHTML = String(formatWithCommas(industry.batteryLevel));
+	ui.farmCost.textContent = String(formatLargeNumber(industry.farmCost));
+	ui.batteryCost.textContent = String(formatLargeNumber(industry.batteryCost));
+	ui.farmLevel.textContent = String(formatWithCommas(industry.farmLevel));
+	ui.batteryLevel.textContent = String(formatWithCommas(industry.batteryLevel));
 
 	updateDronePrices();
-	ui.harvesterCostDisplay.innerHTML = String(
+	ui.harvesterCostDisplay.textContent = String(
 		formatLargeNumber(industry.harvesterCost),
 	);
-	ui.wireDroneCostDisplay.innerHTML = String(
+	ui.wireDroneCostDisplay.textContent = String(
 		formatLargeNumber(industry.wireDroneCost),
 	);
 

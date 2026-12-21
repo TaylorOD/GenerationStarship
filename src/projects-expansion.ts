@@ -89,7 +89,7 @@ export function initProjectsExpansion() {
 			batteryReboot();
 			industry.farmLevel = 1;
 			industry.powerMultiplier = 1;
-			ui.probeCostDisplay.innerHTML = String(
+			ui.probeCostDisplay.textContent = String(
 				formatLargeNumber(fleet.probeCost),
 			);
 
@@ -267,7 +267,7 @@ export function initProjectsExpansion() {
 		},
 		effect() {
 			tournament.yomi = tournament.yomi - 50000;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			industry.droneBoost = 2;
 			displayMessage(
 				"Adversarial cohesion online. Each drone added to the flock increases every drone's output 2x.",
@@ -293,7 +293,7 @@ export function initProjectsExpansion() {
 		effect() {
 			tournament.yomiBoost = 2;
 			tournament.tournamentCost = 16000;
-			ui.newTourneyCost.innerHTML = String(
+			ui.newTourneyCost.textContent = String(
 				tournament.tournamentCost.toLocaleString(),
 			);
 			displayMessage('Yomi production doubled.');

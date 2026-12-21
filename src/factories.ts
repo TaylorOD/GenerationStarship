@@ -10,11 +10,11 @@ export function makeFactory() {
 	if (business.unusedClips >= industry.factoryCost) {
 		business.unusedClips = business.unusedClips - industry.factoryCost;
 		industry.factoryBill = industry.factoryBill + industry.factoryCost;
-		ui.unusedClipsDisplay.innerHTML = String(
+		ui.unusedClipsDisplay.textContent = String(
 			formatLargeNumber(business.unusedClips),
 		);
 		industry.factoryLevel++;
-		ui.factoryLevelDisplay.innerHTML = String(industry.factoryLevel);
+		ui.factoryLevelDisplay.textContent = String(industry.factoryLevel);
 		let fcmod = 1;
 		if (industry.factoryLevel > 0 && industry.factoryLevel < 8) {
 			fcmod = 11 - industry.factoryLevel;
@@ -40,7 +40,7 @@ export function makeFactory() {
 		updateUpgrades();
 
 		industry.factoryCost = industry.factoryCost * fcmod;
-		ui.factoryCostDisplay.innerHTML = String(
+		ui.factoryCostDisplay.textContent = String(
 			formatLargeNumber(industry.factoryCost),
 		);
 	}
@@ -57,13 +57,13 @@ export function makeHarvester(amount: number) {
 		}
 	}
 
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.harvesterLevelDisplay.innerHTML = String(
+	ui.harvesterLevelDisplay.textContent = String(
 		formatWithCommas(industry.harvesterLevel),
 	);
-	ui.harvesterCostDisplay.innerHTML = String(
+	ui.harvesterCostDisplay.textContent = String(
 		formatLargeNumber(industry.harvesterCost),
 	);
 
@@ -88,13 +88,13 @@ export function makeWireDrone(amount: number) {
 		}
 	}
 
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.wireDroneLevelDisplay.innerHTML = String(
+	ui.wireDroneLevelDisplay.textContent = String(
 		formatWithCommas(industry.wireDroneLevel),
 	);
-	ui.wireDroneCostDisplay.innerHTML = String(
+	ui.wireDroneCostDisplay.textContent = String(
 		formatLargeNumber(industry.wireDroneCost),
 	);
 
@@ -182,12 +182,12 @@ export function harvesterReboot() {
 	business.unusedClips = business.unusedClips + industry.harvesterBill;
 	industry.harvesterBill = 0;
 	updateDronePrices();
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.harvesterLevelDisplay.innerHTML = String(industry.harvesterLevel);
+	ui.harvesterLevelDisplay.textContent = String(industry.harvesterLevel);
 	industry.harvesterCost = 1000000;
-	ui.harvesterCostDisplay.innerHTML = String(
+	ui.harvesterCostDisplay.textContent = String(
 		formatLargeNumber(industry.harvesterCost),
 	);
 }
@@ -197,12 +197,12 @@ export function wireDroneReboot() {
 	business.unusedClips = business.unusedClips + industry.wireDroneBill;
 	industry.wireDroneBill = 0;
 	updateDronePrices();
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.wireDroneLevelDisplay.innerHTML = String(industry.wireDroneLevel);
+	ui.wireDroneLevelDisplay.textContent = String(industry.wireDroneLevel);
 	industry.wireDroneCost = 1000000;
-	ui.wireDroneCostDisplay.innerHTML = String(
+	ui.wireDroneCostDisplay.textContent = String(
 		formatLargeNumber(industry.wireDroneCost),
 	);
 }
@@ -211,12 +211,12 @@ export function factoryReboot() {
 	industry.factoryLevel = 0;
 	business.unusedClips = business.unusedClips + industry.factoryBill;
 	industry.factoryBill = 0;
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
-	ui.factoryLevelDisplay.innerHTML = String(industry.factoryLevel);
+	ui.factoryLevelDisplay.textContent = String(industry.factoryLevel);
 	industry.factoryCost = 100000000;
-	ui.factoryCostDisplay.innerHTML = String(
+	ui.factoryCostDisplay.textContent = String(
 		formatLargeNumber(industry.factoryCost),
 	);
 }
