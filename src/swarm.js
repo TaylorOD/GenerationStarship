@@ -91,8 +91,6 @@ export function updateSwarm() {
 		}
 
 		//        THE OLD WAY
-		//        giftCountdown = giftPeriod;
-		//        elapsedTime = 0;
 
 		//        THE NEW WAY
 		state.giftBits = 0;
@@ -128,8 +126,6 @@ export function updateSwarm() {
 
 	if (state.swarmStatus == 0) {
 		//       THE OLD WAY
-		//      elapsedTime = elapsedTime + 1;
-		//      giftCountdown = ((giftPeriod/Math.log(d)) / (sliderPos/100)) - elapsedTime;
 
 		//      THE NEW WAY
 		state.giftBitGenerationRate = Math.log(d) * (state.sliderPos / 100);

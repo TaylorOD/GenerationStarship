@@ -37,7 +37,6 @@ export function makeFactory() {
 		updateUpgrades();
 
 		state.factoryCost = state.factoryCost * fcmod;
-		//   factoryCost = Math.log(1.25,(factoryLevel+1))*100000000;
 		ui.factoryCostDisplay.innerHTML = formatLargeNumber(state.factoryCost);
 	}
 }

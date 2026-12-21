@@ -9,11 +9,6 @@ import { formatLargeNumber } from './numbers.js';
 
 // Saving and Loading
 export function refresh() {
-	//DEBUG
-
-	//    availableMatter = Math.pow(10, 24)*6000;
-	//    acquiredMatter = 0;
-
 	////////
 
 	ui.driftersKilled.innerHTML = formatLargeNumber(state.driftersKilled);
@@ -79,16 +74,12 @@ export function refresh() {
 	updatePower();
 	updatePowerPrices();
 
-	// HOT FIXES
-
 	if (state.project46.flag == 1) {
 		loadThrenody();
 	}
 
 	state.project218.uses = 1;
 	state.project219.uses = 1;
-
-	// DEBUG
 
 	if (state.battles.length > 0) {
 		state.battles.splice(0, 1);
