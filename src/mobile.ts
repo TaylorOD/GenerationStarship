@@ -42,8 +42,12 @@ export function mountMobile() {
 		if (board.scrollHeight > board.clientHeight)
 			board.scrollTop = board.scrollHeight;
 	}
+	const make = document.getElementById('btnMakePaperclip')!;
+	const home = make.parentElement!;
 	function apply() {
 		const mobile = root.dataset.theme === 'mobile';
+		if (mobile) panels.after(make);
+		else if (make.parentElement !== home) home.prepend(make);
 		for (const region of [board, panels])
 			if (mobile) region.tabIndex = 0;
 			else region.removeAttribute('tabindex');
