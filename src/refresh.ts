@@ -54,7 +54,7 @@ export function refresh() {
 	ui.memory.innerHTML = String(computer.memory);
 	ui.processors.innerHTML = String(computer.processors);
 	ui.margin.innerHTML = String(business.margin.toFixed(2));
-	ui.marketingLvl.innerHTML = String(business.marketingLvl);
+	ui.marketingLvl.innerHTML = String(business.marketingLevel);
 	ui.adCost.innerHTML = String(formatWithCommas(business.adCost, 2));
 	ui.factoryCostDisplay.innerHTML = String(
 		formatLargeNumber(industry.factoryCost),
@@ -76,8 +76,8 @@ export function refresh() {
 	);
 	ui.megaClipperLevel.innerHTML = String(business.megaClipperLevel);
 	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(market.secTotal));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
+	ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
 	ui.investUpgradeCost.innerHTML = String(
 		formatWithCommas(market.investUpgradeCost),
 	);
@@ -86,9 +86,9 @@ export function refresh() {
 	ui.prestigeUcounter.innerHTML = String(run.prestigeU + 1);
 	ui.prestigeScounter.innerHTML = String(run.prestigeS + 1);
 	ui.newTourneyCost.innerHTML = String(
-		formatWithCommas(tournament.tourneyCost),
+		formatWithCommas(tournament.tournamentCost),
 	);
-	tournament.tourneyInProg = 0;
+	tournament.tournamentInProgress = 0;
 	ui.maxTrustDisplay.innerHTML = String(formatWithCommas(fleet.maxTrust));
 	ui.victoryDiv.style.visibility = 'hidden';
 	ui.probeTrustCostDisplay.innerHTML = String(

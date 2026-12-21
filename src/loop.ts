@@ -52,11 +52,11 @@ export function initLoop() {
 		refresh();
 	}
 
-	run.welcomeMsg = 'Welcome to Universal Paperclips';
-	run.welcomeIdx = 0;
+	run.welcomeMessage = 'Welcome to Universal Paperclips';
+	run.welcomeIndex = 0;
 
-	run.saveTimer = 0;
-	run.secTimer = 0;
+	run.autosaveTicks = 0;
+	run.salesTicks = 0;
 	window.setInterval(tick, 10);
 	window.setInterval(slowTick, 100);
 }
@@ -66,9 +66,11 @@ function tick() {
 		run.ticks++;
 	}
 
-	if (run.welcomeIdx <= run.welcomeMsg.length) {
-		ui.readout1.innerHTML = String(run.welcomeMsg.substring(0, run.welcomeIdx));
-		run.welcomeIdx++;
+	if (run.welcomeIndex <= run.welcomeMessage.length) {
+		ui.readout1.innerHTML = String(
+			run.welcomeMessage.substring(0, run.welcomeIndex),
+		);
+		run.welcomeIndex++;
 	}
 
 	// Update clock in top right corner every 100 ms
@@ -85,7 +87,7 @@ function tick() {
 		calculateTrust();
 	}
 
-	if (computer.qFlag == 1) {
+	if (computer.quantumUnlocked == 1) {
 		quantumCompute();
 	}
 
@@ -96,21 +98,23 @@ function tick() {
 	// Clip Rate Tracker
 	business.clipRateTracker++;
 	if (business.clipRateTracker < 100) {
-		const cr = business.clips - business.prevClips;
-		business.clipRateTemp = business.clipRateTemp + cr;
-		business.prevClips = business.clips;
+		const newClips = business.clips - business.previousClips;
+		business.clipsThisSecond = business.clipsThisSecond + newClips;
+		business.previousClips = business.clips;
 	} else {
 		business.clipRateTracker = 0;
-		business.clipRate = business.clipRateTemp;
-		business.clipRateTemp = 0;
+		business.clipRate = business.clipsThisSecond;
+		business.clipsThisSecond = 0;
 	}
 
 	// Stock Report
 	if (market.investmentEngineFlag == 1) {
 		market.stockReportCounter++;
 		if (market.stockReportCounter >= 10000) {
-			const r = formatWithCommas(market.ledger + market.portTotal);
-			displayMessage('Lifetime investment revenue report: $' + r);
+			const lifetimeRevenue = formatWithCommas(
+				market.ledger + market.portfolioValue,
+			);
+			displayMessage('Lifetime investment revenue report: $' + lifetimeRevenue);
 			market.stockReportCounter = 0;
 		}
 	}
@@ -151,7 +155,7 @@ function tick() {
 
 	if (run.dismantle < 4) {
 		clipClick(
-			industry.powMod *
+			industry.powerMultiplier *
 				factoryMultiplier *
 				(Math.floor(industry.factoryLevel) * industry.factoryRate),
 		);
@@ -182,7 +186,7 @@ function tick() {
 	// Demand Curve
 
 	if (run.humanFlag == 1) {
-		business.marketing = Math.pow(1.1, business.marketingLvl - 1);
+		business.marketing = Math.pow(1.1, business.marketingLevel - 1);
 		business.demand =
 			(0.8 / business.margin) *
 			business.marketing *
@@ -213,18 +217,18 @@ function slowTick() {
 		}
 
 		// Fire Once a Second
-		run.secTimer++;
-		if (run.secTimer >= 10) {
+		run.salesTicks++;
+		if (run.salesTicks >= 10) {
 			calculateRev();
-			run.secTimer = 0;
+			run.salesTicks = 0;
 		}
 	}
 
 	// Auto-Save (every 5 seconds)
-	run.saveTimer++;
-	if (run.saveTimer >= 50) {
+	run.autosaveTicks++;
+	if (run.autosaveTicks >= 50) {
 		save();
-		run.saveTimer = 0;
+		run.autosaveTicks = 0;
 	}
 }
 

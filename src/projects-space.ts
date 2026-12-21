@@ -141,7 +141,7 @@ export function initProjectsSpace() {
 		trigger() {
 			return (
 				fleet.spaceFlag == 1 &&
-				tournament.strats.length >= 8 &&
+				tournament.strategies.length >= 8 &&
 				fleet.probeTrustCost > tournament.yomi
 			);
 		},

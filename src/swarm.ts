@@ -57,34 +57,36 @@ export function updateSwarm() {
 		Math.max(industry.harvesterLevel + 1, industry.wireDroneLevel + 1) /
 		Math.min(industry.harvesterLevel + 1, industry.wireDroneLevel + 1);
 
-	if (droneRatio < 1.5 && industry.disorgCounter > 1) {
-		industry.disorgCounter = industry.disorgCounter - 0.01;
+	if (droneRatio < 1.5 && industry.disorganizationCounter > 1) {
+		industry.disorganizationCounter = industry.disorganizationCounter - 0.01;
 	} else if (droneRatio > 1.5) {
 		let x = droneRatio / 10000;
 		if (x > 0.01) {
 			x = 0.01;
 		}
-		industry.disorgCounter = industry.disorgCounter + x;
+		industry.disorganizationCounter = industry.disorganizationCounter + x;
 	}
 
-	if (industry.disorgCounter >= 100) {
-		industry.disorgFlag = 1;
-		if (industry.disorgMsg == 0) {
+	if (industry.disorganizationCounter >= 100) {
+		industry.disorganized = 1;
+		if (industry.disorganizationMessage == 0) {
 			displayMessage(
 				'Imbalance between Harvester and Wire Drone levels has disorganized the Swarm',
 			);
-			industry.disorgMsg = 1;
+			industry.disorganizationMessage = 1;
 		}
 	}
 
-	const d = Math.floor(industry.harvesterLevel + industry.wireDroneLevel);
+	const droneCount = Math.floor(
+		industry.harvesterLevel + industry.wireDroneLevel,
+	);
 
-	ui.swarmSize.innerHTML = String(formatLargeNumber(d));
+	ui.swarmSize.innerHTML = String(formatLargeNumber(droneCount));
 	ui.swarmGifts.innerHTML = String(formatWithCommas(industry.swarmGifts, 0));
 
 	if (industry.giftCountdown <= 0) {
 		industry.nextGift = Math.round(
-			(Math.log10(d) * Number(industry.sliderPos)) / 100,
+			(Math.log10(droneCount) * Number(industry.sliderPos)) / 100,
 		);
 		if (industry.nextGift <= 0) {
 			industry.nextGift = 1;
@@ -105,7 +107,7 @@ export function updateSwarm() {
 		industry.giftBits = 0;
 	}
 
-	if (industry.powMod == 0) {
+	if (industry.powerMultiplier == 0) {
 		industry.swarmStatus = 6;
 	} else {
 		industry.swarmStatus = 0;
@@ -115,9 +117,9 @@ export function updateSwarm() {
 		industry.swarmStatus = 9;
 	}
 
-	if (d == 0) {
+	if (droneCount == 0) {
 		industry.swarmStatus = 7;
-	} else if (d == 1) {
+	} else if (droneCount == 1) {
 		industry.swarmStatus = 8;
 	}
 
@@ -129,7 +131,7 @@ export function updateSwarm() {
 		industry.swarmStatus = 3;
 	}
 
-	if (industry.disorgFlag == 1) {
+	if (industry.disorganized == 1) {
 		industry.swarmStatus = 5;
 	}
 
@@ -138,7 +140,7 @@ export function updateSwarm() {
 
 		//      THE NEW WAY
 		industry.giftBitGenerationRate =
-			Math.log(d) * (Number(industry.sliderPos) / 100);
+			Math.log(droneCount) * (Number(industry.sliderPos) / 100);
 		industry.giftBits = industry.giftBits + industry.giftBitGenerationRate;
 		industry.giftCountdown =
 			(industry.giftPeriod - industry.giftBits) /
@@ -190,9 +192,9 @@ export function updateSwarm() {
 export function synchSwarm() {
 	tournament.yomi = tournament.yomi - industry.synchCost;
 	ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
-	industry.disorgFlag = 0;
-	industry.disorgCounter = 0;
-	industry.disorgMsg = 0;
+	industry.disorganized = 0;
+	industry.disorganizationCounter = 0;
+	industry.disorganizationMessage = 0;
 }
 
 export function entertainSwarm() {

@@ -155,7 +155,7 @@ export function initProjectsEnding() {
 			return computer.operations >= 100000;
 		},
 		effect() {
-			tournament.autoTourneyFlag = 0;
+			tournament.autoTournamentUnlocked = 0;
 			research.project213.flag = 1;
 			run.dismantle = 4;
 			computer.standardOps = computer.standardOps - 100000;

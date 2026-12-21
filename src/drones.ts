@@ -10,21 +10,22 @@ export function acquireMatter() {
 			dbsth = industry.droneBoost * Math.floor(industry.harvesterLevel);
 		}
 
-		let mtr =
-			industry.powMod *
+		let harvestedMatter =
+			industry.powerMultiplier *
 			dbsth *
 			Math.floor(industry.harvesterLevel) *
 			industry.harvesterRate;
 
-		mtr = mtr * ((200 - Number(industry.sliderPos)) / 100);
+		harvestedMatter =
+			harvestedMatter * ((200 - Number(industry.sliderPos)) / 100);
 
-		if (mtr > industry.availableMatter) {
-			mtr = industry.availableMatter;
+		if (harvestedMatter > industry.availableMatter) {
+			harvestedMatter = industry.availableMatter;
 		}
 
-		industry.availableMatter = industry.availableMatter - mtr;
+		industry.availableMatter = industry.availableMatter - harvestedMatter;
 
-		industry.acquiredMatter = industry.acquiredMatter + mtr;
+		industry.acquiredMatter = industry.acquiredMatter + harvestedMatter;
 		ui.availableMatterDisplay.innerHTML = String(
 			formatLargeNumber(industry.availableMatter),
 		);
@@ -32,7 +33,7 @@ export function acquireMatter() {
 			formatLargeNumber(industry.acquiredMatter),
 		);
 
-		ui.maps.innerHTML = String(formatLargeNumber(mtr * 100));
+		ui.maps.innerHTML = String(formatLargeNumber(harvestedMatter * 100));
 	} else {
 		ui.maps.innerHTML = String(0);
 	}
@@ -45,26 +46,27 @@ export function processMatter() {
 			dbstw = industry.droneBoost * Math.floor(industry.wireDroneLevel);
 		}
 
-		let a =
-			industry.powMod *
+		let processedAmount =
+			industry.powerMultiplier *
 			dbstw *
 			Math.floor(industry.wireDroneLevel) *
 			industry.wireDroneRate;
 
-		a = a * ((200 - Number(industry.sliderPos)) / 100);
+		processedAmount =
+			processedAmount * ((200 - Number(industry.sliderPos)) / 100);
 
-		if (a > industry.acquiredMatter) {
-			a = industry.acquiredMatter;
+		if (processedAmount > industry.acquiredMatter) {
+			processedAmount = industry.acquiredMatter;
 		}
 
-		industry.acquiredMatter = industry.acquiredMatter - a;
-		business.wire = business.wire + a;
+		industry.acquiredMatter = industry.acquiredMatter - processedAmount;
+		business.wire = business.wire + processedAmount;
 		ui.acquiredMatterDisplay.innerHTML = String(
 			formatLargeNumber(industry.acquiredMatter),
 		);
 		ui.nanoWire.innerHTML = String(formatLargeNumber(business.wire));
 
-		ui.wpps.innerHTML = String(formatLargeNumber(a * 100));
+		ui.wpps.innerHTML = String(formatLargeNumber(processedAmount * 100));
 	} else {
 		ui.wpps.innerHTML = String(0);
 	}

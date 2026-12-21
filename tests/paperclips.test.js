@@ -95,7 +95,7 @@ async function sample({ page, legacy }, phase) {
 					standardOps: 900,
 					operations: 900,
 					clipmakerLevel: 1,
-					qFlag: 1,
+					[legacy ? 'qFlag' : 'quantumUnlocked']: 1,
 				});
 				window.advance(100);
 				click('projectButton1');
@@ -161,7 +161,10 @@ async function sample({ page, legacy }, phase) {
 			}
 			window.advance(5000);
 			if (!localStorage.saveGame) throw Error('autosave failed');
-			if (phase === 'tournament' && s.tourneyInProg !== 0)
+			if (
+				phase === 'tournament' &&
+				s[legacy ? 'tourneyInProg' : 'tournamentInProgress'] !== 0
+			)
 				throw Error('unfinished tournament');
 			if (phase === 'battle' && !s.battleFlag)
 				throw Error('battle did not start');
@@ -263,7 +266,7 @@ test('compare the original patch with the modules', async (t) => {
 					new Set(research.activeProjects).size ===
 						research.activeProjects.length &&
 					document.querySelector('#stratPicker').options.length ===
-						tournament.strats.length + 1;
+						tournament.strategies.length + 1;
 				load(2);
 				return ok && business.clips === 42;
 			});

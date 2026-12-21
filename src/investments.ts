@@ -27,7 +27,7 @@ export function investDeposit() {
 	business.funds = 0;
 	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
 	ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
 }
 
 export function investWithdraw() {
@@ -36,13 +36,13 @@ export function investWithdraw() {
 	market.bankroll = 0;
 	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
 	ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
 }
 
 export function stockShop() {
-	let budget = Math.ceil(market.portTotal / market.riskiness);
-	const r = 11 - market.riskiness;
-	let reserves = Math.ceil(market.portTotal / r);
+	let budget = Math.ceil(market.portfolioValue / market.riskiness);
+	const riskFactor = 11 - market.riskiness;
+	let reserves = Math.ceil(market.portfolioValue / riskFactor);
 	if (market.riskiness == 1) {
 		reserves = 0;
 	}
@@ -50,7 +50,7 @@ export function stockShop() {
 	if (
 		market.bankroll - budget < reserves &&
 		market.riskiness == 1 &&
-		market.bankroll > market.portTotal / 10
+		market.bankroll > market.portfolioValue / 10
 	) {
 		budget = market.bankroll;
 	} else if (market.bankroll - budget < reserves && market.riskiness == 1) {
@@ -60,7 +60,7 @@ export function stockShop() {
 	}
 
 	if (
-		market.portfolioSize < market.maxPort &&
+		market.portfolioSize < market.maxPortfolioSize &&
 		market.bankroll >= 5 &&
 		budget >= 1 &&
 		market.bankroll - budget >= reserves
@@ -73,65 +73,65 @@ export function stockShop() {
 
 export function createStock(dollars: number) {
 	market.stockID++;
-	const sym = generateSymbol();
+	const symbol = generateSymbol();
 	const roll = Math.random();
-	let pri;
+	let price;
 	if (roll > 0.99) {
-		pri = Math.ceil(Math.random() * 3000);
+		price = Math.ceil(Math.random() * 3000);
 	} else if (roll > 0.85) {
-		pri = Math.ceil(Math.random() * 500);
+		price = Math.ceil(Math.random() * 500);
 	} else if (roll > 0.6) {
-		pri = Math.ceil(Math.random() * 150);
+		price = Math.ceil(Math.random() * 150);
 	} else if (roll > 0.2) {
-		pri = Math.ceil(Math.random() * 50);
+		price = Math.ceil(Math.random() * 50);
 	} else {
-		pri = Math.ceil(Math.random() * 15);
+		price = Math.ceil(Math.random() * 15);
 	}
 
-	if (pri > dollars) {
-		pri = Math.ceil(dollars * roll);
+	if (price > dollars) {
+		price = Math.ceil(dollars * roll);
 	}
 
-	let amt = Math.floor(dollars / pri);
-	if (amt > 1000000) {
-		amt = 1000000;
+	let shares = Math.floor(dollars / price);
+	if (shares > 1000000) {
+		shares = 1000000;
 	}
 
 	const newStock = {
 		id: market.stockID,
-		symbol: sym,
-		price: pri,
-		amount: amt,
-		total: pri * amt,
+		symbol: symbol,
+		price: price,
+		amount: shares,
+		total: price * shares,
 		profit: 0,
 		age: 0,
 	};
 
 	market.stocks.push(newStock);
 	market.portfolioSize = market.stocks.length;
-	market.bankroll = market.bankroll - pri * amt;
+	market.bankroll = market.bankroll - price * shares;
 	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(market.secTotal));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
+	ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
 }
 
 export function sellStock() {
 	market.bankroll = market.bankroll + market.stocks[0].total;
 	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(market.secTotal));
-	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
+	ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
 	market.stocks.splice(0, 1);
 	market.portfolioSize = market.stocks.length;
 }
 
 export function generateSymbol() {
 	let ltrNum = 0;
-	const x = Math.random();
-	if (x <= 0.01) {
+	const riskRoll = Math.random();
+	if (riskRoll <= 0.01) {
 		ltrNum = 1;
-	} else if (x <= 0.1) {
+	} else if (riskRoll <= 0.1) {
 		ltrNum = 2;
-	} else if (x <= 0.4) {
+	} else if (riskRoll <= 0.4) {
 		ltrNum = 3;
 	} else {
 		ltrNum = 4;
@@ -217,12 +217,12 @@ export function initInvestments() {
 	];
 	market.portfolioSize = 0;
 	market.stockID = 0;
-	market.secTotal = 0;
-	market.portTotal = 0;
+	market.securitiesValue = 0;
+	market.portfolioValue = 0;
 	market.sellDelay = 0;
 	market.riskiness = 5;
-	market.maxPort = 5;
-	market.m = 0;
+	market.maxPortfolioSize = 5;
+	market.stockValueTotal = 0;
 	market.investLevel = 0;
 	market.investUpgradeCost = 100;
 	market.stockGainThreshold = 0.5;
@@ -239,18 +239,18 @@ export function initInvestments() {
 			market.riskiness = 1;
 		}
 
-		market.m = 0;
+		market.stockValueTotal = 0;
 
 		for (let i = 0; i < market.portfolioSize; i++) {
-			market.m = market.m + market.stocks[i].total;
+			market.stockValueTotal = market.stockValueTotal + market.stocks[i].total;
 		}
 
-		market.secTotal = market.m;
+		market.securitiesValue = market.stockValueTotal;
 
-		market.portTotal = market.bankroll + market.secTotal;
+		market.portfolioValue = market.bankroll + market.securitiesValue;
 
-		ui.secValue.innerHTML = String(formatWithCommas(market.secTotal));
-		ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
+		ui.secValue.innerHTML = String(formatWithCommas(market.securitiesValue));
+		ui.portValue.innerHTML = String(formatWithCommas(market.portfolioValue));
 
 		market.portfolioSize = market.stocks.length;
 

@@ -53,7 +53,7 @@ export function updateControls() {
 		formatLargeNumber(Math.round(business.clips)),
 	);
 
-	if (tournament.autoTourneyFlag == 1) {
+	if (tournament.autoTournamentUnlocked == 1) {
 		ui.autoTourneyStatusDiv.style.display = '';
 		ui.autoTourneyControl.style.display = '';
 	} else {
@@ -61,22 +61,22 @@ export function updateControls() {
 		ui.autoTourneyControl.style.display = 'none';
 	}
 
-	ui.qCompDisplay.style.opacity = String(computer.qFade);
-	computer.qFade = computer.qFade - 0.001;
+	ui.qCompDisplay.style.opacity = String(computer.quantumFade);
+	computer.quantumFade = computer.quantumFade - 0.001;
 
 	ui.wireBuyerDiv.style.display = business.wireBuyerFlag == 1 ? '' : 'none';
 
 	if (
 		tournament.resultsFlag == 1 &&
-		tournament.autoTourneyFlag == 1 &&
-		tournament.autoTourneyStatus == 1 &&
+		tournament.autoTournamentUnlocked == 1 &&
+		tournament.autoTournamentEnabled == 1 &&
 		ui.tournamentResultsTable.style.display == ''
 	) {
 		tournament.resultsTimer++;
 
 		if (
 			tournament.resultsTimer >= 300 &&
-			computer.operations >= tournament.tourneyCost
+			computer.operations >= tournament.tournamentCost
 		) {
 			newTourney();
 			runTourney();
@@ -146,8 +146,8 @@ export function updateControls() {
 		ui.btnAddMem.disabled = false;
 	}
 	ui.btnNewTournament.disabled = !(
-		computer.operations >= tournament.tourneyCost &&
-		tournament.tourneyInProg == 0
+		computer.operations >= tournament.tournamentCost &&
+		tournament.tournamentInProgress == 0
 	);
 	ui.btnImproveInvestments.disabled =
 		tournament.yomi < market.investUpgradeCost;
@@ -233,7 +233,7 @@ export function updateControls() {
 		ui.wireDroneDiv.style.display = 'none';
 	}
 
-	ui.qComputing.style.display = computer.qFlag === 0 ? 'none' : '';
+	ui.qComputing.style.display = computer.quantumUnlocked === 0 ? 'none' : '';
 
 	ui.btnMakeFactory.disabled = business.unusedClips < industry.factoryCost;
 
