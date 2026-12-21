@@ -46,7 +46,18 @@ export function hypnoDroneEvent() {
 	longBlink(ui.hypnoDroneEventDiv);
 }
 
-//  MESSAGES
+// Restore the visible lines without replaying announcements or recording duplicates.
+export function restoreMessages(slot: string) {
+	const messages = host.story?.load(slot);
+	if (!messages) return;
+	const restored = messages.length > 1;
+	run.welcomeIndex = restored ? run.welcomeMessage.length + 1 : 0;
+	for (const line of [1, 2, 3, 4, 5, 6, 7, 8] as const)
+		ui[`readout${line}`].textContent = restored
+			? (messages.at(-line) ?? '')
+			: '';
+}
+
 export function displayMessage(msg: string) {
 	host.message?.(msg);
 	ui.readout8.textContent = String(ui.readout7.textContent);

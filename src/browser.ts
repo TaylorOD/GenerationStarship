@@ -1,6 +1,6 @@
 import { projectCard } from './components.js';
 import { soundtrack as music } from './soundtrack.js';
-import { recordMessage } from './history.js';
+import { recordMessage, story } from './history.js';
 import { outputIds } from './output-ids.js';
 import { beforeCalculation, present } from './presentation.js';
 import { bindOutput, paintBattle } from './render.js';
@@ -23,7 +23,8 @@ export const browser: Platform = {
 		]),
 	) as Platform['outputs'],
 	storage: localStorage,
-	message: (text) => present(() => recordMessage(text)),
+	story,
+	message: recordMessage,
 	showProject(project) {
 		return bindOutput(undefined, () => {
 			const button = projectCard(project);

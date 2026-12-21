@@ -29,6 +29,9 @@ export async function checkStoryScroll(page) {
 		const { displayMessage } = await import('./src/messages.js');
 		for (let i = 1; i <= 550; i++) displayMessage('Message ' + i);
 	});
+	await page.reload();
+	await page.evaluate(() => window.advance(500));
+	assert.equal(await page.locator('#readout1').textContent(), 'Message 550');
 	const oldest = lines.locator('.storyArchive > div').first();
 	const welcome = 'Welcome to Universal Paperclips';
 	assert.equal(await oldest.textContent(), welcome);
