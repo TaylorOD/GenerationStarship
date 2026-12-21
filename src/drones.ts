@@ -18,7 +18,7 @@ export function acquireMatter() {
 			industry.harvesterRate;
 
 		harvestedMatter =
-			harvestedMatter * ((200 - Number(industry.sliderPos)) / 100);
+			harvestedMatter * ((200 - Number(industry.swarmSliderPosition)) / 100);
 
 		if (harvestedMatter > industry.availableMatter) {
 			harvestedMatter = industry.availableMatter;
@@ -54,7 +54,7 @@ export function processMatter() {
 			industry.wireDroneRate;
 
 		processedAmount =
-			processedAmount * ((200 - Number(industry.sliderPos)) / 100);
+			processedAmount * ((200 - Number(industry.swarmSliderPosition)) / 100);
 
 		if (processedAmount > industry.acquiredMatter) {
 			processedAmount = industry.acquiredMatter;

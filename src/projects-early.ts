@@ -15,7 +15,7 @@ export function initProjectsEarly() {
 			displayMessage('AutoClipper performance boosted by 25%');
 
 			business.clipperBoost = business.clipperBoost + 0.25;
-			business.boostLvl = 1;
+			business.clipperBoostLevel = 1;
 		},
 	});
 
@@ -56,25 +56,25 @@ export function initProjectsEarly() {
 
 	research.project4 = registerProject('project4', {
 		trigger() {
-			return business.boostLvl == 1;
+			return business.clipperBoostLevel == 1;
 		},
 		effect() {
 			displayMessage('AutoClipper performance boosted by another 50%');
 
 			business.clipperBoost = business.clipperBoost + 0.5;
-			business.boostLvl = 2;
+			business.clipperBoostLevel = 2;
 		},
 	});
 
 	research.project5 = registerProject('project5', {
 		trigger() {
-			return business.boostLvl == 2;
+			return business.clipperBoostLevel == 2;
 		},
 		effect() {
 			displayMessage('AutoClipper performance boosted by another 75%');
 
 			business.clipperBoost = business.clipperBoost + 0.75;
-			business.boostLvl = 3;
+			business.clipperBoostLevel = 3;
 		},
 	});
 
@@ -259,7 +259,7 @@ export function initProjectsEarly() {
 			return research.project17.flag == 1 && run.humanFlag == 0;
 		},
 		effect() {
-			business.tothFlag = 1;
+			business.unusedClipsUnlocked = 1;
 			displayMessage('New capability: build machinery out of clips');
 		},
 	});

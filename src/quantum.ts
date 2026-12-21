@@ -18,29 +18,30 @@ export function quantumCompute() {
 export function computeQuantumOperations() {
 	computer.quantumFade = 1;
 
-	let q = 0;
+	let chipTotal = 0;
 
 	if (computer.qChips[0].active == 0) {
 		ui.qCompDisplay.textContent = 'Need Photonic Chips';
 	} else {
 		for (let i = 0; i < computer.qChips.length; i++) {
-			q = q + computer.qChips[i].value;
+			chipTotal = chipTotal + computer.qChips[i].value;
 		}
 
-		let qq = Math.ceil(q * 360);
+		let generatedOperations = Math.ceil(chipTotal * 360);
 		const buffer = computer.memory * 1000 - computer.standardOps;
 		const damper = computer.tempOps / 100 + 5;
 
-		if (qq > buffer) {
-			computer.tempOps = computer.tempOps + Math.ceil(qq / damper) - buffer;
-			qq = buffer;
+		if (generatedOperations > buffer) {
+			computer.tempOps =
+				computer.tempOps + Math.ceil(generatedOperations / damper) - buffer;
+			generatedOperations = buffer;
 			computer.operationsFade = 0.01;
-			computer.opFadeTimer = 0;
+			computer.operationsFadeTimer = 0;
 		}
 
-		computer.standardOps = computer.standardOps + qq;
+		computer.standardOps = computer.standardOps + generatedOperations;
 		ui.qCompDisplay.textContent = String(
-			'qOps: ' + formatWithCommas(Math.ceil(q * 360)),
+			'qOps: ' + formatWithCommas(Math.ceil(chipTotal * 360)),
 		);
 	}
 }

@@ -52,7 +52,7 @@ export function mountHistory() {
 	const lines = document.createElement('div');
 	lines.className = 'storyLines';
 	lines.tabIndex = 0;
-	const old = board.querySelector('.consoleOld')!;
+	const previousMessages = board.querySelector('.consoleOld')!;
 	const latest = board.querySelector('.console')!;
 	const clock = document.getElementById('readoutClock')!;
 	const anchor = clock.nextSibling;
@@ -60,7 +60,7 @@ export function mountHistory() {
 		// On a short screen, start at the first word of a long new message.
 		if (lines.isConnected)
 			lines.scrollTop = Math.min(
-				old.getBoundingClientRect().height,
+				previousMessages.getBoundingClientRect().height,
 				lines.scrollHeight - lines.clientHeight,
 			);
 	};
@@ -74,13 +74,13 @@ export function mountHistory() {
 		if (document.documentElement.dataset.theme === 'mobile') {
 			board.prepend(toggle);
 			board.append(clock, lines);
-			lines.append(old, latest);
+			lines.append(previousMessages, latest);
 			follow();
 			board.after(panel);
 		} else {
 			if (lines.isConnected) {
-				old.insertBefore(clock, anchor);
-				board.append(old, latest);
+				previousMessages.insertBefore(clock, anchor);
+				board.append(previousMessages, latest);
 				lines.remove();
 			}
 			toggle.remove();

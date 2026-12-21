@@ -139,12 +139,12 @@ export function generateSymbol() {
 		ltrNum = 4;
 	}
 
-	const y = Math.floor(Math.random() * 26);
-	let name = market.alphabet[y];
+	const firstLetterIndex = Math.floor(Math.random() * 26);
+	let name = market.alphabet[firstLetterIndex];
 
 	for (let i = 1; i < ltrNum; i++) {
-		const z = Math.floor(Math.random() * 26);
-		name = name.concat(market.alphabet[z]);
+		const letterIndex = Math.floor(Math.random() * 26);
+		name = name.concat(market.alphabet[letterIndex]);
 	}
 	return name;
 }
@@ -257,21 +257,21 @@ export function initInvestments() {
 		market.portfolioSize = market.stocks.length;
 
 		for (let i = 1; i <= market.portfolioSize; i++) {
-			const s = i - 1;
+			const stockIndex = i - 1;
 			market.stockSymbolElements[i - 1].textContent = String(
-				market.stocks[s].symbol,
+				market.stocks[stockIndex].symbol,
 			);
 			market.stockAmountElements[i - 1].textContent = String(
-				Math.ceil(market.stocks[s].amount),
+				Math.ceil(market.stocks[stockIndex].amount),
 			);
 			market.stockPriceElements[i - 1].textContent = String(
-				Math.ceil(market.stocks[s].price),
+				Math.ceil(market.stocks[stockIndex].price),
 			);
 			market.stockTotalElements[i - 1].textContent = String(
-				Math.ceil(market.stocks[s].total),
+				Math.ceil(market.stocks[stockIndex].total),
 			);
 			market.stockProfitElements[i - 1].textContent = String(
-				Math.ceil(market.stocks[s].profit),
+				Math.ceil(market.stocks[stockIndex].profit),
 			);
 		}
 

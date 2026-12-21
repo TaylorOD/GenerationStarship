@@ -171,33 +171,33 @@ export function runTourney() {
 export function pickWinner() {
 	tournament.results = [];
 
-	const temp = [];
-	let tempHigh = 0;
-	let tempWinnerPtr = 0;
+	const remainingStrategies = [];
+	let highestScore = 0;
+	let winnerIndex = 0;
 
-	// 1. Make a temp copy of the strats array
+	// 1. Make a remainingStrategies copy of the strats array
 
 	for (let i = 0; i < tournament.strategies.length; i++) {
-		temp[i] = tournament.strategies[i];
+		remainingStrategies[i] = tournament.strategies[i];
 	}
 
-	for (let n = 0; n < tournament.strategies.length; n++) {
-		tempHigh = 0;
-		tempWinnerPtr = 0;
+	for (let rank = 0; rank < tournament.strategies.length; rank++) {
+		highestScore = 0;
+		winnerIndex = 0;
 
-		// 2. Find a high scoring strat in temp
+		// 2. Find a high scoring strat in remainingStrategies
 
-		for (let i = 0; i < temp.length; i++) {
-			if (temp[i].currentScore > tempHigh) {
-				tempWinnerPtr = i;
-				tempHigh = temp[i].currentScore;
+		for (let i = 0; i < remainingStrategies.length; i++) {
+			if (remainingStrategies[i].currentScore > highestScore) {
+				winnerIndex = i;
+				highestScore = remainingStrategies[i].currentScore;
 			}
 		}
 
 		// 3. Move the high scoring strat to slot one in results
 
-		tournament.results.push(temp[tempWinnerPtr]);
-		temp.splice(tempWinnerPtr, 1);
+		tournament.results.push(remainingStrategies[winnerIndex]);
+		remainingStrategies.splice(winnerIndex, 1);
 	}
 
 	for (let i = 0; i < tournament.strategies.length; i++) {

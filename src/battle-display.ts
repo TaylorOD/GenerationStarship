@@ -95,74 +95,74 @@ function initRenderer() {
 	function updateGrid() {
 		//First clear grid out
 
-		let p;
+		let ship;
 		let row;
-		let col;
+		let column;
 		for (row = 0; row < combat.gridRows; row++) {
-			for (col = 0; col < combat.gridColumns; col++) {
-				combat.grid[row][col].ships.length = 0;
-				combat.grid[row][col].numShips = 0;
+			for (column = 0; column < combat.gridColumns; column++) {
+				combat.grid[row][column].ships.length = 0;
+				combat.grid[row][column].numShips = 0;
 			}
 		}
 
 		//update Grid cells with ships in each cell
 
 		for (let i = 0; i < combat.numShips; i++) {
-			p = combat.ships[i];
+			ship = combat.ships[i];
 			if (!combat.ships[i].alive) continue;
 
 			//figure out which grid cell the ship is in
 
-			p.gx = Math.floor(p.x * combat.inverseCellWidth);
-			p.gy = Math.floor(p.y * combat.inverseCellHeight);
+			ship.gridColumn = Math.floor(ship.x * combat.inverseCellWidth);
+			ship.gridRow = Math.floor(ship.y * combat.inverseCellHeight);
 
-			if (p.gx < 0) {
-				p.gx = 0;
+			if (ship.gridColumn < 0) {
+				ship.gridColumn = 0;
 			}
-			if (p.gy < 0) {
-				p.gy = 0;
+			if (ship.gridRow < 0) {
+				ship.gridRow = 0;
 			}
-			if (p.gx > combat.gridColumns - 1) {
-				p.gx = combat.gridColumns - 1;
+			if (ship.gridColumn > combat.gridColumns - 1) {
+				ship.gridColumn = combat.gridColumns - 1;
 			}
-			if (p.gy > combat.gridRows - 1) {
-				p.gy = combat.gridRows - 1;
+			if (ship.gridRow > combat.gridRows - 1) {
+				ship.gridRow = combat.gridRows - 1;
 			}
 
-			combat.grid[p.gy][p.gx].add(p); //add ship to this grid cell
+			combat.grid[ship.gridRow][ship.gridColumn].add(ship); //add ship to this grid cell
 		}
 	}
 
 	function doCombat() {
-		const pX = fleet.probeCombat * fleet.probeCombatBaseRate;
+		const probeAttack = fleet.probeCombat * fleet.probeCombatBaseRate;
 
-		const dX = fleet.drifterCombat;
+		const drifterAttack = fleet.drifterCombat;
 
-		let p;
+		let ship;
 		let row;
-		let col;
+		let column;
 		let numLeftTeam;
 		let numRightTeam;
 		let diceRoll;
-		let ooda = 0;
+		let speedBonus = 0;
 
 		if (fleet.attackSpeedFlag == 1) {
-			ooda = fleet.probeSpeed * 0.2;
+			speedBonus = fleet.probeSpeed * 0.2;
 		}
 
 		for (row = 0; row < combat.gridRows; row++) {
-			for (col = 0; col < combat.gridColumns; col++) {
+			for (column = 0; column < combat.gridColumns; column++) {
 				//First Check if there are enough ships in this cell to do combat
 
-				if (combat.grid[row][col].numShips < 2) continue;
+				if (combat.grid[row][column].numShips < 2) continue;
 
 				numLeftTeam = 0;
 				numRightTeam = 0;
 
-				for (let i = 0; i < combat.grid[row][col].numShips; i++) {
-					p = combat.grid[row][col].ships[i];
-					if (!p.alive) continue;
-					if (p.team == 0) numLeftTeam++;
+				for (let i = 0; i < combat.grid[row][column].numShips; i++) {
+					ship = combat.grid[row][column].ships[i];
+					if (!ship.alive) continue;
+					if (ship.team == 0) numLeftTeam++;
 					else numRightTeam++;
 				}
 
@@ -171,20 +171,22 @@ function initRenderer() {
 				//now we have at least one ship of each team in this cell.
 				//roll a weighted die to see if each ship gets killed
 
-				for (let i = 0; i < combat.grid[row][col].numShips; i++) {
-					p = combat.grid[row][col].ships[i];
-					if (p.team == 0) {
+				for (let i = 0; i < combat.grid[row][column].numShips; i++) {
+					ship = combat.grid[row][column].ships[i];
+					if (ship.team == 0) {
 						diceRoll =
-							Math.random() * dX * ((numRightTeam / numLeftTeam) * 0.5);
-						combat.deathThreshold = combat.deathThreshold + ooda;
+							Math.random() *
+							drifterAttack *
+							((numRightTeam / numLeftTeam) * 0.5);
+						combat.deathThreshold = combat.deathThreshold + speedBonus;
 					} else {
 						diceRoll =
-							(Math.random() * pX + fleet.probeCombat * 0.1) *
+							(Math.random() * probeAttack + fleet.probeCombat * 0.1) *
 							((numLeftTeam / numRightTeam) * 0.5);
 					}
 					if (diceRoll > combat.deathThreshold) {
-						p.alive = false;
-						if (p.team == 0) {
+						ship.alive = false;
+						if (ship.team == 0) {
 							combat.numLeftShips--;
 							if (combat.unitSize > fleet.probeCount) {
 								combat.unitSize = fleet.probeCount;
@@ -219,31 +221,51 @@ function initRenderer() {
 	}
 
 	function moveShips() {
-		let p;
+		let ship;
 		const centroid = findCentroid();
 
 		for (let i = 0; i < combat.numShips; i++) {
-			p = combat.ships[i];
-			if (!p.alive) {
-				if (p.framesDead < 10) {
+			ship = combat.ships[i];
+			if (!ship.alive) {
+				if (ship.framesDead < 10) {
 					//draw explosion
 					context.fillStyle = combat.explosionColor;
-					if (p.framesDead < 1) {
-						context.fillRect(p.x - 3, p.y - 3, 7, 7); //big square for one frame
-					} else if (p.framesDead < 2) {
-						context.fillRect(p.x - 1, p.y - 1, 3, 3); //little square for 1 frame
+					if (ship.framesDead < 1) {
+						context.fillRect(ship.x - 3, ship.y - 3, 7, 7); //big square for one frame
+					} else if (ship.framesDead < 2) {
+						context.fillRect(ship.x - 1, ship.y - 1, 3, 3); //little square for 1 frame
 					}
 					//4 little pixel squares moving out from the point of explosion
-					context.fillRect(p.x + p.framesDead, p.y + p.framesDead, 1, 1);
-					context.fillRect(p.x - p.framesDead, p.y + p.framesDead, 1, 1);
-					context.fillRect(p.x + p.framesDead, p.y - p.framesDead, 1, 1);
-					context.fillRect(p.x - p.framesDead, p.y - p.framesDead, 1, 1);
-					p.framesDead++;
+					context.fillRect(
+						ship.x + ship.framesDead,
+						ship.y + ship.framesDead,
+						1,
+						1,
+					);
+					context.fillRect(
+						ship.x - ship.framesDead,
+						ship.y + ship.framesDead,
+						1,
+						1,
+					);
+					context.fillRect(
+						ship.x + ship.framesDead,
+						ship.y - ship.framesDead,
+						1,
+						1,
+					);
+					context.fillRect(
+						ship.x - ship.framesDead,
+						ship.y - ship.framesDead,
+						1,
+						1,
+					);
+					ship.framesDead++;
 				}
 			} else {
-				moveSingleShip(p, centroid);
-				context.fillStyle = p.color;
-				context.fillRect(p.x - 1, p.y - 1, 2, 2);
+				moveSingleShip(ship, centroid);
+				context.fillStyle = ship.color;
+				context.fillRect(ship.x - 1, ship.y - 1, 2, 2);
 			}
 		}
 	}
@@ -270,81 +292,83 @@ function initRenderer() {
 		return centroid;
 	}
 
-	function moveSingleShip(p: Ship, centroid: { x: number; y: number }) {
+	function moveSingleShip(ship: Ship, centroid: { x: number; y: number }) {
 		//accelerate to group centroid
-		p.vx += (centroid.x - p.x) * 0.001;
-		p.vy += (centroid.y - p.y) * 0.001;
+		ship.velocityX += (centroid.x - ship.x) * 0.001;
+		ship.velocityY += (centroid.y - ship.y) * 0.001;
 
 		//accelerate to enemy ships in adjacent grid cells
 		let row;
-		let col;
-		let othership;
+		let column;
+		let otherShip;
 		let teammatesConsidered = 0;
 		for (
-			row = Math.max(p.gy - 1, 0);
-			row < Math.min(p.gy + 2, combat.gridRows);
+			row = Math.max(ship.gridRow - 1, 0);
+			row < Math.min(ship.gridRow + 2, combat.gridRows);
 			row++
 		) {
 			for (
-				col = Math.max(p.gx - 1, 0);
-				col < Math.min(p.gx + 2, combat.gridColumns);
-				col++
+				column = Math.max(ship.gridColumn - 1, 0);
+				column < Math.min(ship.gridColumn + 2, combat.gridColumns);
+				column++
 			) {
-				if (combat.grid[row][col].ships.length < 2) continue;
-				for (let i = 0; i < combat.grid[row][col].ships.length; i++) {
-					othership = combat.grid[row][col].ships[i];
-					if (!othership.alive) continue; //ignore dead ships
-					if (othership.team == p.team) {
+				if (combat.grid[row][column].ships.length < 2) continue;
+				for (let i = 0; i < combat.grid[row][column].ships.length; i++) {
+					otherShip = combat.grid[row][column].ships[i];
+					if (!otherShip.alive) continue; //ignore dead ships
+					if (otherShip.team == ship.team) {
 						teammatesConsidered++;
 
 						if (teammatesConsidered > 3) continue; //don't fixate on teammates
 
 						//mild acceleration to match teammates
-						p.vx += othership.vx * 0.01;
-						p.vy += othership.vy * 0.01;
+						ship.velocityX += otherShip.velocityX * 0.01;
+						ship.velocityY += otherShip.velocityY * 0.01;
 
 						//mild acceleration to get space from teammates
-						p.vx -= (othership.x - p.x) * 0.1;
-						p.vy -= (othership.y - p.y) * 0.1;
+						ship.velocityX -= (otherShip.x - ship.x) * 0.1;
+						ship.velocityY -= (otherShip.y - ship.y) * 0.1;
 					} else {
-						p.vx += othership.vx * 0.2;
-						p.vy += othership.vy * 0.2;
-						p.vx += (othership.x - p.x) * 0.2; // acceleration toward enemies
-						p.vy += (othership.y - p.y) * 0.2;
+						ship.velocityX += otherShip.velocityX * 0.2;
+						ship.velocityY += otherShip.velocityY * 0.2;
+						ship.velocityX += (otherShip.x - ship.x) * 0.2; // acceleration toward enemies
+						ship.velocityY += (otherShip.y - ship.y) * 0.2;
 					}
 				}
 			}
 		}
 
 		//limit speed to max
-		if (Math.abs(p.vx) > combat.maxShipSpeed)
-			p.vx = p.vx < 0 ? -combat.maxShipSpeed : combat.maxShipSpeed;
-		if (Math.abs(p.vy) > combat.maxShipSpeed)
-			p.vy = p.vy < 0 ? -combat.maxShipSpeed : combat.maxShipSpeed;
+		if (Math.abs(ship.velocityX) > combat.maxShipSpeed)
+			ship.velocityX =
+				ship.velocityX < 0 ? -combat.maxShipSpeed : combat.maxShipSpeed;
+		if (Math.abs(ship.velocityY) > combat.maxShipSpeed)
+			ship.velocityY =
+				ship.velocityY < 0 ? -combat.maxShipSpeed : combat.maxShipSpeed;
 
 		//move the ship
-		/*p.vx += Math.random() * .1;
-    p.vx += Math.random() * .1;
-    p.vx -= Math.random() * .1;
-    p.vx -= Math.random() * .1;*/
+		/*ship.velocityX += Math.random() * .1;
+    ship.velocityX += Math.random() * .1;
+    ship.velocityX -= Math.random() * .1;
+    ship.velocityX -= Math.random() * .1;*/
 
-		p.x += p.vx;
-		p.y += p.vy;
+		ship.x += ship.velocityX;
+		ship.y += ship.velocityY;
 
 		//bounce off edges
-		if (p.x > combat.arenaWidth) {
-			p.x = combat.arenaWidth;
-			p.vx = -combat.maxShipSpeed;
-		} else if (p.x < 0) {
-			p.x = 0;
-			p.vx = combat.maxShipSpeed;
+		if (ship.x > combat.arenaWidth) {
+			ship.x = combat.arenaWidth;
+			ship.velocityX = -combat.maxShipSpeed;
+		} else if (ship.x < 0) {
+			ship.x = 0;
+			ship.velocityX = combat.maxShipSpeed;
 		}
-		if (p.y > combat.arenaHeight) {
-			p.y = combat.arenaHeight;
-			p.vy = -combat.maxShipSpeed;
-		} else if (p.y < 0) {
-			p.y = 0;
-			p.vy = combat.maxShipSpeed;
+		if (ship.y > combat.arenaHeight) {
+			ship.y = combat.arenaHeight;
+			ship.velocityY = -combat.maxShipSpeed;
+		} else if (ship.y < 0) {
+			ship.y = 0;
+			ship.velocityY = combat.maxShipSpeed;
 		}
 	}
 
@@ -364,27 +388,27 @@ export class Cell {
 export class Ship {
 	alive = true;
 	framesDead = 0;
-	gx = 0;
-	gy = 0;
+	gridColumn = 0;
+	gridRow = 0;
 	x: number;
 	y: number;
-	vx: number;
-	vy: number;
+	velocityX: number;
+	velocityY: number;
 	color: string;
 	constructor(public team: 0 | 1) {
 		switch (team) {
 			case 0:
 				this.x = Math.random() * 0.2 * combat.arenaWidth;
 				this.y = Math.random() * combat.arenaHeight;
-				this.vx = Math.random() * combat.maxShipSpeed;
-				this.vy = Math.random() - 0.5;
+				this.velocityX = Math.random() * combat.maxShipSpeed;
+				this.velocityY = Math.random() - 0.5;
 				this.color = combat.leftFleetColor;
 				break;
 			case 1:
 				this.x = (Math.random() * 0.2 + 0.8) * combat.arenaWidth;
 				this.y = Math.random() * combat.arenaHeight;
-				this.vx = -1 * Math.random() * combat.maxShipSpeed;
-				this.vy = Math.random() - 0.5;
+				this.velocityX = -1 * Math.random() * combat.maxShipSpeed;
+				this.velocityY = Math.random() - 0.5;
 				this.color = combat.rightFleetColor;
 				break;
 		}
@@ -471,11 +495,11 @@ function battleRestart() {
 	//reset the grid
 
 	let row;
-	let col;
+	let column;
 	for (row = 0; row < combat.gridRows; row++) {
 		combat.grid[row] = new Array();
-		for (col = 0; col < combat.gridColumns; col++) {
-			combat.grid[row][col] = new Cell();
+		for (column = 0; column < combat.gridColumns; column++) {
+			combat.grid[row][column] = new Cell();
 		}
 	}
 

@@ -303,7 +303,7 @@ export function initProjectsIndustry() {
 			return research.projectsFlag == 1;
 		},
 		effect() {
-			business.revPerSecFlag = 1;
+			business.revenuePerSecondUnlocked = 1;
 
 			displayMessage('RevTracker online');
 		},

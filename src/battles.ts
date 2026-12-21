@@ -54,7 +54,7 @@ export function initBattles() {
 	fleet.attackSpeed = 0.2;
 	combat.battleSpeed = 0.2;
 	fleet.attackSpeedFlag = 0;
-	fleet.attackSpeedMod = 0.1;
+	fleet.attackSpeedModifier = 0.1;
 	combat.battles = [];
 	combat.battleID = 0;
 	combat.battleName = 'foo';

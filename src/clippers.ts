@@ -75,27 +75,29 @@ export function makeMegaClipper() {
 }
 
 export function updateUpgrades() {
-	let nfup = 0;
-	let ndup = 0;
+	let nextFactoryUpgrade = 0;
+	let nextDroneUpgrade = 0;
 
 	if (industry.maxFactoryLevel < 10) {
-		nfup = 10;
+		nextFactoryUpgrade = 10;
 	} else if (industry.maxFactoryLevel < 20) {
-		nfup = 20;
+		nextFactoryUpgrade = 20;
 	} else if (industry.maxFactoryLevel < 50) {
-		nfup = 50;
+		nextFactoryUpgrade = 50;
 	}
 
 	if (industry.maxDroneLevel < 500) {
-		ndup = 500;
+		nextDroneUpgrade = 500;
 	} else if (industry.maxDroneLevel < 5000) {
-		ndup = 5000;
+		nextDroneUpgrade = 5000;
 	} else if (industry.maxDroneLevel < 50000) {
-		ndup = 50000;
+		nextDroneUpgrade = 50000;
 	}
 
-	ui.nextFactoryUpgrade.textContent = String(formatWithCommas(nfup));
-	ui.nextDroneUpgrade.textContent = String(formatWithCommas(ndup));
+	ui.nextFactoryUpgrade.textContent = String(
+		formatWithCommas(nextFactoryUpgrade),
+	);
+	ui.nextDroneUpgrade.textContent = String(formatWithCommas(nextDroneUpgrade));
 }
 
 export function initClippers() {

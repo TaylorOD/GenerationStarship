@@ -1,3 +1,4 @@
+import { checkForBattles } from './battles.js';
 import { ui } from './ui.js';
 import { cadence, every } from './scheduler.js';
 import { saves } from './save-keys.js';
@@ -37,7 +38,6 @@ import {
 	spawnHarvesters,
 	spawnWireDrones,
 	drift,
-	war,
 } from './probes.js';
 import { acquireMatter, processMatter } from './drones.js';
 import { refresh } from './refresh.js';
@@ -173,7 +173,7 @@ function tick() {
 		spawnWireDrones();
 		spawnProbes();
 		drift();
-		war();
+		checkForBattles();
 	}
 
 	// Auto-Clipper

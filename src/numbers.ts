@@ -29,69 +29,75 @@ export function formatCompactNumber(number: number, decimals?: number) {
 }
 
 export function formatLargeNumber(userInput: number) {
-	let numToWorkOn;
+	let digits;
 	if (userInput < 0) {
 		console.log('Error, value less than 0');
 		return userInput.toString();
 	}
 
 	if (typeof userInput == 'number' || typeof userInput == 'string') {
-		numToWorkOn = '' + userInput;
+		digits = '' + userInput;
 	} else {
 		throw new Error('Invalid Input');
 	}
 
-	if (numToWorkOn.indexOf('e+') !== -1) {
-		const splittedExponentNum = numToWorkOn.split('e+');
-		let exponent = Number(splittedExponentNum[1]);
-		let str = '';
-		if (numToWorkOn.indexOf('.') !== -1) {
-			numToWorkOn = splittedExponentNum[0].split('.');
-			exponent -= numToWorkOn[1].length;
-			numToWorkOn = numToWorkOn.join('');
+	if (digits.indexOf('e+') !== -1) {
+		const exponentParts = digits.split('e+');
+		let exponent = Number(exponentParts[1]);
+		let trailingZeros = '';
+		if (digits.indexOf('.') !== -1) {
+			digits = exponentParts[0].split('.');
+			exponent -= digits[1].length;
+			digits = digits.join('');
 		} else {
-			numToWorkOn = splittedExponentNum[0];
+			digits = exponentParts[0];
 		}
 		while (exponent--) {
-			str = str + '0';
+			trailingZeros = trailingZeros + '0';
 		}
-		numToWorkOn = numToWorkOn + str;
-	} else if (numToWorkOn.indexOf('.') !== -1) {
-		const splittedDecimal = numToWorkOn.split('.');
-		const leftNum = splittedDecimal[0];
+		digits = digits + trailingZeros;
+	} else if (digits.indexOf('.') !== -1) {
+		const decimalParts = digits.split('.');
+		const integerPart = decimalParts[0];
 
-		numToWorkOn = leftNum;
+		digits = integerPart;
 	}
 
 	//Put limit check on the program, placevalue map should be increased to increase capacity
-	if (numToWorkOn.length >= 303) {
+	if (digits.length >= 303) {
 		throw new Error('Number out of bounds');
 	} else {
-		return convertToString(numToWorkOn);
+		return convertToString(digits);
 	}
 
 	//Recursie logic to break number into strings of length 3 each and recursively pronounce each
-	function convertToString(stringEquivalent: string) {
-		if (Number(stringEquivalent) == 0) {
+	function convertToString(integerDigits: string) {
+		if (Number(integerDigits) == 0) {
 			return '0';
 		}
 
 		let result = '';
 		let unitLookup = 0;
-		const strLength = stringEquivalent.length;
-		for (let k = strLength; k > 0; k = k - 3) {
-			if (k - 3 <= 0) {
-				const subStr = stringEquivalent.substring(k, k - 3);
-				const pronounce = pronounceNum(Number(subStr));
+		const digitCount = integerDigits.length;
+		for (let groupEnd = digitCount; groupEnd > 0; groupEnd = groupEnd - 3) {
+			if (groupEnd - 3 <= 0) {
+				const leadingDigits = integerDigits.substring(groupEnd, groupEnd - 3);
+				const pronounce = spellNumber(Number(leadingDigits));
 
 				if (pronounce.toUpperCase() != 'zero') {
-					const num = Number(
-						subStr +
+					const scaledValue = Number(
+						leadingDigits +
 							'.' +
-							stringEquivalent.substring(subStr.length, subStr.length + 2),
+							integerDigits.substring(
+								leadingDigits.length,
+								leadingDigits.length + 2,
+							),
 					);
 					result =
-						formatWithCommas(num, 1) + placeValue[unitLookup] + ' , ' + result;
+						formatWithCommas(scaledValue, 1) +
+						placeValue[unitLookup] +
+						' , ' +
+						result;
 				}
 			}
 			unitLookup++;
@@ -101,47 +107,48 @@ export function formatLargeNumber(userInput: number) {
 	}
 
 	//Determines the range of input and calls respective function
-	function pronounceNum(val: number) {
-		if (Math.trunc(val / 10) == 0) {
-			return numLessThan10(val);
-		} else if (Math.trunc(val / 100) == 0) {
-			return numLessThan99(val);
-		} else return numLessThan1000(val);
+	function spellNumber(value: number) {
+		if (Math.trunc(value / 10) == 0) {
+			return numLessThan10(value);
+		} else if (Math.trunc(value / 100) == 0) {
+			return numLessThan99(value);
+		} else return numLessThan1000(value);
 	}
 
 	//Pronounces any number less than 1000
-	function numLessThan1000(val: number) {
-		val = Number(val);
-		const hundredPlace = Math.trunc(val / 100);
+	function numLessThan1000(value: number) {
+		value = Number(value);
+		const hundredPlace = Math.trunc(value / 100);
 		let result;
-		if (val % 100 == 0) {
+		if (value % 100 == 0) {
 			result = oneToTen[hundredPlace] + ' hundred ';
 		} else {
-			result = oneToTen[hundredPlace] + ' hundred ' + numLessThan99(val % 100);
+			result =
+				oneToTen[hundredPlace] + ' hundred ' + numLessThan99(value % 100);
 		}
 		return result;
 	}
 
 	//Pronounces any number less than 99
-	function numLessThan99(val: number) {
-		val = Number(val);
-		const tenthPlace = Math.trunc(val / 10);
+	function numLessThan99(value: number) {
+		value = Number(value);
+		const tenthPlace = Math.trunc(value / 10);
 		let result;
 		if (tenthPlace !== 1) {
-			val % 10
-				? (result = multipleOfTen[tenthPlace] + ' ' + numLessThan10(val % 10))
+			value % 10
+				? (result = multipleOfTen[tenthPlace] + ' ' + numLessThan10(value % 10))
 				: (result = multipleOfTen[tenthPlace]);
 			return result;
 		} else {
-			result = elevenToNineteen[val % 10];
+			result = elevenToNineteen[value % 10];
 			return result;
 		}
 	}
 
 	//Pronounces any number less than 10
-	function numLessThan10(val: number) {
-		val = Number(val);
-		return oneToTen[val];
+	function numLessThan10(value: number) {
+		value = Number(value);
+		return oneToTen[value];
 	}
 }
 

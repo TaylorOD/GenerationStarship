@@ -6,10 +6,15 @@ import { formatWithCommas } from './currency.js';
 import { formatLargeNumber } from './numbers.js';
 
 export function updatePowerPrices() {
-	business.x = 100;
+	business.lastBatchSize = 100;
 	for (const count of [10, 100] as const) {
-		industry[`p${count}f`] = batchPrice(industry.farmLevel, count, 2.78, 1e8);
-		industry[`p${count}b`] = batchPrice(
+		industry[`farmCostFor${count}`] = batchPrice(
+			industry.farmLevel,
+			count,
+			2.78,
+			1e8,
+		);
+		industry[`batteryCostFor${count}`] = batchPrice(
 			industry.batteryLevel,
 			count,
 			2.54,
@@ -186,25 +191,25 @@ export function updatePower() {
 			ui.btnBatteryReboot.disabled = false;
 		}
 
-		if (business.unusedClips < industry.p10f) {
+		if (business.unusedClips < industry.farmCostFor10) {
 			ui.btnFarmx10.disabled = true;
 		} else {
 			ui.btnFarmx10.disabled = false;
 		}
 
-		if (business.unusedClips < industry.p100f) {
+		if (business.unusedClips < industry.farmCostFor100) {
 			ui.btnFarmx100.disabled = true;
 		} else {
 			ui.btnFarmx100.disabled = false;
 		}
 
-		if (business.unusedClips < industry.p10b) {
+		if (business.unusedClips < industry.batteryCostFor10) {
 			ui.btnBatteryx10.disabled = true;
 		} else {
 			ui.btnBatteryx10.disabled = false;
 		}
 
-		if (business.unusedClips < industry.p100b) {
+		if (business.unusedClips < industry.batteryCostFor100) {
 			ui.btnBatteryx100.disabled = true;
 		} else {
 			ui.btnBatteryx100.disabled = false;
@@ -214,8 +219,8 @@ export function updatePower() {
 
 export function initPower() {
 	// POWER
-	industry.p10f = 0;
-	industry.p100f = 0;
-	industry.p10b = 0;
-	industry.p100b = 0;
+	industry.farmCostFor10 = 0;
+	industry.farmCostFor100 = 0;
+	industry.batteryCostFor10 = 0;
+	industry.batteryCostFor100 = 0;
 }

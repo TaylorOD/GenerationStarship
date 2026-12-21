@@ -12,7 +12,7 @@ import {
 
 export function initDefaults() {
 	// Old saves record the last batch pricing loop counter.
-	business.x = 0;
+	business.lastBatchSize = 0;
 	business.clips = 0;
 	business.unusedClips = 0;
 	business.clipRate = 0;
@@ -48,7 +48,7 @@ export function initDefaults() {
 	computer.creativity = 0;
 	computer.creativityOn = false;
 	business.safetyProjectOn = false;
-	business.boostLvl = 0;
+	business.clipperBoostLevel = 0;
 	business.wirePurchase = 0;
 	business.wireSupply = 1000;
 	business.marketingEffectiveness = 1;
@@ -58,7 +58,7 @@ export function initDefaults() {
 	computer.fib2 = 3;
 	tournament.strategyEngineFlag = 0;
 	market.investmentEngineFlag = 0;
-	business.revPerSecFlag = 0;
+	business.revenuePerSecondUnlocked = 0;
 	computer.compFlag = 0;
 	research.projectsFlag = 0;
 	business.autoClipperFlag = 0;
@@ -109,7 +109,7 @@ export function initDefaults() {
 	run.prestigeS = 0;
 	tournament.autoTournamentUnlocked = 0;
 	business.egoFlag = 0;
-	business.tothFlag = 0;
+	business.unusedClipsUnlocked = 0;
 	business.wirePriceCounter = 0;
 	business.wireBasePrice = 20;
 	industry.farmRate = 50;
@@ -143,18 +143,18 @@ export function initDefaults() {
 	industry.entertainCost = 10000;
 	industry.boredomLevel = 0;
 	industry.boredomFlag = 0;
-	industry.boredomMsg = 0;
+	industry.boredomMessage = 0;
 	business.wireBuyerStatus = 1;
 	business.wirePriceTimer = 0;
 	computer.quantumFade = 1;
 	tournament.autoTournamentEnabled = 1;
 	fleet.driftKingMessageCost = 1;
-	industry.sliderPos = 0;
+	industry.swarmSliderPosition = 0;
 	computer.tempOps = 0;
 	computer.standardOps = 0;
 	computer.operationsFade = 0;
-	computer.opFadeTimer = 0;
-	computer.opFadeDelay = 800;
+	computer.operationsFadeTimer = 0;
+	computer.operationsFadeDelay = 800;
 	run.dismantle = 0;
 	run.endTimer1 = 0;
 	run.endTimer2 = 0;

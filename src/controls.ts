@@ -113,13 +113,13 @@ export function updateControls() {
 
 	ui.btnMakeProbe.disabled = business.unusedClips < fleet.probeCost;
 
-	if (fleet.probesLostHaz < 1) {
+	if (fleet.probesLostToHazards < 1) {
 		ui.hazardBodyCount.style.display = 'none';
 	} else {
 		ui.hazardBodyCount.style.display = '';
 
 		ui.probesLostHazardsDisplay.textContent = String(
-			formatLargeNumber(fleet.probesLostHaz),
+			formatLargeNumber(fleet.probesLostToHazards),
 		);
 	}
 
@@ -179,7 +179,8 @@ export function updateControls() {
 		business.autoClipperFlag = 1;
 	}
 
-	ui.revPerSecDiv.style.display = business.revPerSecFlag === 0 ? 'none' : '';
+	ui.revPerSecDiv.style.display =
+		business.revenuePerSecondUnlocked === 0 ? 'none' : '';
 
 	ui.compDiv.style.display = computer.compFlag === 0 ? 'none' : '';
 
@@ -215,7 +216,7 @@ export function updateControls() {
 
 	ui.wireDroneDiv.style.display = industry.wireDroneFlag === 0 ? 'none' : '';
 
-	ui.tothDiv.style.display = business.tothFlag === 0 ? 'none' : '';
+	ui.tothDiv.style.display = business.unusedClipsUnlocked === 0 ? 'none' : '';
 
 	if (fleet.spaceFlag === 0) {
 		ui.spaceDiv.style.display = 'none';
