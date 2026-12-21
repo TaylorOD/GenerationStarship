@@ -4,6 +4,7 @@ import {
 	verifyScreenshots,
 	changedPixels,
 } from './visual.js';
+import { checkStoryScroll } from '../tests/story-scroll.js';
 import { testClock } from '../tests/test-clock.js';
 import { chromium, firefox, webkit } from 'playwright';
 import assert from 'node:assert/strict';
@@ -159,6 +160,11 @@ for (const engine of [chromium, firefox, webkit]) {
 			}
 			await page.reload();
 			await captureStages(page, theme, engine.name());
+			if (theme === 'mobile' && engine === chromium) {
+				await page.reload();
+				await page.evaluate(() => window.advance(1000));
+				await checkStoryScroll(page);
+			}
 			assert.deepEqual(errors, []);
 			console.log(label, 'passed');
 			await page.close();

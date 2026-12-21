@@ -64,7 +64,32 @@
 		overflow: hidden;
 		padding: 0 1rem;
 	}
+	& .storyLines,
+	& #storyHistory {
+		touch-action: pan-y pinch-zoom;
+		overscroll-behavior-y: contain;
+	}
+	& .storyRecent {
+		min-height: 100%;
+	}
+	& .storyArchive {
+		font:
+			0.95rem/1.42 ui-monospace,
+			Consolas,
+			monospace;
+		color: var(--quiet);
+		overflow-wrap: anywhere;
+	}
+	& .storyArchive > :not(:empty) {
+		padding-left: 1.5ch;
+		text-indent: -1.5ch;
+	}
+	& .storyArchive > :not(:empty):before {
+		content: '. ';
+	}
 	& .storyLines {
+		scrollbar-width: none;
+		overflow-anchor: none;
 		cursor: pointer;
 		overflow: auto;
 		height: calc(100% - 44px);
@@ -725,8 +750,11 @@
 			min-height: 5rem;
 			padding-block: 0;
 		}
-		& #consoleDiv .consoleOld > :is(#readout2, #readout3) {
-			display: none;
+		& .storyRecent {
+			height: 100%;
+		}
+		& .storyRecent .console {
+			min-height: 100%;
 		}
 		& #topDiv {
 			padding: 0.25rem 1rem;
@@ -1155,7 +1183,7 @@
 			overflow: visible;
 		}
 		& #storyHistory {
-			flex: 1 0 auto;
+			flex: 1 1 0;
 		}
 		& .mobileNav {
 			position: sticky;
