@@ -23,7 +23,7 @@ export function headless(data = new Map<string, string>()): Platform {
 	return {
 		outputs: new Proxy(controls, {
 			get: (obj, key: string) => (obj[key] ??= output()),
-		}),
+		}) as Platform['outputs'],
 		storage: {
 			getItem: (key) => data.get(key) ?? null,
 			setItem: (key, value) => data.set(key, value),

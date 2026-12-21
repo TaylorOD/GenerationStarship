@@ -1,11 +1,13 @@
+import { outputIds } from './output-ids.js';
 import { bindOutput } from './render.js';
 import type { Platform } from './ui.js';
 const elements = Object.fromEntries(
-	Array.from(document.querySelectorAll<HTMLElement>('[id]'), (el) => [
-		el.id,
-		el,
-	]),
-);
+	outputIds.map((id) => {
+		const element = document.getElementById(id);
+		if (!element) throw new Error('Missing game control ' + id);
+		return [id, element];
+	}),
+) as Record<(typeof outputIds)[number], HTMLElement>;
 const picker = elements.stratPicker as HTMLSelectElement;
 const music = new Audio();
 export const browser: Platform = {
@@ -14,7 +16,7 @@ export const browser: Platform = {
 			key,
 			bindOutput(element),
 		]),
-	),
+	) as Platform['outputs'],
 	storage: localStorage,
 	showProject(project) {
 		const button = document.createElement('button');

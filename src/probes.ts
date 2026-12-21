@@ -55,7 +55,7 @@ export function adjustProbe(
 		return;
 	if (attribute === 'Speed') fleet.attackSpeed += delta * fleet.attackSpeedMod;
 	fleet[key] += delta;
-	ui[key + 'Display'].textContent = String(fleet[key]);
+	ui[`${key}Display`].textContent = String(fleet[key]);
 }
 
 export function makeProbe() {
