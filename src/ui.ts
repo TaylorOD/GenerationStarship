@@ -1,3 +1,4 @@
+import type { OutputId } from './output-ids.js';
 import type { Project } from './model.js';
 export interface Output {
 	textContent: string | null;
@@ -14,7 +15,7 @@ export interface Output {
 }
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 export interface Platform {
-	outputs: Record<string, Output>;
+	outputs: Record<OutputId, Output>;
 	storage: Store;
 	showProject: (project: Project) => Output;
 	resetStrategies: () => void;
