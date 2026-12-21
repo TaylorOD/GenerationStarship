@@ -1,8 +1,10 @@
+import { navigation } from './navigation.js';
 import { run, fleet } from './state.js';
 export function mountMobile() {
 	const root = document.documentElement;
 	const board = document.getElementById('consoleDiv')!;
 	const feed = document.getElementById('readout1')!;
+	navigation();
 	const panels = document.getElementById('containerColumns')!;
 	function refresh() {
 		if (root.dataset.theme !== 'mobile') return;
