@@ -8,6 +8,7 @@
 		<link rel="stylesheet" type="text/css" href="styles/interface.css" />
 		<link rel="stylesheet" href="styles/themes.css" />
 		<script type="module" src="src/theme.js"></script>
+		<link rel="stylesheet" href="styles/mobile.css" />
 	</head>
 	<body>
 		<div id="page">
@@ -15,7 +16,7 @@
 			<div id="hypnoDroneEventDiv" style="display: none">
 				<p class="hypnoDrone"><span id="hypnoDroneText"></span></p>
 			</div>
-			<div id="consoleDiv">
+			<div id="consoleDiv" role="region" aria-label="Messages">
 				<p class="consoleOld">
 					<span>&nbsp;.&nbsp;</span><span id="readout8"></span>
 					<span
@@ -51,7 +52,7 @@
 				</div>
 			</div>
 
-			<div id="containerColumns">
+			<div id="containerColumns" role="main">
 				<div id="leftColumn">
 					<button
 						class="button2"

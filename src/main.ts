@@ -3,3 +3,6 @@ import { browser } from './browser.js';
 import { initActions } from './actions.js';
 startGame(browser);
 initActions();
+
+import { mountMobile } from './mobile.js';
+mountMobile();
