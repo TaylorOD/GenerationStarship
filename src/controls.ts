@@ -1,3 +1,4 @@
+import { ui } from './ui.js';
 import {
 	industry,
 	research,
@@ -9,7 +10,7 @@ import {
 	run,
 	market,
 } from './state.js';
-import { ui } from './ui.js';
+
 import { newTourney, runTourney } from './tournaments.js';
 import { formatLargeNumber } from './numbers.js';
 

@@ -1,5 +1,6 @@
-import { computer } from './state.js';
 import { ui } from './ui.js';
+import { computer } from './state.js';
+
 import { formatWithCommas } from './currency.js';
 
 export function quantumCompute() {

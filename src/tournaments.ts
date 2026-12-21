@@ -1,6 +1,7 @@
+import { ui } from './ui.js';
 import { cadence, every, later } from './scheduler.js';
 import { tournament, computer, run, research } from './state.js';
-import { ui } from './ui.js';
+
 import { displayMessage } from './messages.js';
 import { formatWithCommas } from './currency.js';
 

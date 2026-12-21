@@ -1,5 +1,6 @@
-import { business } from './state.js';
 import { ui } from './ui.js';
+import { business } from './state.js';
+
 import { formatWithCommas } from './currency.js';
 
 export function buyAds() {

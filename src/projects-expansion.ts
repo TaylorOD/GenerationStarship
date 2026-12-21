@@ -1,3 +1,4 @@
+import { ui } from './ui.js';
 import { unlockStrategy } from './strategy.js';
 import { removeProject, registerProject } from './projects.js';
 import {
@@ -9,7 +10,7 @@ import {
 	fleet,
 	tournament,
 } from './state.js';
-import { ui } from './ui.js';
+
 import { loadThrenody } from './audio.js';
 import { displayMessage } from './messages.js';
 import {
@@ -437,9 +438,7 @@ export function initProjectsExpansion() {
 		effect() {
 			research.project112.flag = 1;
 			tournament.yomi = tournament.yomi - 50000;
-			document.getElementById('yomiDisplay')!.innerHTML = String(
-				tournament.yomi.toLocaleString(),
-			);
+			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
 			industry.droneBoost = 2;
 			displayMessage(
 				"Adversarial cohesion online. Each drone added to the flock increases every drone's output 2x.",
@@ -488,7 +487,7 @@ export function initProjectsExpansion() {
 			computer.creativity = computer.creativity - 25000;
 			tournament.yomiBoost = 2;
 			tournament.tournamentCost = 16000;
-			document.getElementById('newTourneyCost')!.innerHTML = String(
+			ui.newTourneyCost.innerHTML = String(
 				tournament.tournamentCost.toLocaleString(),
 			);
 			displayMessage('Yomi production doubled.');

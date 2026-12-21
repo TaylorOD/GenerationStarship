@@ -1,5 +1,6 @@
-import { tournament, market } from './state.js';
 import { ui } from './ui.js';
+import { tournament, market } from './state.js';
+
 export function initElements() {
 	for (const field of [
 		'Symbol',

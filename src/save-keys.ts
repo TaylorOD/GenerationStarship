@@ -1,16 +1,17 @@
+import { host } from './ui.js';
 // Generation Starship used these same keys with a shorter project list.
 // Pick a namespace for each slot before the first write and keep it through resets.
 const prefix = 'paperclips:';
 function namespace(slot: string) {
 	const key = 'saveGame' + slot;
-	if (localStorage.getItem(prefix + key) !== null) return prefix;
-	if (localStorage.getItem(key) === null) return '';
+	if (host.storage.getItem(prefix + key) !== null) return prefix;
+	if (host.storage.getItem(key) === null) return '';
 	try {
 		const flags = JSON.parse(
-			localStorage.getItem('saveProjectsFlags' + slot) ?? 'null',
+			host.storage.getItem('saveProjectsFlags' + slot) ?? 'null',
 		);
 		const uses = JSON.parse(
-			localStorage.getItem('saveProjectsUses' + slot) ?? 'null',
+			host.storage.getItem('saveProjectsUses' + slot) ?? 'null',
 		);
 		if (
 			Array.isArray(flags) &&
@@ -24,14 +25,17 @@ function namespace(slot: string) {
 	}
 	return prefix;
 }
-const slots = ['', '1', '2'].map(namespace);
+let slots: string[];
+function getSlots() {
+	return (slots ??= ['', '1', '2'].map(namespace));
+}
 function storageKey(key: string) {
 	const slot = Number(key.match(/[12]$/)?.[0] ?? 0);
-	return slots[slot] + key;
+	return getSlots()[slot] + key;
 }
 export const saves = {
-	getItem: (key: string) => localStorage.getItem(storageKey(key)),
+	getItem: (key: string) => host.storage.getItem(storageKey(key)),
 	setItem: (key: string, value: string) =>
-		localStorage.setItem(storageKey(key), value),
-	removeItem: (key: string) => localStorage.removeItem(storageKey(key)),
+		host.storage.setItem(storageKey(key), value),
+	removeItem: (key: string) => host.storage.removeItem(storageKey(key)),
 };

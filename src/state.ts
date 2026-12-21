@@ -1,3 +1,4 @@
+import { type Output } from './ui.js';
 import type { Cell, Ship } from './battle-display.js';
 import type { Strategy, Stock, Chip, Project, Battle } from './model.js';
 export interface TournamentState {
@@ -40,7 +41,7 @@ export interface TournamentState {
 	tournamentCost: number;
 	tournamentInProgress: number;
 	tournamentLevel: number;
-	tourneyResultsElements: HTMLElement[];
+	tourneyResultsElements: Output[];
 	verticalMove: number;
 	lastVerticalMove: number;
 	verticalStrategy: Strategy;
@@ -298,14 +299,14 @@ export interface MarketState {
 	riskiness: number;
 	securitiesValue: number;
 	sellDelay: number;
-	stockAmountElements: HTMLElement[];
+	stockAmountElements: Output[];
 	stockGainThreshold: number;
 	stockID: number;
-	stockPriceElements: HTMLElement[];
-	stockProfitElements: HTMLElement[];
+	stockPriceElements: Output[];
+	stockProfitElements: Output[];
 	stockReportCounter: number;
-	stockSymbolElements: HTMLElement[];
-	stockTotalElements: HTMLElement[];
+	stockSymbolElements: Output[];
+	stockTotalElements: Output[];
 	stocks: Stock[];
 }
 export const market = {} as MarketState;
@@ -390,7 +391,7 @@ export interface CombatState {
 	numShips: number;
 	outcomeTimer: number;
 	ships: Ship[];
-	threnodyAudio: HTMLAudioElement;
+
 	threnodyCost: number;
 	threnodyLoadedBool: boolean;
 	threnodyTitle: string;
@@ -442,7 +443,7 @@ export interface ComputerState {
 	processors: number;
 	quantumChipCost: number;
 	qChips: Chip[];
-	qChipsElements: HTMLElement[];
+	qChipsElements: Output[];
 	quantumClock: number;
 	quantumFade: number;
 	quantumUnlocked: number;

@@ -1,3 +1,4 @@
+import { ui } from './ui.js';
 import {
 	fleet,
 	industry,
@@ -9,7 +10,7 @@ import {
 	run,
 	research,
 } from './state.js';
-import { ui } from './ui.js';
+
 import { loadThrenody } from './audio.js';
 import { updateUpgrades } from './clippers.js';
 import { updateDronePrices } from './factories.js';

@@ -1,13 +1,13 @@
+import { ui, type Output } from './ui.js';
 import { cadence, every } from './scheduler.js';
 import { run } from './state.js';
-import { ui } from './ui.js';
 
-export function longBlink(element: HTMLElement) {
+export function longBlink(element: Output) {
 	const handle = every(function () {
 		longToggleVisibility(element);
 	}, cadence.hypnosis);
 
-	function longToggleVisibility(element: HTMLElement) {
+	function longToggleVisibility(element: Output) {
 		run.longBlinkCounter++;
 
 		if (run.longBlinkCounter > 5 && run.longBlinkCounter < 10) {
@@ -58,12 +58,12 @@ export function displayMessage(msg: string) {
 }
 
 // BLINK
-export function blink(element: HTMLElement) {
+export function blink(element: Output) {
 	const handle = every(function () {
 		toggleVisibility(element);
 	}, cadence.blink);
 
-	function toggleVisibility(element: HTMLElement) {
+	function toggleVisibility(element: Output) {
 		run.blinkCounter = run.blinkCounter + 1;
 
 		if (run.blinkCounter >= 12) {

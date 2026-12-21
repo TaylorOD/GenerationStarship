@@ -165,6 +165,6 @@ export function initDefaults() {
 	run.testFlag = 0;
 	run.finalClips = 0;
 	run.resetFlag = 2;
-	combat.threnodyAudio = new Audio();
+
 	combat.threnodyLoadedBool = false;
 }

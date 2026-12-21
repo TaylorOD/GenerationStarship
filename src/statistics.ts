@@ -1,5 +1,6 @@
-import { business, run, computer, industry } from './state.js';
 import { ui } from './ui.js';
+import { business, run, computer, industry } from './state.js';
+
 import { formatWithCommas } from './currency.js';
 import { formatLargeNumber } from './numbers.js';
 

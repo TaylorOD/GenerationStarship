@@ -1,5 +1,6 @@
-import { business, computer, industry, run } from './state.js';
 import { ui } from './ui.js';
+import { business, computer, industry, run } from './state.js';
+
 import { displayMessage } from './messages.js';
 
 export function calculateTrust() {

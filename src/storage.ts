@@ -1,3 +1,4 @@
+import { host } from './ui.js';
 import { saves } from './save-keys.js';
 import { addStrategy } from './strategy.js';
 import {
@@ -11,7 +12,7 @@ import {
 	market,
 	research,
 } from './state.js';
-import { ui } from './ui.js';
+
 import { displayProject } from './projects.js';
 import { formatWithCommas } from './currency.js';
 import { refresh } from './refresh.js';
@@ -291,7 +292,7 @@ export function load(slot = '') {
 	research.activeProjects.length = 0;
 	tournament.strategies.length = 1;
 	// Keep the prompt and RANDOM. Rebuild only the purchased strategies.
-	ui.stratPicker.options.length = 2;
+	host.resetStrategies();
 	for (let i = 0; i < tournament.allStrategies.length; i++) {
 		tournament.allStrategies[i].active = loadStratsActive[i];
 	}

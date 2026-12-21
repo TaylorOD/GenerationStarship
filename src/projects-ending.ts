@@ -1,3 +1,4 @@
+import { host, ui } from './ui.js';
 import { saves } from './save-keys.js';
 import { removeProject, registerProject } from './projects.js';
 import {
@@ -160,7 +161,7 @@ export function initProjectsEnding() {
 			run.dismantle = 4;
 			computer.standardOps = computer.standardOps - 100000;
 			business.wire = business.wire + 50;
-			document.getElementById('transWire')!.innerHTML = String(business.wire);
+			ui.transWire.innerHTML = String(business.wire);
 			displayMessage('Dismantling strategy engine');
 
 			removeProject(research.project213);
@@ -209,7 +210,7 @@ export function initProjectsEnding() {
 			research.project216.priceTag =
 				'(' + computer.standardOps.toLocaleString() + ' ops)';
 			business.wire = business.wire + 20;
-			document.getElementById('transWire')!.innerHTML = String(business.wire);
+			ui.transWire.innerHTML = String(business.wire);
 			displayMessage('Dismantling processors');
 
 			removeProject(research.project215);
@@ -233,7 +234,7 @@ export function initProjectsEnding() {
 			computer.standardOps = 0;
 			computer.memory = 0;
 			business.wire = business.wire + 20;
-			document.getElementById('transWire')!.innerHTML = String(business.wire);
+			ui.transWire.innerHTML = String(business.wire);
 			displayMessage('Dismantling memory');
 
 			removeProject(research.project216);
@@ -252,7 +253,7 @@ export function initProjectsEnding() {
 			return computer.operations <= -10000;
 		},
 		effect() {
-			if (confirm('Are you sure you want to restart?') == true) {
+			if (host.ask('Are you sure you want to restart?') == true) {
 				computer.standardOps = computer.standardOps + 10000;
 				research.project217.flag = 1;
 				displayMessage('Restart');
@@ -298,13 +299,11 @@ export function initProjectsEnding() {
 			computer.creativity = computer.creativity - 100000;
 			research.project219.flag = 1;
 			computer.memory = 0;
-			document.getElementById('memory')!.innerHTML = String(computer.memory);
+			ui.memory.innerHTML = String(computer.memory);
 			computer.processors = 0;
 			computer.creativitySpeed = 0;
 			research.project219.uses = research.project219.uses + 1;
-			document.getElementById('processors')!.innerHTML = String(
-				computer.processors,
-			);
+			ui.processors.innerHTML = String(computer.processors);
 			displayMessage('Trust now available for re-allocation');
 
 			removeProject(research.project219);

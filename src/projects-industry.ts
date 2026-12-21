@@ -1,3 +1,4 @@
+import { ui } from './ui.js';
 import { removeProject, registerProject } from './projects.js';
 import {
 	research,
@@ -32,7 +33,7 @@ export function initProjectsIndustry() {
 
 			removeProject(research.project20);
 			tournament.strategyEngineFlag = 1;
-			document.getElementById('tournamentResultsTable')!.style.display = 'none';
+			ui.tournamentResultsTable.style.display = 'none';
 		},
 	});
 
@@ -228,17 +229,17 @@ export function initProjectsIndustry() {
 			industry.nanoWire = business.wire;
 			run.humanFlag = 0;
 
-			if (document.getElementById('projectButton219') != null) {
+			if (research.activeProjects.includes(research.project219)) {
 				removeProject(research.project219);
 			}
 
-			if (document.getElementById('projectButton40b') != null) {
+			if (research.activeProjects.includes(research.project40b)) {
 				removeProject(research.project40b);
 			}
 
 			hypnoDroneEvent();
 
-			document.getElementById('transWire')!.innerHTML = String(business.wire);
+			ui.transWire.innerHTML = String(business.wire);
 
 			removeProject(research.project35);
 		},
@@ -266,9 +267,7 @@ export function initProjectsIndustry() {
 				'Coherent Extrapolated Volition complete, TRUST INCREASED',
 			);
 			tournament.yomi = tournament.yomi - 3000;
-			document.getElementById('yomiDisplay')!.innerHTML = String(
-				tournament.yomi.toLocaleString(),
-			);
+			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
 			computer.standardOps = computer.standardOps - 20000;
 			computer.creativity = computer.creativity - 500;
 			computer.trust = computer.trust + 1;
@@ -319,9 +318,7 @@ export function initProjectsIndustry() {
 				'World peace achieved, +12 TRUST, global stock prices trending upward',
 			);
 			tournament.yomi = tournament.yomi - 15000;
-			document.getElementById('yomiDisplay')!.innerHTML = String(
-				tournament.yomi.toLocaleString(),
-			);
+			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
 			computer.standardOps = computer.standardOps - 30000;
 			computer.trust = computer.trust + 12;
 			market.stockGainThreshold = market.stockGainThreshold + 0.01;
@@ -347,9 +344,7 @@ export function initProjectsIndustry() {
 				'Global Warming solved, +15 TRUST, global stock prices trending upward',
 			);
 			tournament.yomi = tournament.yomi - 4500;
-			document.getElementById('yomiDisplay')!.innerHTML = String(
-				tournament.yomi.toLocaleString(),
-			);
+			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
 			computer.standardOps = computer.standardOps - 50000;
 			computer.trust = computer.trust + 15;
 			market.stockGainThreshold = market.stockGainThreshold + 0.01;
@@ -423,7 +418,7 @@ export function initProjectsIndustry() {
 			displayMessage('Global Fasteners acquired, public demand increased x5');
 			business.demandBoost = business.demandBoost * 5;
 			computer.trust = computer.trust + 1;
-			document.getElementById('demand')!.innerHTML = String(business.demand);
+			ui.demand.innerHTML = String(business.demand);
 			business.funds = business.funds - 1000000;
 
 			removeProject(research.project37);
@@ -448,13 +443,11 @@ export function initProjectsIndustry() {
 				'Full market monopoly achieved, public demand increased x10',
 			);
 			business.demandBoost = business.demandBoost * 10;
-			document.getElementById('demand')!.innerHTML = String(business.demand);
+			ui.demand.innerHTML = String(business.demand);
 			business.funds = business.funds - 10000000;
 			computer.trust = computer.trust + 1;
 			tournament.yomi = tournament.yomi - 3000;
-			document.getElementById('yomiDisplay')!.innerHTML = String(
-				tournament.yomi.toLocaleString(),
-			);
+			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
 
 			removeProject(research.project38);
 		},
@@ -495,7 +488,7 @@ export function initProjectsIndustry() {
 		effect() {
 			research.project43.flag = 1;
 			industry.harvesterFlag = 1;
-			document.getElementById('harvesterCostDisplay')!.innerHTML = String(
+			ui.harvesterCostDisplay.innerHTML = String(
 				formatCompactNumber(industry.harvesterCost),
 			);
 			computer.standardOps = computer.standardOps - 25000;
@@ -519,7 +512,7 @@ export function initProjectsIndustry() {
 		effect() {
 			research.project44.flag = 1;
 			industry.wireDroneFlag = 1;
-			document.getElementById('wireDroneCostDisplay')!.innerHTML = String(
+			ui.wireDroneCostDisplay.innerHTML = String(
 				formatCompactNumber(industry.wireDroneCost),
 			);
 			computer.standardOps = computer.standardOps - 25000;
@@ -543,7 +536,7 @@ export function initProjectsIndustry() {
 		effect() {
 			research.project45.flag = 1;
 			industry.factoryFlag = 1;
-			document.getElementById('factoryCostDisplay')!.innerHTML = String(
+			ui.factoryCostDisplay.innerHTML = String(
 				formatCompactNumber(industry.factoryCost),
 			);
 			computer.standardOps = computer.standardOps - 35000;
