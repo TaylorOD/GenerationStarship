@@ -271,4 +271,32 @@ test('compare the original patch with the modules', async (t) => {
 		);
 		assert.deepEqual(b.errors, []);
 	});
+	await t.test('old Starship saves survive opening Paperclips', async () => {
+		const { page, errors } = await openGame(browser, false);
+		const old = {
+			saveGame: JSON.stringify({ clips: 800 }),
+			saveProjectsFlags: JSON.stringify(Array(56).fill(0)),
+			saveProjectsUses: JSON.stringify(Array(56).fill(1)),
+			savePrestige: JSON.stringify({ prestigeU: 5, prestigeS: 6 }),
+		};
+		await page.evaluate((old) => Object.assign(localStorage, old), old);
+		await page.goto(origin + 'game.html');
+		await page.waitForURL(origin + 'index2.html');
+		await page.locator('#btnMakePaperclip').click();
+		const data = await page.evaluate(() => {
+			window.advance(5000);
+			return { ...localStorage };
+		});
+		for (const [key, value] of Object.entries(old))
+			assert.equal(data[key], value);
+		assert.equal(JSON.parse(data['paperclips:saveGame']).clips, 1);
+		await page.reload();
+		assert.equal(
+			await page.evaluate(
+				async () => (await import('./src/state.js')).state.clips,
+			),
+			1,
+		);
+		assert.deepEqual(errors, []);
+	});
 });

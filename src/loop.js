@@ -1,3 +1,4 @@
+import { saves } from './save-keys.js';
 import { state } from './state.js';
 import { ui } from './ui.js';
 import { playThrenody } from './audio.js';
@@ -35,10 +36,10 @@ import { loadPrestige } from './reset.js';
 
 export function initLoop() {
 	// CHECK FOR SAVES
-	if (localStorage.getItem('saveGame') != null) {
+	if (saves.getItem('saveGame') != null) {
 		load();
 	}
-	if (localStorage.getItem('savePrestige') != null) {
+	if (saves.getItem('savePrestige') != null) {
 		loadPrestige();
 		refresh();
 	}

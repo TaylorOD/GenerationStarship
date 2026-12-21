@@ -1,17 +1,18 @@
+import { saves } from './save-keys.js';
 import { state } from './state.js';
 import { resetPrestige } from './prestige.js';
 
 export function reset() {
-	localStorage.removeItem('saveGame');
-	localStorage.removeItem('saveProjectsUses');
-	localStorage.removeItem('saveProjectsFlags');
-	localStorage.removeItem('saveProjectsActive');
-	localStorage.removeItem('saveStratsActive');
+	saves.removeItem('saveGame');
+	saves.removeItem('saveProjectsUses');
+	saves.removeItem('saveProjectsFlags');
+	saves.removeItem('saveProjectsActive');
+	saves.removeItem('saveStratsActive');
 	location.reload();
 }
 
 export function loadPrestige() {
-	const loadPrestige = JSON.parse(localStorage.getItem('savePrestige'));
+	const loadPrestige = JSON.parse(saves.getItem('savePrestige'));
 	state.prestigeU = loadPrestige.prestigeU;
 	state.prestigeS = loadPrestige.prestigeS;
 }
@@ -24,7 +25,7 @@ export function resetButtonClock() {
 	if (
 		state.prestigeU > 0 ||
 		state.prestigeS > 0 ||
-		localStorage.getItem('savePrestige') != null
+		saves.getItem('savePrestige') != null
 	) {
 		if (confirm('Reset prestige?')) {
 			resetPrestige();

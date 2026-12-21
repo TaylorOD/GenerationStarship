@@ -1,3 +1,4 @@
+import { saves } from './save-keys.js';
 import { removeProject, registerProject } from './projects.js';
 import { state } from './state.js';
 import { displayMessage } from './messages.js';
@@ -24,7 +25,7 @@ export function initProjectsEnding() {
 				prestigeU: state.prestigeU,
 				prestigeS: state.prestigeS,
 			};
-			localStorage.setItem('savePrestige', JSON.stringify(savePrestige));
+			saves.setItem('savePrestige', JSON.stringify(savePrestige));
 			displayMessage('Entering New Universe.');
 			reset();
 		},
@@ -50,7 +51,7 @@ export function initProjectsEnding() {
 				prestigeU: state.prestigeU,
 				prestigeS: state.prestigeS,
 			};
-			localStorage.setItem('savePrestige', JSON.stringify(savePrestige));
+			saves.setItem('savePrestige', JSON.stringify(savePrestige));
 			displayMessage('Entering Simulated Universe.');
 			reset();
 		},

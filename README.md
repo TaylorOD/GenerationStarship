@@ -8,7 +8,7 @@ This picks up at [7ee595fd](https://github.com/TaylorOD/GenerationStarship/commi
 
 Run `npx http-server . -a 127.0.0.1 -p 8080` from the repo and open [the title screen](http://127.0.0.1:8080/). Click the box to start. The browser loads the JavaScript modules directly so there is no build step. Opening the HTML file directly can block the imports.
 
-The game saves in your browser every five seconds. Stick with the same browser, host and port to keep using that save. Other games on the same origin can share those storage keys.
+The game saves in your browser every five seconds. Stick with the same browser, host and port to keep using that save. If a slot contains a Generation Starship save, Paperclips uses separate keys for that slot and leaves the old save alone.
 
 ## Where things live
 
@@ -57,3 +57,4 @@ The tests run the old code from Git and the current files with the same clock an
 
 - Patch 2: <https://randomdude4.github.io/UniversalPaperclips/patch2notes.html>
 - Patch 1: <https://randomdude4.github.io/UniversalPaperclips/patch1notes.html>
+

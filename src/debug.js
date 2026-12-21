@@ -1,3 +1,4 @@
+import { saves } from './save-keys.js';
 import { state } from './state.js';
 import { ui } from './ui.js';
 import { hypnoDroneEvent } from './messages.js';
@@ -10,7 +11,7 @@ export function cheatPrestigeU() {
 		prestigeU: state.prestigeU,
 		prestigeS: state.prestigeS,
 	};
-	localStorage.setItem('savePrestige', JSON.stringify(savePrestige));
+	saves.setItem('savePrestige', JSON.stringify(savePrestige));
 	refresh();
 }
 
@@ -20,7 +21,7 @@ export function cheatPrestigeS() {
 		prestigeU: state.prestigeU,
 		prestigeS: state.prestigeS,
 	};
-	localStorage.setItem('savePrestige', JSON.stringify(savePrestige));
+	saves.setItem('savePrestige', JSON.stringify(savePrestige));
 	refresh();
 }
 

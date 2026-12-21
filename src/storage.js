@@ -1,3 +1,4 @@
+import { saves } from './save-keys.js';
 import { addStrategy } from './strategy.js';
 import { state } from './state.js';
 import { ui } from './ui.js';
@@ -248,11 +249,11 @@ export function save(slot = '') {
 		saveStratsActive: state.allStrats.map((s) => s.active),
 	};
 	for (const [key, value] of Object.entries(records))
-		localStorage.setItem(key + slot, JSON.stringify(value));
+		saves.setItem(key + slot, JSON.stringify(value));
 }
 
 export function load(slot = '') {
-	const read = (key) => JSON.parse(localStorage.getItem(key + slot));
+	const read = (key) => JSON.parse(saves.getItem(key + slot));
 	const loadGame = read('saveGame');
 	if (!loadGame) return;
 	const loadProjectsUses = read('saveProjectsUses');
