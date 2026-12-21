@@ -41,6 +41,26 @@ test('accessible names and contrast across the mobile game', async (t) => {
 	await page.waitForURL('**/index2.html');
 	await page.addScriptTag({ path: axe });
 	await scan('opening');
+	const purchase = page.locator('#btnBuyWire');
+	const style = () =>
+		purchase.evaluate((button) => {
+			const css = getComputedStyle(button);
+			return [css.borderTopStyle, css.backgroundColor, css.color];
+		});
+	const unavailable = await style();
+	assert.equal(unavailable[0], 'dashed');
+	await page.evaluate(async () => {
+		const { business } = await import('./src/state.js');
+		business.funds = 50;
+	});
+	await page.waitForFunction(
+		() => !document.getElementById('btnBuyWire').disabled,
+	);
+	const available = await style();
+	assert.equal(available[0], 'solid');
+	assert.notEqual(available[1], unavailable[1]);
+	assert.notEqual(available[2], unavailable[2]);
+	await scan('wire available');
 	await page.locator('#storyToggle').click();
 	await scan('history');
 	await page.getByLabel('Mute music').check();
