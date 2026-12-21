@@ -324,6 +324,30 @@ test('compare the original patch with the modules', async (t) => {
 		});
 		assert.deepEqual(changes, [3, 0]);
 	});
+	await t.test(
+		'theme follows the title screen choice across reloads',
+		async () => {
+			const { page, errors } = await openGame(browser, false);
+			for (const [theme, color] of [
+				['paper', 'rgb(251, 247, 236)'],
+				['contrast', 'rgb(0, 0, 0)'],
+				['classic', 'rgb(21, 23, 28)'],
+			]) {
+				await page.goto(origin + 'index.html');
+				await page.getByLabel('Theme').selectOption(theme);
+				await page.locator('a img').click();
+				await page.waitForURL(origin + 'index2.html');
+				await page.reload();
+				assert.equal(
+					await page.evaluate(
+						() => getComputedStyle(document.body).backgroundColor,
+					),
+					color,
+				);
+			}
+			assert.deepEqual(errors, []);
+		},
+	);
 	await t.test('keyboard access', async () => {
 		const { page, errors } = await openGame(browser, false);
 		await page.keyboard.press('Tab');
