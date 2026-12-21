@@ -21,4 +21,8 @@ Run `npm run playthrough` for three independent games from the start. The player
 
 Run `npm run benchmark` to time 1,000 ticks in each stage and check memory, timer and storage growth across 100 reloads. Compare times on the same machine. This measures simulation work. Check rendering separately in a browser.
 
-Both longer checks run on demand and use temporary saves in memory.
+These checks use temporary saves in memory. The full playthrough runs on demand.
+
+## Browser coverage
+
+Run `npx playwright install chromium firefox webkit` and `npm run browsers` to check all four themes. Windows uses installed Chrome for Chromium checks. Set `SHOTS` to a folder to keep the screenshots. Each browser compares saves between themes and checks for visual changes after a round trip through landscape. GitHub also runs the benchmark. Real phones and assistive technology still need manual review.

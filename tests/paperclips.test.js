@@ -1,3 +1,4 @@
+import { testClock } from './test-clock.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -45,34 +46,7 @@ async function openGame(browser, legacy, viewport, hasTouch = false) {
 		}[file.split('.').pop()];
 		return route.fulfill({ contentType: type, body: cache.get(key) });
 	});
-	await page.addInitScript(() => {
-		let seed = 1;
-		Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-		let now = 0;
-		const jobs = new Map();
-		let nextId = 0;
-		window.setInterval = (fn, ms) => {
-			jobs.set(++nextId, { fn, ms, start: now });
-			return nextId;
-		};
-		window.clearInterval = (id) => jobs.delete(id);
-		window.setTimeout = (fn, ms) => {
-			const id = window.setInterval(() => {
-				window.clearInterval(id);
-				fn();
-			}, ms);
-			return id;
-		};
-		window.clearTimeout = window.clearInterval;
-		window.intervals = () => Array.from(jobs.values(), (job) => job.ms);
-		window.advance = (ms) => {
-			for (const until = now + ms; now < until;) {
-				now++;
-				for (const { fn, ms, start } of jobs.values())
-					if (now > start && (now - start) % ms === 0) fn();
-			}
-		};
-	});
+	await page.addInitScript(testClock);
 	await page.goto(origin + 'index.html');
 	await page.locator('a img').click({ timeout: 4000 });
 	await page.waitForLoadState();
@@ -477,6 +451,50 @@ test('compare the original patch with the modules', async (t) => {
 		}
 		await page.close();
 	});
+	await t.test(
+		'all themes preserve upgrades, balances and saves through the credits',
+		async () => {
+			const games = await Promise.all(
+				['classic', 'paper', 'contrast', 'mobile'].map(async (theme) => {
+					const game = await openGame(browser, false, {
+						width: 390,
+						height: 844,
+					});
+					await game.page.evaluate(
+						(value) => localStorage.setItem('paperclips:theme', value),
+						theme,
+					);
+					await game.page.reload();
+					return game;
+				}),
+			);
+			for (const phase of [
+				'opening',
+				'research',
+				'tournament',
+				'factory',
+				'space',
+				'battle',
+				'reload',
+				'ending',
+			]) {
+				if (phase === 'reload')
+					await Promise.all(games.map((game) => game.page.reload()));
+				const [control, ...other] = await Promise.all(
+					games.map((game) => sample(game, phase)),
+				);
+				for (const outcome of other) {
+					assert.deepEqual(outcome.save, control.save);
+					assert.deepEqual(outcome.projects, control.projects);
+					assert.deepEqual(outcome.strategies, control.strategies);
+				}
+			}
+			for (const game of games) {
+				assert.deepEqual(game.errors, []);
+				await game.page.close();
+			}
+		},
+	);
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),
