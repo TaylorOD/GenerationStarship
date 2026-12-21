@@ -4,7 +4,13 @@ import { control } from './components.js';
 import { revealGrid, revealResults } from './tournaments.js';
 import { toggleWireBuyer, buyWire } from './wire.js';
 import { computeQuantumOperations } from './quantum.js';
-import { investUpgrade, investDeposit, investWithdraw } from './investments.js';
+import { save } from './storage.js';
+import {
+	applyInvestmentRisk,
+	investUpgrade,
+	investDeposit,
+	investWithdraw,
+} from './investments.js';
 import { toggleAutoTourney, newTourney, runTourney } from './tournaments.js';
 import { clipClick, makeClipper, makeMegaClipper } from './clippers.js';
 import {
@@ -90,6 +96,13 @@ const actions: Record<string, () => void> = {
 };
 
 export function initActions() {
+	// Save a deliberate selection even if the player reloads before the next tick.
+	document.getElementById('investStrat')!.addEventListener('change', () =>
+		calculate(() => {
+			applyInvestmentRisk();
+			save();
+		}),
+	);
 	document.addEventListener('keydown', (event) => {
 		if (event.key !== 'Escape') return;
 		for (const tip of document.querySelectorAll(

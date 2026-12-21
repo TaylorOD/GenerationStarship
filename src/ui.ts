@@ -25,6 +25,7 @@ export function playerInputs() {
 }
 export interface Platform {
 	inputs: ReturnType<typeof playerInputs>;
+	setInvestmentRisk?: (value: string) => void;
 	outputs: Record<OutputId, Output>;
 	storage: Store;
 	message?: (text: string) => void;

@@ -28,3 +28,32 @@ test('upgrade old saves, recover a broken snapshot and preserve unreadable data'
 	assert.equal(data.get('saveGame'), 'broken');
 	stopClock();
 });
+
+test('each slot restores its own risk before the next quote, including legacy saves', () => {
+	const clock = new ManualClock();
+	useClock(clock);
+	const game = headless();
+	try {
+		startGame(game);
+		for (const [slot, choice] of [
+			['1', 'hi'],
+			['2', 'med'],
+		]) {
+			game.inputs.investmentRisk = choice;
+			clock.advance(100);
+			assert.ok(save(slot));
+		}
+		game.storage.removeItem('paperclips:v1:1');
+		for (const [slot, choice] of [
+			['1', 'hi'],
+			['2', 'med'],
+		]) {
+			game.inputs.investmentRisk = 'low';
+			load(slot);
+			clock.advance(100);
+			assert.equal(game.inputs.investmentRisk, choice);
+		}
+	} finally {
+		stopClock();
+	}
+});

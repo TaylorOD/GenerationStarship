@@ -16,6 +16,7 @@ import {
 import { displayProject } from './projects.js';
 import { formatWithCommas } from './currency.js';
 import { refresh } from './refresh.js';
+import { restoreInvestmentRisk } from './investments.js';
 import { restoreMessages } from './messages.js';
 import { reset } from './reset.js';
 
@@ -428,6 +429,7 @@ export function load(slot = '') {
 
 	for (const { stored, restore } of saveFields)
 		if (Object.hasOwn(loadGame, stored)) restore(loadGame[stored]);
+	restoreInvestmentRisk(loadGame.riskiness);
 	for (const project of research.activeProjects) project.element?.remove();
 	research.activeProjects.length = 0;
 	tournament.strategies.length = 1;

@@ -181,6 +181,39 @@ for (const engine of [chromium, firefox, webkit]) {
 				await page.evaluate(() => window.advance(1000));
 				await checkStoryScroll(page);
 			}
+			// Changing risk must survive even an immediate refresh. Check the next quote too.
+			await page.reload();
+			await page.evaluate(async () => {
+				const { market } = await import('./src/state.js');
+				market.investmentEngineFlag = 1;
+				window.advance(100);
+			});
+			for (const [choice, risk] of [
+				['hi', 1],
+				['med', 5],
+				['low', 7],
+			]) {
+				if (theme === 'mobile')
+					await page
+						.getByRole('button', { name: 'Systems', exact: true })
+						.click();
+				await page.locator('#investStrat').selectOption(choice);
+				await page.reload();
+				assert.equal(
+					await page.locator('#investStrat').inputValue(),
+					choice,
+					label,
+				);
+				assert.equal(
+					await page.evaluate(async () => {
+						window.advance(500);
+						const { market } = await import('./src/state.js');
+						return market.riskiness;
+					}),
+					risk,
+					label,
+				);
+			}
 			assert.deepEqual(errors, []);
 			console.log(label, 'passed');
 			await page.close();
