@@ -5,7 +5,10 @@ status.setAttribute('role', 'status');
 status.setAttribute('aria-live', 'polite');
 status.setAttribute('aria-atomic', 'true');
 Object.assign(status.style, {
-	position: 'absolute',
+	position: 'fixed',
+	top: '0',
+	left: '0',
+	pointerEvents: 'none',
 	width: '1px',
 	height: '1px',
 	overflow: 'hidden',
