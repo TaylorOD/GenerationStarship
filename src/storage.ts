@@ -1,5 +1,5 @@
 import { host } from './ui.js';
-import { saves } from './save-keys.js';
+import { saves, slotPrefix } from './save-keys.js';
 import { addStrategy } from './strategy.js';
 import {
 	run,
@@ -264,7 +264,7 @@ const saveFields = [
 	field(fleet, 'probeLaunchLevel'),
 	field(fleet, 'probeCost'),
 ] as const;
-export function save(slot = '') {
+function capture() {
 	const records = {
 		saveGame: Object.fromEntries(
 			saveFields.map(({ stored, read }) => [stored, read()]),
@@ -274,18 +274,150 @@ export function save(slot = '') {
 		saveProjectsActive: research.activeProjects.map((p) => p.id),
 		saveStratsActive: tournament.allStrategies.map((s) => s.active),
 	};
-	for (const [key, value] of Object.entries(records))
-		saves.setItem(key + slot, JSON.stringify(value));
-}
 
+	return records;
+}
+type Records = ReturnType<typeof capture>;
+const blocked = new Set<string>();
+const primary = (slot: string) => 'paperclips:v1:' + slot;
+const backup = (slot: string) => 'paperclips:backup:' + slot;
+function valid(records: Records) {
+	const game = records?.saveGame;
+	const flags = (values: number[], count: number) =>
+		Array.isArray(values) &&
+		values.length === count &&
+		values.every(Number.isInteger);
+	if (
+		!game ||
+		game.resetFlag !== 2 ||
+		!Number.isFinite(game.clips) ||
+		!Number.isFinite(game.wire) ||
+		!flags(records.saveProjectsFlags, research.projects.length) ||
+		!flags(records.saveProjectsUses, research.projects.length) ||
+		!flags(records.saveStratsActive, tournament.allStrategies.length)
+	)
+		return false;
+	const ids = records.saveProjectsActive;
+	if (
+		!Array.isArray(ids) ||
+		new Set(ids).size !== ids.length ||
+		!ids.every((id) => research.projects.some((p) => p.id === id))
+	)
+		return false;
+	for (const { stored, read } of saveFields) {
+		const value = game[stored],
+			initial = read();
+		if (typeof initial === 'string' && typeof value !== 'string') return false;
+		if (typeof initial === 'boolean' && typeof value !== 'boolean')
+			return false;
+		if (Array.isArray(initial)) {
+			if (!Array.isArray(value)) return false;
+		} else if (
+			typeof initial === 'number' &&
+			value !== undefined &&
+			value !== null &&
+			!Number.isFinite(value) &&
+			!(
+				['pick', 'sliderPos'].includes(stored) && Number.isFinite(Number(value))
+			)
+		)
+			return false;
+	}
+	return (
+		Array.isArray(game.qChips) &&
+		Array.isArray(game.stocks) &&
+		Array.isArray(game.battles) &&
+		game.qChips.length === 10 &&
+		game.qChips.every(
+			(chip: unknown) =>
+				chip &&
+				typeof chip === 'object' &&
+				'waveSeed' in chip &&
+				Number.isFinite(chip.waveSeed),
+		) &&
+		game.stocks.every(
+			(item: unknown) =>
+				item &&
+				typeof item === 'object' &&
+				'symbol' in item &&
+				typeof item.symbol === 'string',
+		) &&
+		game.battles.every((item: unknown) => item && typeof item === 'object')
+	);
+}
+function decode(raw: string | null): Records | undefined {
+	if (!raw) return;
+	try {
+		const snapshot = JSON.parse(raw);
+		if (snapshot.version === 1 && valid(snapshot.records))
+			return snapshot.records;
+	} catch {
+		return;
+	}
+}
+function migrate(slot: string) {
+	const records = Object.fromEntries(
+		Object.keys(capture()).map((key) => [
+			key,
+			JSON.parse(saves.getItem(key + slot) ?? 'null'),
+		]),
+	) as Records;
+	return valid(records) ? records : undefined;
+}
+export function save(slot = '') {
+	if (blocked.has(slot)) return false;
+	try {
+		const records = capture();
+		const raw = JSON.stringify({ version: 1, records });
+		if (!decode(raw)) return false;
+		const previous = host.storage.getItem(primary(slot));
+		if (previous === raw) return true;
+		if (!previous) {
+			const legacy = migrate(slot);
+			if (legacy)
+				host.storage.setItem(
+					backup(slot),
+					JSON.stringify({ version: 1, records: legacy }),
+				);
+		} else if (decode(previous)) host.storage.setItem(backup(slot), previous);
+		host.storage.setItem('paperclips:slot:' + slot, slotPrefix(slot));
+		host.storage.setItem(primary(slot), raw);
+		// Keep the old patch readable even after upgrading.
+		for (const [key, value] of Object.entries(records))
+			saves.setItem(key + slot, JSON.stringify(value));
+		return true;
+	} catch {
+		console.warn('Paperclips could not save progress. Check browser storage.');
+		return false;
+	}
+}
 export function load(slot = '') {
-	const read = (key: string) => JSON.parse(saves.getItem(key + slot) ?? 'null');
-	const loadGame = read('saveGame');
-	if (!loadGame) return;
-	const loadProjectsUses = read('saveProjectsUses');
-	const loadProjectsFlags = read('saveProjectsFlags');
-	const loadProjectsActive = read('saveProjectsActive');
-	const loadStratsActive = read('saveStratsActive');
+	let records: Records | undefined;
+	const raw = host.storage.getItem(primary(slot)),
+		prior = host.storage.getItem(backup(slot));
+	if (!raw && !prior && !saves.getItem('saveGame' + slot)) {
+		blocked.delete(slot);
+		return;
+	}
+	try {
+		records = decode(raw) ?? decode(prior) ?? migrate(slot);
+	} catch {
+		records = undefined;
+	}
+	if (!records) {
+		blocked.add(slot);
+		console.warn('Unreadable Paperclips save. Autosave paused to preserve it.');
+		return;
+	}
+	blocked.delete(slot);
+	const {
+		saveGame: loadGame,
+		saveProjectsUses: loadProjectsUses,
+		saveProjectsFlags: loadProjectsFlags,
+		saveProjectsActive: loadProjectsActive,
+		saveStratsActive: loadStratsActive,
+	} = records;
+
 	for (const { stored, restore } of saveFields)
 		if (Object.hasOwn(loadGame, stored)) restore(loadGame[stored]);
 	for (const project of research.activeProjects) project.element?.remove();

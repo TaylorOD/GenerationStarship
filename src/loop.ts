@@ -46,9 +46,7 @@ import { loadPrestige } from './reset.js';
 
 export function initLoop() {
 	// CHECK FOR SAVES
-	if (saves.getItem('saveGame') != null) {
-		load();
-	}
+	load();
 	if (saves.getItem('savePrestige') != null) {
 		loadPrestige();
 		refresh();

@@ -172,7 +172,11 @@ async function sample({ page, legacy }, phase) {
 				throw Error('credits did not finish ' + s.endTimer6);
 			storage.save();
 			return {
-				save: { ...localStorage },
+				save: Object.fromEntries(
+					Object.entries(localStorage).filter(
+						([key]) => !key.startsWith('paperclips:'),
+					),
+				),
 				ids: s.projects.map((p) => p.id),
 				text: document.body.innerText,
 				projects: s.projects.map((p) => [
