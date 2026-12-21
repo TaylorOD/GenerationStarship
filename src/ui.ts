@@ -28,6 +28,11 @@ export interface Platform {
 	outputs: Record<OutputId, Output>;
 	storage: Store;
 	message?: (text: string) => void;
+	story?: {
+		save(slot: string): void;
+		load(slot: string): readonly string[];
+		reset(): void;
+	};
 	showProject: (project: Project) => Output;
 	resetStrategies: () => void;
 	addStrategy: (name: string, index: number) => void;

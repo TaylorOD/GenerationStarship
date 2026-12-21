@@ -159,6 +159,22 @@ for (const engine of [chromium, firefox, webkit]) {
 				assert.equal(await page.locator('#storyHistory').isVisible(), false);
 			}
 			await page.reload();
+			if (theme === 'mobile') {
+				await page.evaluate(() => window.advance(500));
+				assert.equal(
+					await page.locator('#readout1').textContent(),
+					'Latest message',
+				);
+				assert.equal(
+					await page.locator('#readout2').textContent(),
+					'Previous message',
+				);
+				// Start the screenshot scenario with the original five clip fixture.
+				await page.evaluate(() =>
+					localStorage.removeItem('paperclips:messages:'),
+				);
+				await page.reload();
+			}
 			await captureStages(page, theme, engine.name());
 			if (theme === 'mobile' && engine === chromium) {
 				await page.reload();

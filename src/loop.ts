@@ -47,15 +47,13 @@ import { save, load } from './storage.js';
 import { loadPrestige } from './reset.js';
 
 export function initLoop() {
-	// CHECK FOR SAVES
+	run.welcomeMessage = 'Welcome to Universal Paperclips';
+	run.welcomeIndex = 0;
 	load();
 	if (saves.getItem('savePrestige') != null) {
 		loadPrestige();
 		refresh();
 	}
-
-	run.welcomeMessage = 'Welcome to Universal Paperclips';
-	run.welcomeIndex = 0;
 
 	run.autosaveTicks = 0;
 	run.salesTicks = 0;

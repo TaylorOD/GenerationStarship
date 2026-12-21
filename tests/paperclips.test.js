@@ -345,6 +345,111 @@ test('compare the original patch with the modules', async (t) => {
 			);
 		},
 	);
+	await t.test(
+		'refresh restores messages before autosave without replaying the welcome',
+		async () => {
+			const { page, errors } = await openGame(browser, false);
+			await page.evaluate(async () => {
+				window.advance(600);
+				const { displayMessage } = await import('./src/messages.js');
+				for (let i = 1; i <= 12; i++) displayMessage('Event ' + i);
+				localStorage.setItem('paperclips:theme', 'mobile');
+			});
+			assert.equal(
+				await page.evaluate(() => localStorage.getItem('saveGame')),
+				null,
+			);
+			for (let i = 0; i < 2; i++) {
+				await page.reload();
+				await page.evaluate(() => window.advance(700));
+				assert.equal(await page.locator('#readout1').textContent(), 'Event 12');
+				assert.equal(await page.locator('#readout8').textContent(), 'Event 5');
+				assert.equal(await page.getByRole('status').textContent(), '');
+				await page.locator('#readout1').click();
+				assert.deepEqual(
+					await page.locator('#storyHistory li').allTextContents(),
+					[
+						...Array.from({ length: 12 }, (_, i) => 'Event ' + (12 - i)),
+						'Welcome to Universal Paperclips',
+					],
+				);
+			}
+			assert.deepEqual(errors, []);
+			await page.close();
+		},
+	);
+	await t.test(
+		'manual histories stay separate and reset clears only the current story',
+		async () => {
+			const { page, errors } = await openGame(browser, false);
+			await page.evaluate(async () => {
+				window.advance(500);
+				const { displayMessage } = await import('./src/messages.js');
+				const { save, load } = await import('./src/storage.js');
+				displayMessage('First slot');
+				save(1);
+				displayMessage('Second slot');
+				save(2);
+				load(1);
+				save();
+			});
+			await page.reload();
+			assert.equal(await page.locator('#readout1').textContent(), 'First slot');
+			await page.evaluate(async () => {
+				const { load } = await import('./src/storage.js');
+				load(2);
+			});
+			assert.equal(
+				await page.locator('#readout1').textContent(),
+				'Second slot',
+			);
+			await Promise.all([
+				page.waitForEvent('load'),
+				page.evaluate(async () => {
+					const { calculate } = await import('./src/presentation.js');
+					const { displayMessage } = await import('./src/messages.js');
+					const { reset } = await import('./src/reset.js');
+					calculate(() => {
+						displayMessage('Entering New Universe.');
+						reset();
+					});
+				}),
+			]);
+			await page.evaluate(() => window.advance(700));
+			assert.equal(
+				await page.locator('#readout1').textContent(),
+				'Welcome to Universal Paperclips',
+			);
+			assert.equal(await page.locator('#readout2').textContent(), '');
+			await page.evaluate(async () => {
+				const { load } = await import('./src/storage.js');
+				load(2);
+			});
+			assert.equal(
+				await page.locator('#readout1').textContent(),
+				'Second slot',
+			);
+			assert.deepEqual(errors, []);
+			await page.close();
+		},
+	);
+	await t.test('a damaged story does not block game progress', async () => {
+		const { page, errors } = await openGame(browser, false);
+		await page.locator('#btnMakePaperclip').click();
+		await page.evaluate(() => {
+			window.advance(5100);
+			localStorage.setItem('paperclips:messages:', '[false]');
+		});
+		await page.reload();
+		await page.evaluate(() => window.advance(500));
+		assert.equal(await page.locator('#clips').textContent(), '1');
+		assert.equal(
+			await page.locator('#readout1').textContent(),
+			'Welcome to Universal Paperclips',
+		);
+		assert.deepEqual(errors, []);
+		await page.close();
+	});
 	await t.test('keyboard access', async () => {
 		const { page, errors } = await openGame(browser, false);
 		await page.keyboard.press('Tab');

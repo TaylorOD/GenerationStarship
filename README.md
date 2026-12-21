@@ -10,11 +10,13 @@ I wanted to make the code easier to read and the game easier to play on my phone
 
 Pick **Mobile** on the title screen, choose a text size and tap the box of paperclips.
 
-The message board stays at the top. Swipe down on the messages to read earlier ones. Tap the text or **Log** to see the full session history, mute the music or reduce motion. Home, Lab, Projects and Systems stay in the same spot as you unlock them.
+The message board stays at the top. Swipe down on the messages to read earlier ones. Tap the text or **Log** to see the full message history, mute the music or reduce motion. Home, Lab, Projects and Systems stay in the same spot as you unlock them.
 
 If you prefer the dark layout from RandomDude4’s patch, pick **Classic**. You can also choose **Paper** or **High contrast**.
 
 ## Saves and resets
+
+The console keeps your messages when you refresh or reopen the game. Starting a new universe clears the Log.
 
 The game saves in your browser every five seconds. Use the same site and browser profile to keep playing. A local copy has its own saves.
 

@@ -16,6 +16,7 @@ import {
 import { displayProject } from './projects.js';
 import { formatWithCommas } from './currency.js';
 import { refresh } from './refresh.js';
+import { restoreMessages } from './messages.js';
 import { reset } from './reset.js';
 
 // Preserve the original field names and exclude transient UI and timer references.
@@ -373,7 +374,10 @@ export function save(slot = '') {
 		const raw = JSON.stringify({ version: 1, records });
 		if (!decode(raw)) return false;
 		const previous = host.storage.getItem(primary(slot));
-		if (previous === raw) return true;
+		if (previous === raw) {
+			host.story?.save(slot);
+			return true;
+		}
 		if (!previous) {
 			const legacy = migrate(slot);
 			if (legacy)
@@ -387,6 +391,7 @@ export function save(slot = '') {
 		// Keep the old patch readable even after upgrading.
 		for (const [key, value] of Object.entries(records))
 			saves.setItem(key + slot, JSON.stringify(value));
+		host.story?.save(slot);
 		return true;
 	} catch {
 		console.warn('Paperclips could not save progress. Check browser storage.');
@@ -399,6 +404,7 @@ export function load(slot = '') {
 		prior = host.storage.getItem(backup(slot));
 	if (!raw && !prior && !saves.getItem('saveGame' + slot)) {
 		blocked.delete(slot);
+		if (!slot) restoreMessages(slot);
 		return;
 	}
 	try {
@@ -453,6 +459,7 @@ export function load(slot = '') {
 	}
 
 	refresh();
+	restoreMessages(slot);
 
 	if (!slot && run.resetFlag != 2) {
 		reset();

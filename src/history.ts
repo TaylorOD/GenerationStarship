@@ -1,19 +1,75 @@
+import { present } from './presentation.js';
 import { soundtrack } from './soundtrack.js';
 import { announce } from './announcements.js';
 const lines = document.createElement('div');
 let following = true;
 const archive = document.createElement('div');
-const history: string[] = ['Welcome to Universal Paperclips'];
+const welcome = 'Welcome to Universal Paperclips';
+let history: string[] = [welcome];
+const storyKey = (slot: string) => 'paperclips:messages:' + slot;
+let dirty = false;
+let activeSlotChanged = false;
+function flush() {
+	if (!dirty) return;
+	story.save('');
+}
+export const story = {
+	save(slot: string) {
+		if (!slot && !activeSlotChanged && !dirty) return;
+		try {
+			localStorage.setItem(storyKey(slot), JSON.stringify(history));
+			if (!slot) activeSlotChanged = false;
+		} catch {
+			console.warn('Could not save the message log.');
+		} finally {
+			if (!slot) dirty = false;
+		}
+	},
+	load(slot: string) {
+		let restored: unknown;
+		try {
+			restored = JSON.parse(localStorage.getItem(storyKey(slot)) ?? 'null');
+		} catch {
+			// A damaged log must never block loading a game.
+		}
+		history =
+			Array.isArray(restored) &&
+			restored.length > 0 &&
+			restored.every((item) => typeof item === 'string')
+				? restored
+				: [welcome];
+		dirty = false;
+		activeSlotChanged = Boolean(slot);
+		present(() => {
+			following = true;
+			archive.replaceChildren();
+			if (archive.isConnected) appendOlderMessages();
+		});
+		return history;
+	},
+	reset() {
+		dirty = false;
+		activeSlotChanged = false;
+		history = [welcome];
+		localStorage.removeItem(storyKey(''));
+	},
+};
 const panel = document.createElement('section');
 const entries = document.createElement('ol');
 const toggle = document.createElement('button');
 export function recordMessage(text: string) {
-	announce(text);
 	history.push(text);
+	// Batch messages from the same turn, independently of the game clock.
+	if (!dirty) {
+		dirty = true;
+		queueMicrotask(flush);
+	}
+	present(() => announce(text));
 	// The original readouts already show the last three messages.
-	if (archive.isConnected) appendOlderMessages();
+	present(appendOlderMessages);
 }
 function appendOlderMessages() {
+	if (!archive.isConnected) return;
 	while (archive.childElementCount < history.length - 3) {
 		const message = document.createElement('div');
 		message.textContent = history[archive.childElementCount];
