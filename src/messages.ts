@@ -31,7 +31,8 @@ export function longBlink(element: Output) {
 			run.longBlinkCounter = 0;
 			element.style.display = 'none';
 		} else {
-			if (element.style.display != '') {
+			if (host.steadyDisplay?.()) element.style.display = '';
+			else if (element.style.display != '') {
 				element.style.display = '';
 			} else {
 				element.style.display = 'none';
@@ -72,7 +73,8 @@ export function blink(element: Output) {
 			run.blinkCounter = 0;
 			element.style.visibility = 'visible';
 		} else {
-			if (element.style.visibility != 'hidden') {
+			if (host.steadyDisplay?.()) element.style.visibility = 'visible';
+			else if (element.style.visibility != 'hidden') {
 				element.style.visibility = 'hidden';
 			} else {
 				element.style.visibility = 'visible';

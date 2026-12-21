@@ -24,6 +24,7 @@ export interface Platform {
 	ask: (message: string) => boolean;
 	restart: () => void;
 	loadMusic: (ready: () => void) => void;
+	steadyDisplay?: () => boolean;
 	playMusic: () => void;
 	arena: (
 		width: number,

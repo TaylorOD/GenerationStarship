@@ -38,6 +38,9 @@ export const browser: Platform = {
 		music.src = 'test.mp3';
 		music.addEventListener('canplaythrough', ready, { once: true });
 	},
+	steadyDisplay: () =>
+		document.documentElement.dataset.theme === 'mobile' ||
+		matchMedia('(prefers-reduced-motion: reduce)').matches,
 	playMusic() {
 		void music.play().catch(() => {});
 	},
