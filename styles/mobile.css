@@ -513,6 +513,9 @@
 	& #containerColumns p {
 		line-height: 1.45;
 	}
+	& #qComputing .qChip + br {
+		clear: both;
+	}
 	& #btnMakePaperclip {
 		width: 100%;
 		background: var(--accent);
