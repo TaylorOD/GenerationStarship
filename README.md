@@ -1,8 +1,10 @@
-# Universal Paperclips cleanup
+# Universal Paperclips
+
+[Play in your browser](https://www.taylordorsett.com/UniversalPaperclips/)
 
 I started with [RandomDude4's unofficial patch](https://github.com/RandomDude4/UniversalPaperclips) of [Universal Paperclips by Frank Lantz](https://www.decisionproblem.com/paperclips/). I wanted to keep the dark mode, the speedrun clock and the game itself the same while making the code easier to read.
 
-This picks up at [7ee595fd](https://github.com/TaylorOD/GenerationStarship/commit/7ee595fdf0be4787d0037f3611620fd1f12432e2), my last cleanup before Generation Starship.
+This picks up at [7ee595fd](https://github.com/TaylorOD/UniversalPaperclips/commit/7ee595fdf0be4787d0037f3611620fd1f12432e2), my last cleanup before Generation Starship.
 
 ## Run it
 
@@ -28,6 +30,8 @@ For example, start with [wire.js](src/wire.js) for wire prices or [probes.js](sr
 ## Check changes
 
 Use Node 22.13 or newer and a clone that includes the history back to `7ee595fd`. Run `npm ci` and then `npm run check`. Windows uses Chrome by default. On other systems run `npx playwright install chromium` first. Set `CHROME_CHANNEL=chrome` to use installed Chrome instead.
+
+GitHub Actions runs the same checks on each pull request and push to main. Run `npm run format` to apply the shared formatting rules.
 
 The tests run the old code from Git and the current files with the same clock and random numbers. They compare saves, project order, unlocks, buttons, text and screenshots. Later stages use preset game states so the tests can cover battles and the credits in a few seconds.
 
