@@ -1,4 +1,4 @@
-import { ui } from './ui.js';
+import { host, ui } from './ui.js';
 import { cadence, every } from './scheduler.js';
 import { tournament, market, business, run } from './state.js';
 
@@ -233,9 +233,9 @@ export function initInvestments() {
 
 	// Stock List Display Routine
 	every(function () {
-		if (ui.investStrat.value == 'low') {
+		if (host.inputs.investmentRisk == 'low') {
 			market.riskiness = 7;
-		} else if (ui.investStrat.value == 'med') {
+		} else if (host.inputs.investmentRisk == 'med') {
 			market.riskiness = 5;
 		} else {
 			market.riskiness = 1;

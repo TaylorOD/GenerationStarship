@@ -1,3 +1,4 @@
+import { calculate } from './presentation.js';
 import type { Project } from './model.js';
 export function control(label: string, activate: () => void) {
 	const button = document.createElement('button');
@@ -16,7 +17,7 @@ export function icon(path: string) {
 	return svg;
 }
 export function projectCard(project: Project) {
-	const button = control('', () => project.effect());
+	const button = control('', () => calculate(() => project.effect()));
 	button.id = project.id;
 	button.className = 'projectButton';
 	const title = document.createElement('span');

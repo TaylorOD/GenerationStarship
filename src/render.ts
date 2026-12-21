@@ -1,6 +1,16 @@
-import type { Output } from './ui.js';
-import { property } from './presentation.js';
-export function bindOutput(element: HTMLElement): Output {
+import type { Output, Sprite } from './ui.js';
+import { property, present } from './presentation.js';
+
+// Each field has its own in memory value. Only the commit reads or writes its target.
+export function bindOutput(
+	initial?: HTMLElement,
+	create?: () => HTMLElement,
+): Output {
+	let target = initial;
+	if (create)
+		present(() => {
+			target = create();
+		});
 	const style = {} as Output['style'];
 	for (const key of [
 		'display',
@@ -9,61 +19,57 @@ export function bindOutput(element: HTMLElement): Output {
 		'backgroundColor',
 		'fontWeight',
 	] as const) {
-		const field = property(
-			() => element.style[key],
-			(value) => {
-				element.style[key] = value;
-			},
+		Object.defineProperty(
+			style,
+			key,
+			property(
+				() => target?.style[key] ?? '',
+				(value) => {
+					target!.style[key] = value;
+				},
+			),
 		);
-		let last: string | undefined;
-		Object.defineProperty(style, key, {
-			get: field.get,
-			set(value: string) {
-				if (last === value) return;
-				last = value;
-				field.set(value);
-			},
-		});
 	}
-	const text = property<string | null>(
-		() => element.textContent,
-		(value) => {
-			element.textContent = value;
-		},
-	);
-	const button = element as HTMLButtonElement;
-	const disabled = property(
-		() => button.disabled,
-		(value) => {
-			button.disabled = value;
-		},
-	);
-	let lastText: string | null | undefined;
-	return {
+	const output = {
 		style,
-		get textContent() {
-			return text.get();
-		},
-		set textContent(value) {
-			if (lastText === value) return;
-			lastText = value;
-			text.set(value);
-		},
-		get disabled() {
-			return disabled.get();
-		},
-		set disabled(value) {
-			if (value !== disabled.get()) disabled.set(value);
-		},
-		// Inputs are live because the player can change them between ticks.
-		get value() {
-			return (element as HTMLInputElement).value;
-		},
-		set value(value) {
-			if (this.value !== value) (element as HTMLInputElement).value = value;
-		},
+
 		remove() {
-			element.remove();
+			present(() => target!.remove());
 		},
 	};
+	Object.defineProperties(output, {
+		textContent: property<string | null>(
+			() => target?.textContent ?? '',
+			(value) => {
+				target!.textContent = value;
+			},
+		),
+		disabled: property(
+			() => (target as HTMLButtonElement)?.disabled ?? false,
+			(value) => {
+				(target as HTMLButtonElement).disabled = value;
+			},
+		),
+	});
+	return output as Output;
+}
+
+export function paintBattle(
+	canvas: HTMLCanvasElement,
+	frame: readonly Sprite[],
+) {
+	const ctx = canvas.getContext('2d')!;
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+	for (const { x, y, color, explosion } of frame) {
+		ctx.fillStyle = color;
+		if (explosion === undefined) {
+			ctx.fillRect(x - 1, y - 1, 2, 2);
+			continue;
+		}
+		if (explosion < 1) ctx.fillRect(x - 3, y - 3, 7, 7);
+		else if (explosion < 2) ctx.fillRect(x - 1, y - 1, 3, 3);
+		for (const dx of [explosion, -explosion])
+			for (const dy of [explosion, -explosion])
+				ctx.fillRect(x + dx, y + dy, 1, 1);
+	}
 }

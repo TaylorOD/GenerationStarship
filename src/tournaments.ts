@@ -1,4 +1,4 @@
-import { ui } from './ui.js';
+import { host, ui } from './ui.js';
 import { cadence, every, later } from './scheduler.js';
 import { tournament, computer, run, research } from './state.js';
 
@@ -134,6 +134,7 @@ export function newTourney() {
 	tournament.resultsFlag = 0;
 
 	ui.tournamentTable.style.display = '';
+	tournament.showingResults = false;
 	ui.tournamentResultsTable.style.display = 'none';
 
 	tournament.high = 0;
@@ -367,6 +368,7 @@ export function displayTourneyReport() {
 	ui.vertStrat.textContent = '\u00a0';
 	ui.horizStrat.textContent = '\u00a0';
 	ui.tournamentTable.style.display = 'none';
+	tournament.showingResults = true;
 	ui.tournamentResultsTable.style.display = '';
 }
 
@@ -378,6 +380,7 @@ export function revealGrid() {
 	if (tournament.resultsFlag == 1) {
 		tournament.resultsTimer = 0;
 		ui.tournamentTable.style.display = '';
+		tournament.showingResults = false;
 		ui.tournamentResultsTable.style.display = 'none';
 	}
 }
@@ -385,6 +388,7 @@ export function revealGrid() {
 export function revealResults() {
 	if (tournament.resultsFlag == 1) {
 		ui.tournamentTable.style.display = 'none';
+		tournament.showingResults = true;
 		ui.tournamentResultsTable.style.display = '';
 	}
 }
@@ -477,6 +481,26 @@ export function round(roundNum: number) {
 
 export function initTournaments() {
 	every(function () {
-		tournament.pick = ui.stratPicker.value;
+		tournament.pick = host.inputs.strategy;
 	}, cadence.strategy);
+}
+
+export function advanceAutoTournament() {
+	if (
+		tournament.resultsFlag == 1 &&
+		tournament.autoTournamentUnlocked == 1 &&
+		tournament.autoTournamentEnabled == 1 &&
+		tournament.showingResults
+	) {
+		tournament.resultsTimer++;
+
+		if (
+			tournament.resultsTimer >= 300 &&
+			computer.operations >= tournament.tournamentCost
+		) {
+			newTourney();
+			runTourney();
+			tournament.resultsTimer = 0;
+		}
+	}
 }

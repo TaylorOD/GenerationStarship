@@ -1,7 +1,8 @@
+import { calculate } from './presentation.js';
 import { startGame } from './simulation.js';
 import { browser } from './browser.js';
 import { initActions } from './actions.js';
-startGame(browser);
+calculate(() => startGame(browser));
 initActions();
 
 import { mountMobile } from './mobile.js';

@@ -3,7 +3,7 @@ import type { Project } from './model.js';
 export interface Output {
 	textContent: string | null;
 	disabled: boolean;
-	value: string;
+
 	style: {
 		display: string;
 		visibility: string;
@@ -14,7 +14,17 @@ export interface Output {
 	remove(): void;
 }
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+export interface Sprite {
+	x: number;
+	y: number;
+	color: string;
+	explosion?: number;
+}
+export function playerInputs() {
+	return { swarmBalance: '0', investmentRisk: 'low', strategy: '10' };
+}
 export interface Platform {
+	inputs: ReturnType<typeof playerInputs>;
 	outputs: Record<OutputId, Output>;
 	storage: Store;
 	message?: (text: string) => void;
@@ -26,14 +36,7 @@ export interface Platform {
 	loadMusic: (ready: () => void) => void;
 	steadyDisplay?: () => boolean;
 	playMusic: () => void;
-	arena: (
-		width: number,
-		height: number,
-	) => {
-		fillStyle: string | CanvasGradient | CanvasPattern;
-		fillRect: (x: number, y: number, width: number, height: number) => void;
-		clear: () => void;
-	};
+	arena: (width: number, height: number) => (frame: readonly Sprite[]) => void;
 }
 export let host: Platform;
 export let ui: Platform['outputs'];

@@ -1,5 +1,7 @@
+import { advanceAutoTournament } from './tournaments.js';
+import { countProbeTrust } from './probes.js';
 import { checkForBattles } from './battles.js';
-import { ui } from './ui.js';
+import { hideCreation, showWelcome, showDismantling } from './ending-view.js';
 import { cadence, every } from './scheduler.js';
 import { saves } from './save-keys.js';
 import {
@@ -67,9 +69,7 @@ function tick() {
 	}
 
 	if (run.welcomeIndex <= run.welcomeMessage.length) {
-		ui.readout1.textContent = String(
-			run.welcomeMessage.substring(0, run.welcomeIndex),
-		);
+		showWelcome(run.welcomeMessage.substring(0, run.welcomeIndex));
 		run.welcomeIndex++;
 	}
 
@@ -77,7 +77,16 @@ function tick() {
 	updateClock(run.ticks);
 
 	milestoneCheck();
+	advanceAutoTournament();
+	countProbeTrust();
 	updateControls();
+	// These transitions appear on the next tick in the original game.
+	computer.quantumFade -= 0.001;
+	if (business.funds >= 5) business.autoClipperFlag = 1;
+	if (run.humanFlag === 0) {
+		market.investmentEngineFlag = 0;
+		business.wireBuyerFlag = 0;
+	}
 
 	if (computer.compFlag == 1) {
 		calculateOperations();
@@ -232,171 +241,13 @@ function slowTick() {
 	}
 }
 
+const chipTimes = [10, 60, 100, 130, 150, 160, 165, 169, 172, 174];
 function updateEnding() {
-	if (run.dismantle >= 1) {
-		ui.probeDesignDiv.style.display = 'none';
-		if (run.endTimer1 >= 50) {
-			ui.increaseProbeTrustDiv.style.display = 'none';
-		}
-
-		if (run.endTimer1 >= 100) {
-			ui.increaseMaxTrustDiv.style.display = 'none';
-		}
-
-		if (run.endTimer1 >= 150) {
-			ui.spaceDiv.style.display = 'none';
-		}
-
-		if (run.endTimer1 >= 175) {
-			ui.battleCanvasDiv.style.display = 'none';
-		}
-
-		if (run.endTimer1 >= 190) {
-			ui.honorDiv.style.display = 'none';
-		}
-	}
-
-	if (run.dismantle >= 2) {
-		ui.wireProductionDiv.style.display = 'none';
-		ui.wireTransDiv.style.display = '';
-
-		if (run.endTimer2 >= 50) {
-			ui.swarmGiftDiv.style.display = 'none';
-		}
-
-		if (run.endTimer2 >= 100) {
-			ui.swarmEngine.style.display = 'none';
-		}
-
-		if (run.endTimer2 >= 150) {
-			ui.swarmSliderDiv.style.display = 'none';
-		}
-	}
-
-	if (run.dismantle >= 3) {
-		ui.factoryDivSpace.style.display = 'none';
-		ui.clipsPerSecDiv.style.display = 'none';
-		ui.tothDiv.style.display = 'none';
-	}
-
-	if (run.dismantle >= 4) {
-		ui.strategyEngine.style.display = 'none';
-		ui.tournamentManagement.style.display = 'none';
-	}
-
 	if (run.dismantle >= 5) {
-		ui.btnQcompute.style.display = 'none';
-
-		for (let i = 0; i < computer.qChips.length; i++) {
-			computer.qChips[i].value = 0.5;
-			computer.qChipsElements[i].style.opacity = String(
-				computer.qChips[i].value,
-			);
-		}
-
-		if (run.endTimer4 == 10) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 10) {
-			computer.qChipsElements[9].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 60) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 60) {
-			computer.qChipsElements[8].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 100) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 100) {
-			computer.qChipsElements[7].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 130) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 130) {
-			computer.qChipsElements[6].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 150) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 150) {
-			computer.qChipsElements[5].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 160) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 160) {
-			computer.qChipsElements[4].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 165) {
-			business.wire = business.wire + 1;
-		}
-
-		if (run.endTimer4 >= 165) {
-			computer.qChipsElements[3].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 169) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 169) {
-			computer.qChipsElements[2].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 172) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 172) {
-			computer.qChipsElements[1].style.display = 'none';
-		}
-
-		if (run.endTimer4 == 174) {
-			business.wire = business.wire + 1;
-			ui.transWire.textContent = String(formatWithCommas(business.wire));
-		}
-
-		if (run.endTimer4 >= 174) {
-			computer.qChipsElements[0].style.display = 'none';
-		}
-
-		if (run.endTimer4 >= 250) {
-			ui.qComputing.style.display = 'none';
-		}
+		for (const chip of computer.qChips) chip.value = 0.5;
+		if (chipTimes.includes(run.endTimer4)) business.wire++;
 	}
-
-	if (run.dismantle >= 6) {
-		ui.processorDisplay.style.display = 'none';
-	}
-
-	if (run.dismantle >= 7) {
-		ui.compDiv.style.display = 'none';
-		ui.projectsDiv.style.display = 'none';
-	}
-
+	showDismantling(chipTimes);
 	if (research.project148.flag == 1) {
 		run.endTimer1++;
 	}
@@ -422,7 +273,7 @@ function updateEnding() {
 	}
 
 	if (run.endTimer6 >= 250) {
-		ui.creationDiv.style.display = 'none';
+		hideCreation();
 	}
 
 	if (run.endTimer6 == 300 && run.milestoneFlag == 15) {

@@ -44,9 +44,24 @@ export function increaseMaxTrust() {
 	}
 }
 
+export const probeAttributes = [
+	'Speed',
+	'Nav',
+	'Rep',
+	'Haz',
+	'Fac',
+	'Harv',
+	'Wire',
+	'Combat',
+] as const;
+export function countProbeTrust() {
+	fleet.probeUsedTrust = probeAttributes.reduce(
+		(sum, key) => sum + fleet[`probe${key}`],
+		0,
+	);
+}
 export function adjustProbe(
-	attribute:
-		'Speed' | 'Nav' | 'Rep' | 'Haz' | 'Fac' | 'Harv' | 'Wire' | 'Combat',
+	attribute: (typeof probeAttributes)[number],
 	delta: number,
 ) {
 	const key = `probe${attribute}` as const;

@@ -1,3 +1,4 @@
+import { calculate } from './presentation.js';
 import { tournament as strategyState } from './state.js';
 import { control } from './components.js';
 import { revealGrid, revealResults } from './tournaments.js';
@@ -112,15 +113,15 @@ export function initActions() {
 	const tournament = document.getElementById('tournamentStuff')!;
 	const results = document.getElementById('tournamentResultsTable')!;
 	const switchView = control('Show payoff grid', () => {
-		if (results.style.display === 'none') revealResults();
-		else revealGrid();
+		calculate(strategyState.showingResults ? revealGrid : revealResults);
 	});
 	switchView.className = 'button2 payoffToggle';
 	tournament.before(switchView);
 	function syncView() {
 		switchView.hidden = !strategyState.resultsFlag;
-		switchView.textContent =
-			results.style.display === 'none' ? 'Show results' : 'Show payoff grid';
+		switchView.textContent = !strategyState.showingResults
+			? 'Show results'
+			: 'Show payoff grid';
 	}
 	const reportObserver = new MutationObserver(syncView);
 	reportObserver.observe(document.getElementById('btnNewTournament')!, {
@@ -134,13 +135,14 @@ export function initActions() {
 	syncView();
 	document
 		.getElementById('tournamentStuff')!
-		.addEventListener('mouseover', revealGrid);
+		.addEventListener('mouseover', () => calculate(revealGrid));
 	document
 		.getElementById('tournamentStuff')!
-		.addEventListener('mouseout', revealResults);
+		.addEventListener('mouseout', () => calculate(revealResults));
 	for (const element of document.querySelectorAll<HTMLElement>(
 		'[data-action]',
 	)) {
-		element.addEventListener('click', actions[element.dataset.action!]);
+		const action = actions[element.dataset.action!];
+		element.addEventListener('click', () => calculate(action));
 	}
 }

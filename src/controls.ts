@@ -11,7 +11,7 @@ import {
 	market,
 } from './state.js';
 
-import { newTourney, runTourney } from './tournaments.js';
+import { probeAttributes } from './probes.js';
 import { formatLargeNumber } from './numbers.js';
 
 export function updateControls() {
@@ -63,27 +63,8 @@ export function updateControls() {
 	}
 
 	ui.qCompDisplay.style.opacity = String(computer.quantumFade);
-	computer.quantumFade = computer.quantumFade - 0.001;
 
 	ui.wireBuyerDiv.style.display = business.wireBuyerFlag == 1 ? '' : 'none';
-
-	if (
-		tournament.resultsFlag == 1 &&
-		tournament.autoTournamentUnlocked == 1 &&
-		tournament.autoTournamentEnabled == 1 &&
-		ui.tournamentResultsTable.style.display == ''
-	) {
-		tournament.resultsTimer++;
-
-		if (
-			tournament.resultsTimer >= 300 &&
-			computer.operations >= tournament.tournamentCost
-		) {
-			newTourney();
-			runTourney();
-			tournament.resultsTimer = 0;
-		}
-	}
 
 	if (research.project121.flag == 0) {
 		ui.increaseMaxTrustDiv.style.display = 'none';
@@ -175,10 +156,6 @@ export function updateControls() {
 	ui.autoClipperDiv.style.display =
 		business.autoClipperFlag === 0 ? 'none' : '';
 
-	if (business.funds >= 5) {
-		business.autoClipperFlag = 1;
-	}
-
 	ui.revPerSecDiv.style.display =
 		business.revenuePerSecondUnlocked === 0 ? 'none' : '';
 
@@ -193,8 +170,7 @@ export function updateControls() {
 		ui.businessDiv.style.display = 'none';
 		ui.manufacturingDiv.style.display = 'none';
 		ui.trustDiv.style.display = 'none';
-		market.investmentEngineFlag = 0;
-		business.wireBuyerFlag = 0;
+
 		ui.creationDiv.style.display = '';
 	} else {
 		ui.businessDiv.style.display = '';
@@ -247,26 +223,12 @@ export function updateControls() {
 
 	updateProbeButtons();
 }
-const attributes = [
-	'Speed',
-	'Nav',
-	'Rep',
-	'Haz',
-	'Fac',
-	'Harv',
-	'Wire',
-	'Combat',
-] as const;
 function updateProbeButtons() {
-	fleet.probeUsedTrust = attributes.reduce(
-		(sum, key) => sum + fleet[`probe${key}`],
-		0,
-	);
 	ui.probeTrustUsedDisplay.textContent = String(fleet.probeUsedTrust);
 	ui.btnIncreaseProbeTrust.disabled =
 		tournament.yomi < fleet.probeTrustCost ||
 		fleet.probeTrust >= fleet.maxTrust;
-	for (const key of attributes) {
+	for (const key of probeAttributes) {
 		ui[`btnRaiseProbe${key}`].disabled =
 			fleet.probeTrust - fleet.probeUsedTrust < 1;
 		ui[`btnLowerProbe${key}`].disabled = fleet[`probe${key}`] < 1;

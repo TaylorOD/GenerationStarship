@@ -8,6 +8,12 @@
 4. [loop.ts](../src/loop.ts) runs production every 10 ms and the slower sales and save checks every 100 ms. [scheduler.ts](../src/scheduler.ts) owns timer intervals. Browser timers can slow down in a background tab. Tests use the same callbacks with a manual clock.
 5. [controls.ts](../src/controls.ts) handles which controls are available. [ui.ts](../src/ui.ts) defines the outputs and services the simulation can use. [browser.ts](../src/browser.ts) connects them to the page and [render.ts](../src/render.ts) skips repeated writes. [headless.ts](../src/headless.ts) supplies in memory storage and outputs for tests.
 
+## Screen updates
+
+The browser samples risk, strategy and swarm balance before a calculation. Timers, buttons and project actions use the same boundary in [presentation.ts](../src/presentation.ts). During a turn the game can read and change output values in memory. The renderer commits the last value of each field after the turn. Project cards, strategy options, announcements and battle frames wait for that same commit. Keep confirms synchronous since the player decides whether a reset proceeds.
+
+Use game state for decisions. For example, the tournament timer reads showingResults even if a theme hides the table. Ship movement produces a frame before combat resolves, preserving the original order. The canvas only consumes that frame. [Presentation tests](../tests/presentation.test.js) check that calculations can run with a screen that rejects access.
+
 ## Research
 
 [The catalog](../src/catalog.ts) holds project text, IDs and simple payments. [projects.ts](../src/projects.ts) handles registration, eligibility checks and common completion logic. Check the individual rules for special prices and effects.

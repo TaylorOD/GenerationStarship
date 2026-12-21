@@ -2,8 +2,9 @@ import { projectCard } from './components.js';
 import { soundtrack as music } from './soundtrack.js';
 import { recordMessage } from './history.js';
 import { outputIds } from './output-ids.js';
-import { bindOutput } from './render.js';
-import type { Platform } from './ui.js';
+import { beforeCalculation, present } from './presentation.js';
+import { bindOutput, paintBattle } from './render.js';
+import { type Platform, playerInputs } from './ui.js';
 const elements = Object.fromEntries(
 	outputIds.map((id) => {
 		const element = document.getElementById(id);
@@ -14,6 +15,7 @@ const elements = Object.fromEntries(
 const picker = elements.stratPicker as HTMLSelectElement;
 
 export const browser: Platform = {
+	inputs: playerInputs(),
 	outputs: Object.fromEntries(
 		Object.entries(elements).map(([key, element]) => [
 			key,
@@ -21,39 +23,55 @@ export const browser: Platform = {
 		]),
 	) as Platform['outputs'],
 	storage: localStorage,
-	message: recordMessage,
+	message: (text) => present(() => recordMessage(text)),
 	showProject(project) {
-		const button = projectCard(project);
-		elements.projectListTop.append(button);
-		return bindOutput(button);
+		return bindOutput(undefined, () => {
+			const button = projectCard(project);
+			elements.projectListTop.append(button);
+			return button;
+		});
 	},
 	resetStrategies() {
-		picker.options.length = 2;
+		present(() => {
+			picker.options.length = 2;
+		});
 	},
 	addStrategy(name, index) {
-		picker.add(new Option(name, String(index)));
+		present(() => picker.add(new Option(name, String(index))));
 	},
 	ask: (message) => confirm(message),
 	restart: () => location.reload(),
 	loadMusic(ready) {
-		music.src = 'test.mp3';
-		music.addEventListener('canplaythrough', ready, { once: true });
+		present(() => {
+			music.src = 'test.mp3';
+			music.addEventListener('canplaythrough', ready, { once: true });
+		});
 	},
-	steadyDisplay: () =>
-		document.documentElement.dataset.theme === 'mobile' ||
-		matchMedia('(prefers-reduced-motion: reduce)').matches,
+	steadyDisplay: () => steady,
 	playMusic() {
-		void music.play().catch(() => {});
+		present(() => {
+			void music.play().catch(() => {});
+		});
 	},
 	arena(width, height) {
 		const canvas = elements.canvas as HTMLCanvasElement;
-		canvas.width = width;
-		canvas.height = height;
-		const ctx = canvas.getContext('2d')!;
-		return Object.assign(ctx, {
-			clear() {
-				ctx.clearRect(0, 0, width, height);
-			},
+		present(() => {
+			canvas.width = width;
+			canvas.height = height;
 		});
+		return (frame) => present(() => paintBattle(canvas, frame));
 	},
 };
+let steady = false;
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+function sample() {
+	browser.inputs.swarmBalance = (elements.slider as HTMLInputElement).value;
+	browser.inputs.strategy = picker.value;
+	browser.inputs.investmentRisk = (
+		elements.investStrat as HTMLSelectElement
+	).value;
+	steady =
+		document.documentElement.dataset.theme === 'mobile' || preference.matches;
+}
+sample();
+beforeCalculation(sample);
