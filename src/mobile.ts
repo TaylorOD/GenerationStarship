@@ -39,6 +39,7 @@ export function mountMobile() {
 	const panels = document.getElementById('containerColumns')!;
 	function refresh() {
 		if (root.dataset.theme !== 'mobile') return;
+		summary.classList.toggle('ending', run.dismantle > 0);
 		const phase = fleet.spaceFlag
 			? 'Space'
 			: run.humanFlag
