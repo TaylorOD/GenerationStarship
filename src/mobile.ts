@@ -2,6 +2,30 @@ import { run, fleet } from './state.js';
 export function mountMobile() {
 	const root = document.documentElement;
 	const board = document.getElementById('consoleDiv')!;
+	const rate = document.createElement('span');
+	rate.className = 'rate';
+	const summary = document.getElementById('topDiv')!;
+	summary.append(rate);
+	const values = [
+		'clipmakerRate',
+		'unusedClipsDisplay',
+		'probesTotalDisplay',
+	].map((id) => document.getElementById(id)!);
+	function updateRate() {
+		const index = fleet.spaceFlag ? 2 : run.humanFlag ? 0 : 1;
+		const text =
+			values[index].textContent +
+			' ' +
+			[
+				values[index].textContent === '1' ? 'clip / sec' : 'clips / sec',
+				'unused',
+				'probes',
+			][index];
+		if (rate.textContent !== text) rate.textContent = text;
+	}
+	const stats = new MutationObserver(updateRate);
+	for (const value of values) stats.observe(value, { childList: true });
+	updateRate();
 	const feed = document.getElementById('readout1')!;
 	const panels = document.getElementById('containerColumns')!;
 	function refresh() {
@@ -11,6 +35,7 @@ export function mountMobile() {
 			: run.humanFlag
 				? 'Business'
 				: 'Industry';
+		updateRate();
 		if (board.dataset.phase !== phase) board.dataset.phase = phase;
 		if (board.scrollHeight > board.clientHeight)
 			board.scrollTop = board.scrollHeight;
