@@ -136,7 +136,24 @@ for (const engine of [chromium, firefox, webkit]) {
 						);
 					}
 				}
-				await page.locator('#storyToggle').click();
+				const toggle = page.locator('#storyToggle');
+				const log = page.locator('#storyHistory');
+				await page.evaluate(async () => {
+					const { displayMessage } = await import('./src/messages.js');
+					displayMessage('Previous message');
+					displayMessage('Latest message');
+				});
+				await page.locator('#readout1').tap();
+				assert.equal(await log.isVisible(), true);
+				assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+				await page.locator('#readout2').tap();
+				assert.equal(await log.isVisible(), false);
+				assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+				await page.locator('.storyLines').press('Enter');
+				assert.equal(await log.isVisible(), true);
+				await toggle.click();
+				assert.equal(await log.isVisible(), false);
+				await toggle.click();
 				await page.keyboard.press('Escape');
 				assert.equal(await page.locator('#storyHistory').isVisible(), false);
 			}
