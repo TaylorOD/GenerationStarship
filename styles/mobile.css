@@ -933,7 +933,7 @@
 		display: block;
 	}
 }
-:root[data-theme='mobile'] #topDiv.ending .toolTip:not(:focus) h2 {
+:root[data-theme='mobile'] #topDiv.exact .toolTip:not(:focus) h2 {
 	clip-path: none;
 	position: static;
 	overflow: visible;
@@ -941,7 +941,7 @@
 	height: auto;
 }
 :root[data-theme='mobile']
-	#topDiv.ending
+	#topDiv.exact
 	.toolTip:not(:focus)
 	#clipCountCrunched {
 	display: none;
