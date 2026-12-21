@@ -1,24 +1,24 @@
-import { state } from './state.js';
+import { computer, run } from './state.js';
 
 export function calculateCreativity() {
-	state.creativityCounter++;
+	computer.creativityCounter++;
 
 	const creativityThreshold = 400;
 
-	const s = state.prestigeS / 10;
-	const ss = state.creativitySpeed + state.creativitySpeed * s;
+	const s = run.prestigeS / 10;
+	const ss = computer.creativitySpeed + computer.creativitySpeed * s;
 
 	const creativityCheck = creativityThreshold / ss;
 
-	if (state.creativityCounter >= creativityCheck) {
+	if (computer.creativityCounter >= creativityCheck) {
 		if (creativityCheck >= 1) {
-			state.creativity = state.creativity + 1;
+			computer.creativity = computer.creativity + 1;
 		}
 
 		if (creativityCheck < 1) {
-			state.creativity = state.creativity + ss / creativityThreshold;
+			computer.creativity = computer.creativity + ss / creativityThreshold;
 		}
 
-		state.creativityCounter = 0;
+		computer.creativityCounter = 0;
 	}
 }

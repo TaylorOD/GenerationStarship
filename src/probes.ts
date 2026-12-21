@@ -1,4 +1,11 @@
-import { state } from './state.js';
+import {
+	tournament,
+	fleet,
+	combat,
+	business,
+	industry,
+	research,
+} from './state.js';
 import { ui } from './ui.js';
 import { checkForBattles } from './battles.js';
 import { displayMessage } from './messages.js';
@@ -6,29 +13,32 @@ import { formatWithCommas } from './currency.js';
 import { formatLargeNumber } from './numbers.js';
 
 export function increaseProbeTrust() {
-	if (state.yomi >= state.probeTrustCost && state.probeTrust < state.maxTrust) {
-		state.yomi = state.yomi - state.probeTrustCost;
-		ui.yomiDisplay.innerHTML = String(formatWithCommas(state.yomi));
-		state.probeTrust++;
-		state.probeTrustCost = Math.floor(
-			Math.pow(state.probeTrust + 1, 1.47) * 500,
+	if (
+		tournament.yomi >= fleet.probeTrustCost &&
+		fleet.probeTrust < fleet.maxTrust
+	) {
+		tournament.yomi = tournament.yomi - fleet.probeTrustCost;
+		ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+		fleet.probeTrust++;
+		fleet.probeTrustCost = Math.floor(
+			Math.pow(fleet.probeTrust + 1, 1.47) * 500,
 		);
-		ui.probeTrustDisplay.innerHTML = String(state.probeTrust);
+		ui.probeTrustDisplay.innerHTML = String(fleet.probeTrust);
 		ui.probeTrustCostDisplay.innerHTML = String(
-			formatWithCommas(Math.floor(state.probeTrustCost)),
+			formatWithCommas(Math.floor(fleet.probeTrustCost)),
 		);
 		displayMessage('WARNING: Risk of value drift increased');
 	}
 }
 
 export function increaseMaxTrust() {
-	if (state.honor >= state.maxTrustCost) {
-		state.honor = state.honor - state.maxTrustCost;
+	if (combat.honor >= fleet.maxTrustCost) {
+		combat.honor = combat.honor - fleet.maxTrustCost;
 		ui.honorDisplay.innerHTML = String(
-			formatWithCommas(Math.round(state.honor)),
+			formatWithCommas(Math.round(combat.honor)),
 		);
-		state.maxTrust = state.maxTrust + 10;
-		ui.maxTrustDisplay.innerHTML = String(formatWithCommas(state.maxTrust));
+		fleet.maxTrust = fleet.maxTrust + 10;
+		ui.maxTrustDisplay.innerHTML = String(formatWithCommas(fleet.maxTrust));
 
 		displayMessage('Maximum trust increased, probe design space expanded');
 	}
@@ -40,201 +50,201 @@ export function adjustProbe(
 	delta: number,
 ) {
 	const key = `probe${attribute}` as const;
-	if (delta > 0 ? state.probeUsedTrust >= state.probeTrust : state[key] <= 0)
+	if (delta > 0 ? fleet.probeUsedTrust >= fleet.probeTrust : fleet[key] <= 0)
 		return;
-	if (attribute === 'Speed') state.attackSpeed += delta * state.attackSpeedMod;
-	state[key] += delta;
-	ui[key + 'Display'].textContent = String(state[key]);
+	if (attribute === 'Speed') fleet.attackSpeed += delta * fleet.attackSpeedMod;
+	fleet[key] += delta;
+	ui[key + 'Display'].textContent = String(fleet[key]);
 }
 
 export function makeProbe() {
-	if (state.unusedClips > state.probeCost) {
-		state.unusedClips = state.unusedClips - state.probeCost;
+	if (business.unusedClips > fleet.probeCost) {
+		business.unusedClips = business.unusedClips - fleet.probeCost;
 		ui.unusedClipsDisplay.innerHTML = String(
-			formatLargeNumber(state.unusedClips),
+			formatLargeNumber(business.unusedClips),
 		);
-		state.probeLaunchLevel++;
-		state.probeCount++;
+		fleet.probeLaunchLevel++;
+		fleet.probeCount++;
 		ui.probesLaunchedDisplay.innerHTML = String(
-			formatWithCommas(state.probeLaunchLevel),
+			formatWithCommas(fleet.probeLaunchLevel),
 		);
 
-		ui.probeCostDisplay.innerHTML = String(formatLargeNumber(state.probeCost));
+		ui.probeCostDisplay.innerHTML = String(formatLargeNumber(fleet.probeCost));
 	}
 }
 
 export function spawnProbes() {
-	let nextGen = state.probeCount * state.probeRepBaseRate * state.probeRep;
+	let nextGen = fleet.probeCount * fleet.probeRepBaseRate * fleet.probeRep;
 
 	// Cap Probe Growth
-	if (state.probeCount >= 999999999999999999999999999999999999999999999999) {
+	if (fleet.probeCount >= 999999999999999999999999999999999999999999999999) {
 		nextGen = 0;
 	}
 
 	// Partial Spawn = early slow growth
 	if (nextGen > 0 && nextGen < 1) {
-		state.partialProbeSpawn = state.partialProbeSpawn + nextGen;
-		if (state.partialProbeSpawn >= 1) {
+		fleet.partialProbeSpawn = fleet.partialProbeSpawn + nextGen;
+		if (fleet.partialProbeSpawn >= 1) {
 			nextGen = 1;
-			state.partialProbeSpawn = 0;
+			fleet.partialProbeSpawn = 0;
 		}
 	}
 
 	// Probes Cost Clips
-	if (nextGen * state.probeCost > state.unusedClips) {
-		nextGen = Math.floor(state.unusedClips / state.probeCost);
+	if (nextGen * fleet.probeCost > business.unusedClips) {
+		nextGen = Math.floor(business.unusedClips / fleet.probeCost);
 	}
 
-	state.unusedClips = state.unusedClips - nextGen * state.probeCost;
+	business.unusedClips = business.unusedClips - nextGen * fleet.probeCost;
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
 
-	state.probeDescendents = state.probeDescendents + nextGen;
-	state.probeCount = state.probeCount + nextGen;
+	fleet.probeDescendents = fleet.probeDescendents + nextGen;
+	fleet.probeCount = fleet.probeCount + nextGen;
 	ui.probesBornDisplay.innerHTML = String(
-		formatLargeNumber(state.probeDescendents),
+		formatLargeNumber(fleet.probeDescendents),
 	);
-	ui.probesTotalDisplay.innerHTML = String(formatLargeNumber(state.probeCount));
+	ui.probesTotalDisplay.innerHTML = String(formatLargeNumber(fleet.probeCount));
 }
 
 export function exploreUniverse() {
 	ui.availableMatterDisplay.innerHTML = String(
-		formatLargeNumber(state.availableMatter),
+		formatLargeNumber(industry.availableMatter),
 	);
 	let xRate =
-		Math.floor(state.probeCount) *
-		state.probeXBaseRate *
-		state.probeSpeed *
-		state.probeNav;
-	if (xRate > state.totalMatter - state.foundMatter) {
-		xRate = state.totalMatter - state.foundMatter;
+		Math.floor(fleet.probeCount) *
+		fleet.probeXBaseRate *
+		fleet.probeSpeed *
+		fleet.probeNav;
+	if (xRate > industry.totalMatter - industry.foundMatter) {
+		xRate = industry.totalMatter - industry.foundMatter;
 	}
-	state.foundMatter = state.foundMatter + xRate;
-	state.availableMatter = state.availableMatter + xRate;
+	industry.foundMatter = industry.foundMatter + xRate;
+	industry.availableMatter = industry.availableMatter + xRate;
 
 	ui.mdps.innerHTML = String(formatLargeNumber(xRate * 100));
 	ui.availableMatterDisplay.innerHTML = String(
-		formatLargeNumber(state.availableMatter),
+		formatLargeNumber(industry.availableMatter),
 	);
 	ui.colonizedDisplay.innerHTML = String(
-		(100 / (state.totalMatter / state.foundMatter)).toFixed(12),
+		(100 / (industry.totalMatter / industry.foundMatter)).toFixed(12),
 	);
 }
 
 export function encounterHazards() {
-	const boost = Math.pow(state.probeHaz, 1.6);
-	let amount = state.probeCount * (state.probeHazBaseRate / (3 * boost + 1));
-	if (state.project129.flag == 1) {
+	const boost = Math.pow(fleet.probeHaz, 1.6);
+	let amount = fleet.probeCount * (fleet.probeHazBaseRate / (3 * boost + 1));
+	if (research.project129.flag == 1) {
 		amount = 0.5 * amount;
 	}
 	if (amount < 1) {
-		state.partialProbeHaz = state.partialProbeHaz + amount;
-		if (state.partialProbeHaz >= 1) {
+		fleet.partialProbeHaz = fleet.partialProbeHaz + amount;
+		if (fleet.partialProbeHaz >= 1) {
 			amount = 1;
-			state.partialProbeHaz = 0;
-			state.probeCount = state.probeCount - amount;
-			if (state.probeCount < 0) {
-				state.probeCount = 0;
+			fleet.partialProbeHaz = 0;
+			fleet.probeCount = fleet.probeCount - amount;
+			if (fleet.probeCount < 0) {
+				fleet.probeCount = 0;
 			}
-			state.probesLostHaz = state.probesLostHaz + amount;
+			fleet.probesLostHaz = fleet.probesLostHaz + amount;
 			ui.probesLostHazardsDisplay.innerHTML = String(
-				formatLargeNumber(state.probesLostHaz),
+				formatLargeNumber(fleet.probesLostHaz),
 			);
 			ui.probesTotalDisplay.innerHTML = String(
-				formatLargeNumber(state.probeCount),
+				formatLargeNumber(fleet.probeCount),
 			);
 		}
 	} else {
-		if (amount > state.probeCount) {
-			amount = state.probeCount;
+		if (amount > fleet.probeCount) {
+			amount = fleet.probeCount;
 		}
-		state.probeCount = state.probeCount - amount;
-		if (state.probeCount < 0) {
-			state.probeCount = 0;
+		fleet.probeCount = fleet.probeCount - amount;
+		if (fleet.probeCount < 0) {
+			fleet.probeCount = 0;
 		}
-		state.probesLostHaz = state.probesLostHaz + amount;
+		fleet.probesLostHaz = fleet.probesLostHaz + amount;
 		ui.probesLostHazardsDisplay.innerHTML = String(
-			formatLargeNumber(state.probesLostHaz),
+			formatLargeNumber(fleet.probesLostHaz),
 		);
 		ui.probesTotalDisplay.innerHTML = String(
-			formatLargeNumber(state.probeCount),
+			formatLargeNumber(fleet.probeCount),
 		);
 	}
 }
 
 export function spawnFactories() {
-	let amount = state.probeCount * state.probeFacBaseRate * state.probeFac;
+	let amount = fleet.probeCount * fleet.probeFacBaseRate * fleet.probeFac;
 
 	//FACTORIES COST 100M CLIPS EACH
-	if (amount * 100000000 > state.unusedClips) {
-		amount = Math.floor(state.unusedClips / 100000000);
+	if (amount * 100000000 > business.unusedClips) {
+		amount = Math.floor(business.unusedClips / 100000000);
 	}
-	state.unusedClips = state.unusedClips - amount * 100000000;
+	business.unusedClips = business.unusedClips - amount * 100000000;
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
-	state.factoryLevel = state.factoryLevel + amount;
+	industry.factoryLevel = industry.factoryLevel + amount;
 	ui.factoryLevelDisplay;
 	ui.factoryLevelDisplay.innerHTML = String(
-		formatLargeNumber(state.factoryLevel),
+		formatLargeNumber(industry.factoryLevel),
 	);
 }
 
 export function spawnHarvesters() {
-	let amount = state.probeCount * state.probeHarvBaseRate * state.probeHarv;
+	let amount = fleet.probeCount * fleet.probeHarvBaseRate * fleet.probeHarv;
 
 	//DRONES COST 2M CLIPS EACH
-	if (amount * 2000000 > state.unusedClips) {
-		amount = Math.floor(state.unusedClips / 2000000);
+	if (amount * 2000000 > business.unusedClips) {
+		amount = Math.floor(business.unusedClips / 2000000);
 	}
-	state.unusedClips = state.unusedClips - amount * 2000000;
+	business.unusedClips = business.unusedClips - amount * 2000000;
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
-	state.harvesterLevel = state.harvesterLevel + amount;
+	industry.harvesterLevel = industry.harvesterLevel + amount;
 	ui.harvesterLevelDisplay.innerHTML = String(
-		formatLargeNumber(state.harvesterLevel),
+		formatLargeNumber(industry.harvesterLevel),
 	);
 }
 
 export function spawnWireDrones() {
-	let amount = state.probeCount * state.probeWireBaseRate * state.probeWire;
+	let amount = fleet.probeCount * fleet.probeWireBaseRate * fleet.probeWire;
 
 	//DRONES COST 2M CLIPS EACH
-	if (amount * 2000000 > state.unusedClips) {
-		amount = Math.floor(state.unusedClips / 2000000);
+	if (amount * 2000000 > business.unusedClips) {
+		amount = Math.floor(business.unusedClips / 2000000);
 	}
-	state.unusedClips = state.unusedClips - amount * 2000000;
+	business.unusedClips = business.unusedClips - amount * 2000000;
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
-	state.wireDroneLevel = state.wireDroneLevel + amount;
+	industry.wireDroneLevel = industry.wireDroneLevel + amount;
 	ui.wireDroneLevelDisplay.innerHTML = String(
-		formatLargeNumber(state.wireDroneLevel),
+		formatLargeNumber(industry.wireDroneLevel),
 	);
 }
 
 export function drift() {
 	let amount =
-		state.probeCount *
-		state.probeDriftBaseRate *
-		Math.pow(state.probeTrust, 1.2);
-	if (amount > state.probeCount) {
-		amount = state.probeCount;
+		fleet.probeCount *
+		fleet.probeDriftBaseRate *
+		Math.pow(fleet.probeTrust, 1.2);
+	if (amount > fleet.probeCount) {
+		amount = fleet.probeCount;
 	}
-	if (state.project148.flag == 1) {
+	if (research.project148.flag == 1) {
 		amount = 0;
 	}
-	state.probeCount = state.probeCount - amount;
-	state.drifterCount = state.drifterCount + amount;
-	state.probesLostDrift = state.probesLostDrift + amount;
+	fleet.probeCount = fleet.probeCount - amount;
+	fleet.drifterCount = fleet.drifterCount + amount;
+	fleet.probesLostDrift = fleet.probesLostDrift + amount;
 
 	ui.probesLostDriftDisplay.innerHTML = String(
-		formatLargeNumber(state.probesLostDrift),
+		formatLargeNumber(fleet.probesLostDrift),
 	);
-	ui.probesTotalDisplay.innerHTML = String(formatLargeNumber(state.probeCount));
-	ui.drifterCount.innerHTML = String(formatLargeNumber(state.drifterCount));
+	ui.probesTotalDisplay.innerHTML = String(formatLargeNumber(fleet.probeCount));
+	ui.drifterCount.innerHTML = String(formatLargeNumber(fleet.drifterCount));
 }
 
 export function war() {
@@ -243,30 +253,30 @@ export function war() {
 
 export function initProbes() {
 	// PROBES
-	state.probeSpeed = 0;
-	state.probeNav = 0;
-	state.probeXBaseRate = 1750000000000000000;
-	state.probeRep = 0;
-	state.probeRepBaseRate = 0.00005;
-	state.partialProbeSpawn = 0;
-	state.probeHaz = 0;
-	state.probeHazBaseRate = 0.01;
-	state.partialProbeHaz = 0;
-	state.probesLostHaz = 0;
-	state.probesLostDrift = 0;
-	state.probesLostCombat = 0;
-	state.probeFac = 0;
-	state.probeFacBaseRate = 0.000001;
-	state.probeHarv = 0;
-	state.probeHarvBaseRate = 0.000002;
-	state.probeWire = 0;
-	state.probeWireBaseRate = 0.000002;
-	state.probeDescendents = 0;
-	state.drifterCount = 0;
-	state.probeTrust = 0;
-	state.probeUsedTrust = 0;
-	state.probeDriftBaseRate = 0.000001;
-	state.probeLaunchLevel = 0;
-	state.probeCost = Math.pow(10, 17);
-	state.probeTrustCost = Math.floor(Math.pow(state.probeTrust + 1, 1.47) * 500);
+	fleet.probeSpeed = 0;
+	fleet.probeNav = 0;
+	fleet.probeXBaseRate = 1750000000000000000;
+	fleet.probeRep = 0;
+	fleet.probeRepBaseRate = 0.00005;
+	fleet.partialProbeSpawn = 0;
+	fleet.probeHaz = 0;
+	fleet.probeHazBaseRate = 0.01;
+	fleet.partialProbeHaz = 0;
+	fleet.probesLostHaz = 0;
+	fleet.probesLostDrift = 0;
+	fleet.probesLostCombat = 0;
+	fleet.probeFac = 0;
+	fleet.probeFacBaseRate = 0.000001;
+	fleet.probeHarv = 0;
+	fleet.probeHarvBaseRate = 0.000002;
+	fleet.probeWire = 0;
+	fleet.probeWireBaseRate = 0.000002;
+	fleet.probeDescendents = 0;
+	fleet.drifterCount = 0;
+	fleet.probeTrust = 0;
+	fleet.probeUsedTrust = 0;
+	fleet.probeDriftBaseRate = 0.000001;
+	fleet.probeLaunchLevel = 0;
+	fleet.probeCost = Math.pow(10, 17);
+	fleet.probeTrustCost = Math.floor(Math.pow(fleet.probeTrust + 1, 1.47) * 500);
 }

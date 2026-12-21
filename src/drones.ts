@@ -1,35 +1,35 @@
-import { state } from './state.js';
+import { industry, business } from './state.js';
 import { ui } from './ui.js';
 import { formatLargeNumber } from './numbers.js';
 
 // DRONES
 export function acquireMatter() {
-	if (state.availableMatter > 0) {
+	if (industry.availableMatter > 0) {
 		let dbsth = 1;
-		if (state.droneBoost > 1) {
-			dbsth = state.droneBoost * Math.floor(state.harvesterLevel);
+		if (industry.droneBoost > 1) {
+			dbsth = industry.droneBoost * Math.floor(industry.harvesterLevel);
 		}
 
 		let mtr =
-			state.powMod *
+			industry.powMod *
 			dbsth *
-			Math.floor(state.harvesterLevel) *
-			state.harvesterRate;
+			Math.floor(industry.harvesterLevel) *
+			industry.harvesterRate;
 
-		mtr = mtr * ((200 - Number(state.sliderPos)) / 100);
+		mtr = mtr * ((200 - Number(industry.sliderPos)) / 100);
 
-		if (mtr > state.availableMatter) {
-			mtr = state.availableMatter;
+		if (mtr > industry.availableMatter) {
+			mtr = industry.availableMatter;
 		}
 
-		state.availableMatter = state.availableMatter - mtr;
+		industry.availableMatter = industry.availableMatter - mtr;
 
-		state.acquiredMatter = state.acquiredMatter + mtr;
+		industry.acquiredMatter = industry.acquiredMatter + mtr;
 		ui.availableMatterDisplay.innerHTML = String(
-			formatLargeNumber(state.availableMatter),
+			formatLargeNumber(industry.availableMatter),
 		);
 		ui.acquiredMatterDisplay.innerHTML = String(
-			formatLargeNumber(state.acquiredMatter),
+			formatLargeNumber(industry.acquiredMatter),
 		);
 
 		ui.maps.innerHTML = String(formatLargeNumber(mtr * 100));
@@ -39,30 +39,30 @@ export function acquireMatter() {
 }
 
 export function processMatter() {
-	if (state.acquiredMatter > 0) {
+	if (industry.acquiredMatter > 0) {
 		let dbstw = 1;
-		if (state.droneBoost > 1) {
-			dbstw = state.droneBoost * Math.floor(state.wireDroneLevel);
+		if (industry.droneBoost > 1) {
+			dbstw = industry.droneBoost * Math.floor(industry.wireDroneLevel);
 		}
 
 		let a =
-			state.powMod *
+			industry.powMod *
 			dbstw *
-			Math.floor(state.wireDroneLevel) *
-			state.wireDroneRate;
+			Math.floor(industry.wireDroneLevel) *
+			industry.wireDroneRate;
 
-		a = a * ((200 - Number(state.sliderPos)) / 100);
+		a = a * ((200 - Number(industry.sliderPos)) / 100);
 
-		if (a > state.acquiredMatter) {
-			a = state.acquiredMatter;
+		if (a > industry.acquiredMatter) {
+			a = industry.acquiredMatter;
 		}
 
-		state.acquiredMatter = state.acquiredMatter - a;
-		state.wire = state.wire + a;
+		industry.acquiredMatter = industry.acquiredMatter - a;
+		business.wire = business.wire + a;
 		ui.acquiredMatterDisplay.innerHTML = String(
-			formatLargeNumber(state.acquiredMatter),
+			formatLargeNumber(industry.acquiredMatter),
 		);
-		ui.nanoWire.innerHTML = String(formatLargeNumber(state.wire));
+		ui.nanoWire.innerHTML = String(formatLargeNumber(business.wire));
 
 		ui.wpps.innerHTML = String(formatLargeNumber(a * 100));
 	} else {

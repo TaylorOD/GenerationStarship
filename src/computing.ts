@@ -1,29 +1,29 @@
-import { state } from './state.js';
+import { business, computer, industry, run } from './state.js';
 import { ui } from './ui.js';
 import { displayMessage } from './messages.js';
 
 export function calculateTrust() {
-	if (state.clips > state.nextTrust - 1) {
-		state.trust = state.trust + 1;
+	if (business.clips > computer.nextTrust - 1) {
+		computer.trust = computer.trust + 1;
 		displayMessage(
 			'Production target met: TRUST INCREASED, additional processor/memory capacity granted',
 		);
-		const fibNext = state.fib1 + state.fib2;
-		state.nextTrust = fibNext * 1000;
-		state.fib1 = state.fib2;
-		state.fib2 = fibNext;
+		const fibNext = computer.fib1 + computer.fib2;
+		computer.nextTrust = fibNext * 1000;
+		computer.fib1 = computer.fib2;
+		computer.fib2 = fibNext;
 	}
 }
 
 export function addProc() {
-	if (state.trust > 0 || state.swarmGifts > 0) {
-		state.processors = state.processors + 1;
-		state.creativitySpeed =
-			Math.log10(state.processors) * Math.pow(state.processors, 1.1) +
-			state.processors -
+	if (computer.trust > 0 || industry.swarmGifts > 0) {
+		computer.processors = computer.processors + 1;
+		computer.creativitySpeed =
+			Math.log10(computer.processors) * Math.pow(computer.processors, 1.1) +
+			computer.processors -
 			1;
-		ui.processors.innerHTML = String(state.processors);
-		if (state.creativityOn) {
+		ui.processors.innerHTML = String(computer.processors);
+		if (computer.creativityOn) {
 			displayMessage(
 				'Processor added, operations (or creativity) per sec increased',
 			);
@@ -31,57 +31,59 @@ export function addProc() {
 			displayMessage('Processor added, operations per sec increased');
 		}
 
-		if (state.humanFlag == 0) {
-			state.swarmGifts = state.swarmGifts - 1;
+		if (run.humanFlag == 0) {
+			industry.swarmGifts = industry.swarmGifts - 1;
 		}
 	}
 }
 
 export function addMem() {
-	if (state.trust > 0 || state.swarmGifts > 0) {
+	if (computer.trust > 0 || industry.swarmGifts > 0) {
 		displayMessage('Memory added, max operations increased');
-		state.memory = state.memory + 1;
-		ui.memory.innerHTML = String(state.memory);
-		if (state.humanFlag == 0) {
-			state.swarmGifts = state.swarmGifts - 1;
+		computer.memory = computer.memory + 1;
+		ui.memory.innerHTML = String(computer.memory);
+		if (run.humanFlag == 0) {
+			industry.swarmGifts = industry.swarmGifts - 1;
 		}
 	}
 }
 
 export function calculateOperations() {
-	if (state.tempOps > 0) {
-		state.opFadeTimer++;
+	if (computer.tempOps > 0) {
+		computer.opFadeTimer++;
 	}
 
-	if (state.opFadeTimer > state.opFadeDelay && state.tempOps > 0) {
-		state.opFade = state.opFade + Math.pow(3, 3.5) / 1000;
+	if (computer.opFadeTimer > computer.opFadeDelay && computer.tempOps > 0) {
+		computer.opFade = computer.opFade + Math.pow(3, 3.5) / 1000;
 	}
 
-	if (state.tempOps > 0) {
-		state.tempOps = Math.round(state.tempOps - state.opFade);
+	if (computer.tempOps > 0) {
+		computer.tempOps = Math.round(computer.tempOps - computer.opFade);
 	} else {
-		state.tempOps = 0;
+		computer.tempOps = 0;
 	}
 
-	if (state.tempOps + state.standardOps < state.memory * 1000) {
-		state.standardOps = state.standardOps + state.tempOps;
-		state.tempOps = 0;
+	if (computer.tempOps + computer.standardOps < computer.memory * 1000) {
+		computer.standardOps = computer.standardOps + computer.tempOps;
+		computer.tempOps = 0;
 	}
 
-	state.operations = Math.floor(state.standardOps + Math.floor(state.tempOps));
+	computer.operations = Math.floor(
+		computer.standardOps + Math.floor(computer.tempOps),
+	);
 
-	if (state.operations < state.memory * 1000) {
-		let opCycle = state.processors / 10;
-		const opBuf = state.memory * 1000 - state.operations;
+	if (computer.operations < computer.memory * 1000) {
+		let opCycle = computer.processors / 10;
+		const opBuf = computer.memory * 1000 - computer.operations;
 
 		if (opCycle > opBuf) {
 			opCycle = opBuf;
 		}
 
-		state.standardOps = state.standardOps + opCycle;
+		computer.standardOps = computer.standardOps + opCycle;
 	}
 
-	if (state.standardOps > state.memory * 1000) {
-		state.standardOps = state.memory * 1000;
+	if (computer.standardOps > computer.memory * 1000) {
+		computer.standardOps = computer.memory * 1000;
 	}
 }

@@ -1,128 +1,134 @@
 import { batchPrice } from './prices.js';
-import { state } from './state.js';
+import { business, industry, run, fleet } from './state.js';
 import { ui } from './ui.js';
 import { formatWithCommas } from './currency.js';
 import { formatLargeNumber } from './numbers.js';
 
 export function updatePowerPrices() {
-	state.x = 100;
+	business.x = 100;
 	for (const count of [10, 100] as const) {
-		state[`p${count}f`] = batchPrice(state.farmLevel, count, 2.78, 1e8);
-		state[`p${count}b`] = batchPrice(state.batteryLevel, count, 2.54, 1e7);
+		industry[`p${count}f`] = batchPrice(industry.farmLevel, count, 2.78, 1e8);
+		industry[`p${count}b`] = batchPrice(
+			industry.batteryLevel,
+			count,
+			2.54,
+			1e7,
+		);
 	}
 }
 
 export function makeFarm(amount: number) {
 	for (let i = 0; i < amount; i++) {
-		if (state.unusedClips >= state.farmCost) {
-			state.unusedClips = state.unusedClips - state.farmCost;
-			state.farmBill = state.farmBill + state.farmCost;
-			state.farmLevel++;
-			state.farmCost = Math.pow(state.farmLevel + 1, 2.78) * 100000000;
+		if (business.unusedClips >= industry.farmCost) {
+			business.unusedClips = business.unusedClips - industry.farmCost;
+			industry.farmBill = industry.farmBill + industry.farmCost;
+			industry.farmLevel++;
+			industry.farmCost = Math.pow(industry.farmLevel + 1, 2.78) * 100000000;
 		}
 	}
 
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
-	ui.farmLevel.innerHTML = String(formatWithCommas(state.farmLevel));
-	ui.farmCost.innerHTML = String(formatLargeNumber(state.farmCost));
+	ui.farmLevel.innerHTML = String(formatWithCommas(industry.farmLevel));
+	ui.farmCost.innerHTML = String(formatLargeNumber(industry.farmCost));
 
 	updatePowerPrices();
 }
 
 export function farmReboot() {
-	state.farmLevel = 0;
-	state.unusedClips = state.unusedClips + state.farmBill;
-	state.farmBill = 0;
+	industry.farmLevel = 0;
+	business.unusedClips = business.unusedClips + industry.farmBill;
+	industry.farmBill = 0;
 	updatePowerPrices();
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
-	ui.farmLevel.innerHTML = String(formatWithCommas(state.farmLevel));
-	state.farmCost = 10000000;
-	ui.farmCost.innerHTML = String(formatLargeNumber(state.farmCost));
+	ui.farmLevel.innerHTML = String(formatWithCommas(industry.farmLevel));
+	industry.farmCost = 10000000;
+	ui.farmCost.innerHTML = String(formatLargeNumber(industry.farmCost));
 }
 
 export function makeBattery(amount: number) {
 	for (let i = 0; i < amount; i++) {
-		if (state.unusedClips >= state.batteryCost) {
-			state.unusedClips = state.unusedClips - state.batteryCost;
-			state.batteryBill = state.batteryBill + state.batteryCost;
-			state.batteryLevel++;
-			state.batteryCost = Math.pow(state.batteryLevel + 1, 2.54) * 10000000;
+		if (business.unusedClips >= industry.batteryCost) {
+			business.unusedClips = business.unusedClips - industry.batteryCost;
+			industry.batteryBill = industry.batteryBill + industry.batteryCost;
+			industry.batteryLevel++;
+			industry.batteryCost =
+				Math.pow(industry.batteryLevel + 1, 2.54) * 10000000;
 		}
 	}
 
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
-	ui.batteryLevel.innerHTML = String(formatWithCommas(state.batteryLevel));
-	ui.batteryCost.innerHTML = String(formatLargeNumber(state.batteryCost));
+	ui.batteryLevel.innerHTML = String(formatWithCommas(industry.batteryLevel));
+	ui.batteryCost.innerHTML = String(formatLargeNumber(industry.batteryCost));
 
 	updatePowerPrices();
 }
 
 export function batteryReboot() {
-	state.batteryLevel = 0;
-	state.unusedClips = state.unusedClips + state.batteryBill;
-	state.batteryBill = 0;
+	industry.batteryLevel = 0;
+	business.unusedClips = business.unusedClips + industry.batteryBill;
+	industry.batteryBill = 0;
 	updatePowerPrices();
-	state.storedPower = 0;
+	industry.storedPower = 0;
 	ui.unusedClipsDisplay.innerHTML = String(
-		formatLargeNumber(state.unusedClips),
+		formatLargeNumber(business.unusedClips),
 	);
-	ui.batteryLevel.innerHTML = String(formatWithCommas(state.batteryLevel));
-	state.batteryCost = 1000000;
-	ui.batteryCost.innerHTML = String(formatLargeNumber(state.batteryCost));
+	ui.batteryLevel.innerHTML = String(formatWithCommas(industry.batteryLevel));
+	industry.batteryCost = 1000000;
+	ui.batteryCost.innerHTML = String(formatLargeNumber(industry.batteryCost));
 }
 
 export function updatePower() {
-	if (state.humanFlag == 0 && state.spaceFlag == 0) {
-		const supply = (state.farmLevel * state.farmRate) / 100;
+	if (run.humanFlag == 0 && fleet.spaceFlag == 0) {
+		const supply = (industry.farmLevel * industry.farmRate) / 100;
 		const dDemand =
-			(state.harvesterLevel * state.dronePowerRate) / 100 +
-			(state.wireDroneLevel * state.dronePowerRate) / 100;
-		const fDemand = (state.factoryLevel * state.factoryPowerRate) / 100;
+			(industry.harvesterLevel * industry.dronePowerRate) / 100 +
+			(industry.wireDroneLevel * industry.dronePowerRate) / 100;
+		const fDemand = (industry.factoryLevel * industry.factoryPowerRate) / 100;
 		const demand = dDemand + fDemand;
 		let nuSupply = 0;
 		let xsDemand = 0;
 		let xsSupply = 0;
-		const cap = state.batteryLevel * state.batterySize;
+		const cap = industry.batteryLevel * industry.batterySize;
 
 		if (supply >= demand) {
 			xsSupply = supply - demand;
-			if (state.storedPower < cap) {
-				if (xsSupply > cap - state.storedPower) {
-					xsSupply = cap - state.storedPower;
+			if (industry.storedPower < cap) {
+				if (xsSupply > cap - industry.storedPower) {
+					xsSupply = cap - industry.storedPower;
 				}
-				state.storedPower = state.storedPower + xsSupply;
+				industry.storedPower = industry.storedPower + xsSupply;
 			}
 
-			if (state.powMod < 1) {
-				state.powMod = 1;
+			if (industry.powMod < 1) {
+				industry.powMod = 1;
 			}
 
-			if (state.momentum == 1) {
-				state.powMod = state.powMod + 0.0005;
+			if (industry.momentum == 1) {
+				industry.powMod = industry.powMod + 0.0005;
 			}
 		} else if (supply < demand) {
 			xsDemand = demand - supply;
-			if (state.storedPower > 0) {
-				if (state.storedPower >= xsDemand) {
-					if (state.momentum == 1) {
-						state.powMod = state.powMod + 0.0005;
+			if (industry.storedPower > 0) {
+				if (industry.storedPower >= xsDemand) {
+					if (industry.momentum == 1) {
+						industry.powMod = industry.powMod + 0.0005;
 					}
 
-					state.storedPower = state.storedPower - xsDemand;
-				} else if (state.storedPower < xsDemand) {
-					xsDemand = xsDemand - state.storedPower;
-					state.storedPower = 0;
+					industry.storedPower = industry.storedPower - xsDemand;
+				} else if (industry.storedPower < xsDemand) {
+					xsDemand = xsDemand - industry.storedPower;
+					industry.storedPower = 0;
 					nuSupply = supply - xsDemand;
-					state.powMod = nuSupply / demand;
+					industry.powMod = nuSupply / demand;
 				}
-			} else if (state.storedPower <= 0) {
-				state.powMod = supply / demand;
+			} else if (industry.storedPower <= 0) {
+				industry.powMod = supply / demand;
 			}
 		}
 
@@ -133,7 +139,7 @@ export function updatePower() {
 			formatWithCommas(Math.round(demand * 100)),
 		);
 		ui.storedPower.innerHTML = String(
-			formatWithCommas(Math.round(state.storedPower)),
+			formatWithCommas(Math.round(industry.storedPower)),
 		);
 		ui.facPowConRate.innerHTML = String(
 			formatWithCommas(Math.round(fDemand * 100)),
@@ -144,60 +150,60 @@ export function updatePower() {
 		ui.maxStorage.innerHTML = String(formatWithCommas(Math.round(cap)));
 
 		if (
-			state.factoryLevel == 0 &&
-			state.harvesterLevel == 0 &&
-			state.wireDroneLevel == 0
+			industry.factoryLevel == 0 &&
+			industry.harvesterLevel == 0 &&
+			industry.wireDroneLevel == 0
 		) {
 			ui.performance.innerHTML = String(0);
 		} else {
 			ui.performance.innerHTML = String(
-				formatWithCommas(Math.round(state.powMod * 100)),
+				formatWithCommas(Math.round(industry.powMod * 100)),
 			);
 		}
 
-		if (state.unusedClips < state.farmCost) {
+		if (business.unusedClips < industry.farmCost) {
 			ui.btnMakeFarm.disabled = true;
 		} else {
 			ui.btnMakeFarm.disabled = false;
 		}
 
-		if (state.unusedClips < state.batteryCost) {
+		if (business.unusedClips < industry.batteryCost) {
 			ui.btnMakeBattery.disabled = true;
 		} else {
 			ui.btnMakeBattery.disabled = false;
 		}
 
-		if (state.farmLevel < 1) {
+		if (industry.farmLevel < 1) {
 			ui.btnFarmReboot.disabled = true;
 		} else {
 			ui.btnFarmReboot.disabled = false;
 		}
 
-		if (state.batteryLevel < 1) {
+		if (industry.batteryLevel < 1) {
 			ui.btnBatteryReboot.disabled = true;
 		} else {
 			ui.btnBatteryReboot.disabled = false;
 		}
 
-		if (state.unusedClips < state.p10f) {
+		if (business.unusedClips < industry.p10f) {
 			ui.btnFarmx10.disabled = true;
 		} else {
 			ui.btnFarmx10.disabled = false;
 		}
 
-		if (state.unusedClips < state.p100f) {
+		if (business.unusedClips < industry.p100f) {
 			ui.btnFarmx100.disabled = true;
 		} else {
 			ui.btnFarmx100.disabled = false;
 		}
 
-		if (state.unusedClips < state.p10b) {
+		if (business.unusedClips < industry.p10b) {
 			ui.btnBatteryx10.disabled = true;
 		} else {
 			ui.btnBatteryx10.disabled = false;
 		}
 
-		if (state.unusedClips < state.p100b) {
+		if (business.unusedClips < industry.p100b) {
 			ui.btnBatteryx100.disabled = true;
 		} else {
 			ui.btnBatteryx100.disabled = false;
@@ -207,8 +213,8 @@ export function updatePower() {
 
 export function initPower() {
 	// POWER
-	state.p10f = 0;
-	state.p100f = 0;
-	state.p10b = 0;
-	state.p100b = 0;
+	industry.p10f = 0;
+	industry.p100f = 0;
+	industry.p10b = 0;
+	industry.p100b = 0;
 }

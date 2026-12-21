@@ -1,69 +1,69 @@
-import { state } from './state.js';
+import { tournament, market, business, run } from './state.js';
 import { ui } from './ui.js';
 import { displayMessage } from './messages.js';
 import { formatWithCommas } from './currency.js';
 
 export function investUpgrade() {
-	state.yomi = state.yomi - state.investUpgradeCost;
-	state.investLevel++;
-	ui.investmentLevel.innerHTML = String(state.investLevel);
-	state.stockGainThreshold = state.stockGainThreshold + 0.01;
-	state.investUpgradeCost = Math.floor(
-		Math.pow(state.investLevel + 1, Math.E) * 100,
+	tournament.yomi = tournament.yomi - market.investUpgradeCost;
+	market.investLevel++;
+	ui.investmentLevel.innerHTML = String(market.investLevel);
+	market.stockGainThreshold = market.stockGainThreshold + 0.01;
+	market.investUpgradeCost = Math.floor(
+		Math.pow(market.investLevel + 1, Math.E) * 100,
 	);
 	ui.investUpgradeCost.innerHTML = String(
-		formatWithCommas(state.investUpgradeCost),
+		formatWithCommas(market.investUpgradeCost),
 	);
-	ui.yomiDisplay.innerHTML = String(formatWithCommas(state.yomi));
+	ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
 	displayMessage(
 		'Investment engine upgraded, expected profit/loss ratio now ' +
-			state.stockGainThreshold,
+			market.stockGainThreshold,
 	);
 }
 
 export function investDeposit() {
-	state.ledger = state.ledger - Math.floor(state.funds);
-	state.bankroll = Math.floor(state.bankroll + state.funds);
-	state.funds = 0;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(state.bankroll));
-	ui.funds.innerHTML = String(formatWithCommas(state.funds, 2));
-	ui.portValue.innerHTML = String(formatWithCommas(state.portTotal));
+	market.ledger = market.ledger - Math.floor(business.funds);
+	market.bankroll = Math.floor(market.bankroll + business.funds);
+	business.funds = 0;
+	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
+	ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
 }
 
 export function investWithdraw() {
-	state.ledger = state.ledger + state.bankroll;
-	state.funds = state.funds + state.bankroll;
-	state.bankroll = 0;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(state.bankroll));
-	ui.funds.innerHTML = String(formatWithCommas(state.funds, 2));
-	ui.portValue.innerHTML = String(formatWithCommas(state.portTotal));
+	market.ledger = market.ledger + market.bankroll;
+	business.funds = business.funds + market.bankroll;
+	market.bankroll = 0;
+	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
+	ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
 }
 
 export function stockShop() {
-	let budget = Math.ceil(state.portTotal / state.riskiness);
-	const r = 11 - state.riskiness;
-	let reserves = Math.ceil(state.portTotal / r);
-	if (state.riskiness == 1) {
+	let budget = Math.ceil(market.portTotal / market.riskiness);
+	const r = 11 - market.riskiness;
+	let reserves = Math.ceil(market.portTotal / r);
+	if (market.riskiness == 1) {
 		reserves = 0;
 	}
 
 	if (
-		state.bankroll - budget < reserves &&
-		state.riskiness == 1 &&
-		state.bankroll > state.portTotal / 10
+		market.bankroll - budget < reserves &&
+		market.riskiness == 1 &&
+		market.bankroll > market.portTotal / 10
 	) {
-		budget = state.bankroll;
-	} else if (state.bankroll - budget < reserves && state.riskiness == 1) {
+		budget = market.bankroll;
+	} else if (market.bankroll - budget < reserves && market.riskiness == 1) {
 		budget = 0;
-	} else if (state.bankroll - budget < reserves) {
-		budget = state.bankroll - reserves;
+	} else if (market.bankroll - budget < reserves) {
+		budget = market.bankroll - reserves;
 	}
 
 	if (
-		state.portfolioSize < state.maxPort &&
-		state.bankroll >= 5 &&
+		market.portfolioSize < market.maxPort &&
+		market.bankroll >= 5 &&
 		budget >= 1 &&
-		state.bankroll - budget >= reserves
+		market.bankroll - budget >= reserves
 	) {
 		if (Math.random() < 0.25) {
 			createStock(budget);
@@ -72,7 +72,7 @@ export function stockShop() {
 }
 
 export function createStock(dollars: number) {
-	state.stockID++;
+	market.stockID++;
 	const sym = generateSymbol();
 	const roll = Math.random();
 	let pri;
@@ -98,7 +98,7 @@ export function createStock(dollars: number) {
 	}
 
 	const newStock = {
-		id: state.stockID,
+		id: market.stockID,
 		symbol: sym,
 		price: pri,
 		amount: amt,
@@ -107,21 +107,21 @@ export function createStock(dollars: number) {
 		age: 0,
 	};
 
-	state.stocks.push(newStock);
-	state.portfolioSize = state.stocks.length;
-	state.bankroll = state.bankroll - pri * amt;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(state.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(state.secTotal));
-	ui.portValue.innerHTML = String(formatWithCommas(state.portTotal));
+	market.stocks.push(newStock);
+	market.portfolioSize = market.stocks.length;
+	market.bankroll = market.bankroll - pri * amt;
+	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
+	ui.secValue.innerHTML = String(formatWithCommas(market.secTotal));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
 }
 
 export function sellStock() {
-	state.bankroll = state.bankroll + state.stocks[0].total;
-	ui.investmentBankroll.innerHTML = String(formatWithCommas(state.bankroll));
-	ui.secValue.innerHTML = String(formatWithCommas(state.secTotal));
-	ui.portValue.innerHTML = String(formatWithCommas(state.portTotal));
-	state.stocks.splice(0, 1);
-	state.portfolioSize = state.stocks.length;
+	market.bankroll = market.bankroll + market.stocks[0].total;
+	ui.investmentBankroll.innerHTML = String(formatWithCommas(market.bankroll));
+	ui.secValue.innerHTML = String(formatWithCommas(market.secTotal));
+	ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
+	market.stocks.splice(0, 1);
+	market.portfolioSize = market.stocks.length;
 }
 
 export function generateSymbol() {
@@ -138,47 +138,47 @@ export function generateSymbol() {
 	}
 
 	const y = Math.floor(Math.random() * 26);
-	let name = state.alphabet[y];
+	let name = market.alphabet[y];
 
 	for (let i = 1; i < ltrNum; i++) {
 		const z = Math.floor(Math.random() * 26);
-		name = name.concat(state.alphabet[z]);
+		name = name.concat(market.alphabet[z]);
 	}
 	return name;
 }
 
 export function updateStocks() {
-	for (let i = 0; i < state.portfolioSize; i++) {
-		state.stocks[i].age = state.stocks[i].age + 1;
+	for (let i = 0; i < market.portfolioSize; i++) {
+		market.stocks[i].age = market.stocks[i].age + 1;
 		if (Math.random() < 0.6) {
 			let gain = true;
-			if (Math.random() > state.stockGainThreshold) {
+			if (Math.random() > market.stockGainThreshold) {
 				gain = false;
 			}
 
-			const currentPrice = state.stocks[i].price;
+			const currentPrice = market.stocks[i].price;
 			const delta = Math.ceil(
-				(Math.random() * currentPrice) / (4 * state.riskiness),
+				(Math.random() * currentPrice) / (4 * market.riskiness),
 			);
 
 			if (gain) {
-				state.stocks[i].price = state.stocks[i].price + delta;
+				market.stocks[i].price = market.stocks[i].price + delta;
 			} else {
-				state.stocks[i].price = state.stocks[i].price - delta;
+				market.stocks[i].price = market.stocks[i].price - delta;
 			}
 
-			if (state.stocks[i].price == 0 && Math.random() > 0.24) {
-				state.stocks[i].price = 1;
+			if (market.stocks[i].price == 0 && Math.random() > 0.24) {
+				market.stocks[i].price = 1;
 			}
 
-			state.stocks[i].total = state.stocks[i].price * state.stocks[i].amount;
+			market.stocks[i].total = market.stocks[i].price * market.stocks[i].amount;
 
 			if (gain) {
-				state.stocks[i].profit =
-					state.stocks[i].profit + delta * state.stocks[i].amount;
+				market.stocks[i].profit =
+					market.stocks[i].profit + delta * market.stocks[i].amount;
 			} else {
-				state.stocks[i].profit =
-					state.stocks[i].profit - delta * state.stocks[i].amount;
+				market.stocks[i].profit =
+					market.stocks[i].profit - delta * market.stocks[i].amount;
 			}
 		}
 	}
@@ -186,8 +186,8 @@ export function updateStocks() {
 
 export function initInvestments() {
 	//INVESTMENTS
-	state.stocks = [];
-	state.alphabet = [
+	market.stocks = [];
+	market.alphabet = [
 		'A',
 		'B',
 		'C',
@@ -215,93 +215,93 @@ export function initInvestments() {
 		'Y',
 		'Z',
 	];
-	state.portfolioSize = 0;
-	state.stockID = 0;
-	state.secTotal = 0;
-	state.portTotal = 0;
-	state.sellDelay = 0;
-	state.riskiness = 5;
-	state.maxPort = 5;
-	state.m = 0;
-	state.investLevel = 0;
-	state.investUpgradeCost = 100;
-	state.stockGainThreshold = 0.5;
-	state.ledger = 0;
-	state.stockReportCounter = 0;
+	market.portfolioSize = 0;
+	market.stockID = 0;
+	market.secTotal = 0;
+	market.portTotal = 0;
+	market.sellDelay = 0;
+	market.riskiness = 5;
+	market.maxPort = 5;
+	market.m = 0;
+	market.investLevel = 0;
+	market.investUpgradeCost = 100;
+	market.stockGainThreshold = 0.5;
+	market.ledger = 0;
+	market.stockReportCounter = 0;
 
 	// Stock List Display Routine
 	window.setInterval(function () {
 		if (ui.investStrat.value == 'low') {
-			state.riskiness = 7;
+			market.riskiness = 7;
 		} else if (ui.investStrat.value == 'med') {
-			state.riskiness = 5;
+			market.riskiness = 5;
 		} else {
-			state.riskiness = 1;
+			market.riskiness = 1;
 		}
 
-		state.m = 0;
+		market.m = 0;
 
-		for (let i = 0; i < state.portfolioSize; i++) {
-			state.m = state.m + state.stocks[i].total;
+		for (let i = 0; i < market.portfolioSize; i++) {
+			market.m = market.m + market.stocks[i].total;
 		}
 
-		state.secTotal = state.m;
+		market.secTotal = market.m;
 
-		state.portTotal = state.bankroll + state.secTotal;
+		market.portTotal = market.bankroll + market.secTotal;
 
-		ui.secValue.innerHTML = String(formatWithCommas(state.secTotal));
-		ui.portValue.innerHTML = String(formatWithCommas(state.portTotal));
+		ui.secValue.innerHTML = String(formatWithCommas(market.secTotal));
+		ui.portValue.innerHTML = String(formatWithCommas(market.portTotal));
 
-		state.portfolioSize = state.stocks.length;
+		market.portfolioSize = market.stocks.length;
 
-		for (let i = 1; i <= state.portfolioSize; i++) {
+		for (let i = 1; i <= market.portfolioSize; i++) {
 			const s = i - 1;
-			state.stockSymbolElements[i - 1].innerHTML = String(
-				state.stocks[s].symbol,
+			market.stockSymbolElements[i - 1].innerHTML = String(
+				market.stocks[s].symbol,
 			);
-			state.stockAmountElements[i - 1].innerHTML = String(
-				Math.ceil(state.stocks[s].amount),
+			market.stockAmountElements[i - 1].innerHTML = String(
+				Math.ceil(market.stocks[s].amount),
 			);
-			state.stockPriceElements[i - 1].innerHTML = String(
-				Math.ceil(state.stocks[s].price),
+			market.stockPriceElements[i - 1].innerHTML = String(
+				Math.ceil(market.stocks[s].price),
 			);
-			state.stockTotalElements[i - 1].innerHTML = String(
-				Math.ceil(state.stocks[s].total),
+			market.stockTotalElements[i - 1].innerHTML = String(
+				Math.ceil(market.stocks[s].total),
 			);
-			state.stockProfitElements[i - 1].innerHTML = String(
-				Math.ceil(state.stocks[s].profit),
+			market.stockProfitElements[i - 1].innerHTML = String(
+				Math.ceil(market.stocks[s].profit),
 			);
 		}
 
-		const firstBlankSlot = state.portfolioSize + 1;
+		const firstBlankSlot = market.portfolioSize + 1;
 
 		for (let i = firstBlankSlot; i < 5; i++) {
-			state.stockSymbolElements[i].innerHTML = '&nbsp';
-			state.stockAmountElements[i].innerHTML = '&nbsp';
-			state.stockPriceElements[i].innerHTML = '&nbsp';
-			state.stockTotalElements[i].innerHTML = '&nbsp';
-			state.stockProfitElements[i].innerHTML = '&nbsp';
+			market.stockSymbolElements[i].innerHTML = '&nbsp';
+			market.stockAmountElements[i].innerHTML = '&nbsp';
+			market.stockPriceElements[i].innerHTML = '&nbsp';
+			market.stockTotalElements[i].innerHTML = '&nbsp';
+			market.stockProfitElements[i].innerHTML = '&nbsp';
 		}
 	}, 100);
 	window.setInterval(function () {
-		if (state.humanFlag == 1) {
+		if (run.humanFlag == 1) {
 			stockShop();
 		}
 	}, 1000);
 	window.setInterval(function () {
-		state.sellDelay = state.sellDelay + 1;
+		market.sellDelay = market.sellDelay + 1;
 
 		if (
-			state.portfolioSize > 0 &&
-			state.sellDelay >= 5 &&
+			market.portfolioSize > 0 &&
+			market.sellDelay >= 5 &&
 			Math.random() <= 0.3 &&
-			state.humanFlag == 1
+			run.humanFlag == 1
 		) {
 			sellStock();
-			state.sellDelay = 0;
+			market.sellDelay = 0;
 		}
 
-		if (state.portfolioSize > 0 && state.humanFlag == 1) {
+		if (market.portfolioSize > 0 && run.humanFlag == 1) {
 			updateStocks();
 		}
 	}, 2500);

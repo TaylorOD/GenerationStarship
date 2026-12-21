@@ -1,5 +1,13 @@
 import { saves } from './save-keys.js';
-import { state } from './state.js';
+import {
+	run,
+	business,
+	computer,
+	market,
+	fleet,
+	industry,
+	research,
+} from './state.js';
 import { ui } from './ui.js';
 import { playThrenody } from './audio.js';
 import { adjustWirePrice, buyWire } from './wire.js';
@@ -44,42 +52,40 @@ export function initLoop() {
 		refresh();
 	}
 
-	state.welcomeMsg = 'Welcome to Universal Paperclips';
-	state.welcomeIdx = 0;
+	run.welcomeMsg = 'Welcome to Universal Paperclips';
+	run.welcomeIdx = 0;
 
-	state.saveTimer = 0;
-	state.secTimer = 0;
+	run.saveTimer = 0;
+	run.secTimer = 0;
 	window.setInterval(tick, 10);
 	window.setInterval(slowTick, 100);
 }
 
 function tick() {
-	if (state.clips > 0 || state.ticks > 0 || state.margin != 0.25) {
-		state.ticks++;
+	if (business.clips > 0 || run.ticks > 0 || business.margin != 0.25) {
+		run.ticks++;
 	}
 
-	if (state.welcomeIdx <= state.welcomeMsg.length) {
-		ui.readout1.innerHTML = String(
-			state.welcomeMsg.substring(0, state.welcomeIdx),
-		);
-		state.welcomeIdx++;
+	if (run.welcomeIdx <= run.welcomeMsg.length) {
+		ui.readout1.innerHTML = String(run.welcomeMsg.substring(0, run.welcomeIdx));
+		run.welcomeIdx++;
 	}
 
 	// Update clock in top right corner every 100 ms
-	updateClock(state.ticks);
+	updateClock(run.ticks);
 
 	milestoneCheck();
 	updateControls();
 
-	if (state.compFlag == 1) {
+	if (computer.compFlag == 1) {
 		calculateOperations();
 	}
 
-	if (state.humanFlag == 1) {
+	if (run.humanFlag == 1) {
 		calculateTrust();
 	}
 
-	if (state.qFlag == 1) {
+	if (computer.qFlag == 1) {
 		quantumCompute();
 	}
 
@@ -88,49 +94,49 @@ function tick() {
 	milestoneCheck();
 
 	// Clip Rate Tracker
-	state.clipRateTracker++;
-	if (state.clipRateTracker < 100) {
-		const cr = state.clips - state.prevClips;
-		state.clipRateTemp = state.clipRateTemp + cr;
-		state.prevClips = state.clips;
+	business.clipRateTracker++;
+	if (business.clipRateTracker < 100) {
+		const cr = business.clips - business.prevClips;
+		business.clipRateTemp = business.clipRateTemp + cr;
+		business.prevClips = business.clips;
 	} else {
-		state.clipRateTracker = 0;
-		state.clipRate = state.clipRateTemp;
-		state.clipRateTemp = 0;
+		business.clipRateTracker = 0;
+		business.clipRate = business.clipRateTemp;
+		business.clipRateTemp = 0;
 	}
 
 	// Stock Report
-	if (state.investmentEngineFlag == 1) {
-		state.stockReportCounter++;
-		if (state.stockReportCounter >= 10000) {
-			const r = formatWithCommas(state.ledger + state.portTotal);
+	if (market.investmentEngineFlag == 1) {
+		market.stockReportCounter++;
+		if (market.stockReportCounter >= 10000) {
+			const r = formatWithCommas(market.ledger + market.portTotal);
 			displayMessage('Lifetime investment revenue report: $' + r);
-			state.stockReportCounter = 0;
+			market.stockReportCounter = 0;
 		}
 	}
 
 	// WireBuyer
 	if (
-		state.humanFlag == 1 &&
-		state.wireBuyerFlag == 1 &&
-		state.wireBuyerStatus == 1 &&
-		state.wire <= 1
+		run.humanFlag == 1 &&
+		business.wireBuyerFlag == 1 &&
+		business.wireBuyerStatus == 1 &&
+		business.wire <= 1
 	) {
 		buyWire();
 	}
 
 	// First, Explore
-	if (state.probeCount >= 1) {
+	if (fleet.probeCount >= 1) {
 		exploreUniverse();
 	}
 
 	// Process matter before factory production.
 
-	if (state.humanFlag == 0 && state.spaceFlag == 0) {
+	if (run.humanFlag == 0 && fleet.spaceFlag == 0) {
 		updateDroneButtons();
 	}
 
-	if (state.humanFlag == 0) {
+	if (run.humanFlag == 0) {
 		updatePower();
 		updateSwarm();
 		acquireMatter();
@@ -139,22 +145,22 @@ function tick() {
 
 	let factoryMultiplier = 1;
 
-	if (state.factoryBoost > 1) {
-		factoryMultiplier = state.factoryBoost * state.factoryLevel;
+	if (industry.factoryBoost > 1) {
+		factoryMultiplier = industry.factoryBoost * industry.factoryLevel;
 	}
 
-	if (state.dismantle < 4) {
+	if (run.dismantle < 4) {
 		clipClick(
-			state.powMod *
+			industry.powMod *
 				factoryMultiplier *
-				(Math.floor(state.factoryLevel) * state.factoryRate),
+				(Math.floor(industry.factoryLevel) * industry.factoryRate),
 		);
 	}
 	// Apply hazards before replication and drift.
 
-	if (state.spaceFlag == 1) {
-		if (state.probeCount < 0) {
-			state.probeCount = 0;
+	if (fleet.spaceFlag == 1) {
+		if (fleet.probeCount < 0) {
+			fleet.probeCount = 0;
 		}
 
 		encounterHazards();
@@ -168,26 +174,26 @@ function tick() {
 
 	// Auto-Clipper
 
-	if (state.dismantle < 4) {
-		clipClick(state.clipperBoost * (state.clipmakerLevel / 100));
-		clipClick(state.megaClipperBoost * (state.megaClipperLevel * 5));
+	if (run.dismantle < 4) {
+		clipClick(business.clipperBoost * (business.clipmakerLevel / 100));
+		clipClick(business.megaClipperBoost * (business.megaClipperLevel * 5));
 	}
 
 	// Demand Curve
 
-	if (state.humanFlag == 1) {
-		state.marketing = Math.pow(1.1, state.marketingLvl - 1);
-		state.demand =
-			(0.8 / state.margin) *
-			state.marketing *
-			state.marketingEffectiveness *
-			state.demandBoost;
-		state.demand = state.demand + (state.demand / 10) * state.prestigeU;
+	if (run.humanFlag == 1) {
+		business.marketing = Math.pow(1.1, business.marketingLvl - 1);
+		business.demand =
+			(0.8 / business.margin) *
+			business.marketing *
+			business.marketingEffectiveness *
+			business.demandBoost;
+		business.demand = business.demand + (business.demand / 10) * run.prestigeU;
 	}
 
 	// Creativity
 
-	if (state.creativityOn && state.operations >= state.memory * 1000) {
+	if (computer.creativityOn && computer.operations >= computer.memory * 1000) {
 		calculateCreativity();
 	}
 
@@ -196,280 +202,282 @@ function tick() {
 
 function slowTick() {
 	// Wire Price Fluctuation
-	if (state.ticks > 0) {
+	if (run.ticks > 0) {
 		adjustWirePrice();
 	} // Only if game has started
 
 	// Sales Calculator
-	if (state.humanFlag == 1) {
-		if (Math.random() < state.demand / 100) {
-			sellClips(Math.floor(0.7 * Math.pow(state.demand, 1.15)));
+	if (run.humanFlag == 1) {
+		if (Math.random() < business.demand / 100) {
+			sellClips(Math.floor(0.7 * Math.pow(business.demand, 1.15)));
 		}
 
 		// Fire Once a Second
-		state.secTimer++;
-		if (state.secTimer >= 10) {
+		run.secTimer++;
+		if (run.secTimer >= 10) {
 			calculateRev();
-			state.secTimer = 0;
+			run.secTimer = 0;
 		}
 	}
 
 	// Auto-Save (every 5 seconds)
-	state.saveTimer++;
-	if (state.saveTimer >= 50) {
+	run.saveTimer++;
+	if (run.saveTimer >= 50) {
 		save();
-		state.saveTimer = 0;
+		run.saveTimer = 0;
 	}
 }
 
 function updateEnding() {
-	if (state.dismantle >= 1) {
+	if (run.dismantle >= 1) {
 		ui.probeDesignDiv.style.display = 'none';
-		if (state.endTimer1 >= 50) {
+		if (run.endTimer1 >= 50) {
 			ui.increaseProbeTrustDiv.style.display = 'none';
 		}
 
-		if (state.endTimer1 >= 100) {
+		if (run.endTimer1 >= 100) {
 			ui.increaseMaxTrustDiv.style.display = 'none';
 		}
 
-		if (state.endTimer1 >= 150) {
+		if (run.endTimer1 >= 150) {
 			ui.spaceDiv.style.display = 'none';
 		}
 
-		if (state.endTimer1 >= 175) {
+		if (run.endTimer1 >= 175) {
 			ui.battleCanvasDiv.style.display = 'none';
 		}
 
-		if (state.endTimer1 >= 190) {
+		if (run.endTimer1 >= 190) {
 			ui.honorDiv.style.display = 'none';
 		}
 	}
 
-	if (state.dismantle >= 2) {
+	if (run.dismantle >= 2) {
 		ui.wireProductionDiv.style.display = 'none';
 		ui.wireTransDiv.style.display = '';
 
-		if (state.endTimer2 >= 50) {
+		if (run.endTimer2 >= 50) {
 			ui.swarmGiftDiv.style.display = 'none';
 		}
 
-		if (state.endTimer2 >= 100) {
+		if (run.endTimer2 >= 100) {
 			ui.swarmEngine.style.display = 'none';
 		}
 
-		if (state.endTimer2 >= 150) {
+		if (run.endTimer2 >= 150) {
 			ui.swarmSliderDiv.style.display = 'none';
 		}
 	}
 
-	if (state.dismantle >= 3) {
+	if (run.dismantle >= 3) {
 		ui.factoryDivSpace.style.display = 'none';
 		ui.clipsPerSecDiv.style.display = 'none';
 		ui.tothDiv.style.display = 'none';
 	}
 
-	if (state.dismantle >= 4) {
+	if (run.dismantle >= 4) {
 		ui.strategyEngine.style.display = 'none';
 		ui.tournamentManagement.style.display = 'none';
 	}
 
-	if (state.dismantle >= 5) {
+	if (run.dismantle >= 5) {
 		ui.btnQcompute.style.display = 'none';
 
-		for (let i = 0; i < state.qChips.length; i++) {
-			state.qChips[i].value = 0.5;
-			state.qChipsElements[i].style.opacity = String(state.qChips[i].value);
+		for (let i = 0; i < computer.qChips.length; i++) {
+			computer.qChips[i].value = 0.5;
+			computer.qChipsElements[i].style.opacity = String(
+				computer.qChips[i].value,
+			);
 		}
 
-		if (state.endTimer4 == 10) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 10) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 10) {
-			state.qChipsElements[9].style.display = 'none';
+		if (run.endTimer4 >= 10) {
+			computer.qChipsElements[9].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 60) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 60) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 60) {
-			state.qChipsElements[8].style.display = 'none';
+		if (run.endTimer4 >= 60) {
+			computer.qChipsElements[8].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 100) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 100) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 100) {
-			state.qChipsElements[7].style.display = 'none';
+		if (run.endTimer4 >= 100) {
+			computer.qChipsElements[7].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 130) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 130) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 130) {
-			state.qChipsElements[6].style.display = 'none';
+		if (run.endTimer4 >= 130) {
+			computer.qChipsElements[6].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 150) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 150) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 150) {
-			state.qChipsElements[5].style.display = 'none';
+		if (run.endTimer4 >= 150) {
+			computer.qChipsElements[5].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 160) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 160) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 160) {
-			state.qChipsElements[4].style.display = 'none';
+		if (run.endTimer4 >= 160) {
+			computer.qChipsElements[4].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 165) {
-			state.wire = state.wire + 1;
+		if (run.endTimer4 == 165) {
+			business.wire = business.wire + 1;
 		}
 
-		if (state.endTimer4 >= 165) {
-			state.qChipsElements[3].style.display = 'none';
+		if (run.endTimer4 >= 165) {
+			computer.qChipsElements[3].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 169) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 169) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 169) {
-			state.qChipsElements[2].style.display = 'none';
+		if (run.endTimer4 >= 169) {
+			computer.qChipsElements[2].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 172) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 172) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 172) {
-			state.qChipsElements[1].style.display = 'none';
+		if (run.endTimer4 >= 172) {
+			computer.qChipsElements[1].style.display = 'none';
 		}
 
-		if (state.endTimer4 == 174) {
-			state.wire = state.wire + 1;
-			ui.transWire.innerHTML = String(formatWithCommas(state.wire));
+		if (run.endTimer4 == 174) {
+			business.wire = business.wire + 1;
+			ui.transWire.innerHTML = String(formatWithCommas(business.wire));
 		}
 
-		if (state.endTimer4 >= 174) {
-			state.qChipsElements[0].style.display = 'none';
+		if (run.endTimer4 >= 174) {
+			computer.qChipsElements[0].style.display = 'none';
 		}
 
-		if (state.endTimer4 >= 250) {
+		if (run.endTimer4 >= 250) {
 			ui.qComputing.style.display = 'none';
 		}
 	}
 
-	if (state.dismantle >= 6) {
+	if (run.dismantle >= 6) {
 		ui.processorDisplay.style.display = 'none';
 	}
 
-	if (state.dismantle >= 7) {
+	if (run.dismantle >= 7) {
 		ui.compDiv.style.display = 'none';
 		ui.projectsDiv.style.display = 'none';
 	}
 
-	if (state.project148.flag == 1) {
-		state.endTimer1++;
+	if (research.project148.flag == 1) {
+		run.endTimer1++;
 	}
 
-	if (state.project211.flag == 1) {
-		state.endTimer2++;
+	if (research.project211.flag == 1) {
+		run.endTimer2++;
 	}
 
-	if (state.project212.flag == 1) {
-		state.endTimer3++;
+	if (research.project212.flag == 1) {
+		run.endTimer3++;
 	}
 
-	if (state.project213.flag == 1) {
-		state.endTimer4++;
+	if (research.project213.flag == 1) {
+		run.endTimer4++;
 	}
 
-	if (state.project215.flag == 1) {
-		state.endTimer5++;
+	if (research.project215.flag == 1) {
+		run.endTimer5++;
 	}
 
-	if (state.project216.flag == 1 && state.wire == 0) {
-		state.endTimer6++;
+	if (research.project216.flag == 1 && business.wire == 0) {
+		run.endTimer6++;
 	}
 
-	if (state.endTimer6 >= 250) {
+	if (run.endTimer6 >= 250) {
 		ui.creationDiv.style.display = 'none';
 	}
 
-	if (state.endTimer6 == 300 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 300 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
-	if (state.endTimer6 == 310 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 310 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
-	if (state.endTimer6 == 320 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 320 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
-	if (state.endTimer6 == 330 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 330 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
-	if (state.endTimer6 == 340 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 340 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
-	if (state.endTimer6 == 350 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 350 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
-	if (state.endTimer6 == 360 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 360 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
-	if (state.endTimer6 == 370 && state.milestoneFlag == 15) {
+	if (run.endTimer6 == 370 && run.milestoneFlag == 15) {
 		displayMessage('');
 	}
 
-	if (state.endTimer6 >= 500 && state.milestoneFlag == 15) {
+	if (run.endTimer6 >= 500 && run.milestoneFlag == 15) {
 		playThrenody();
 		displayMessage('Universal Paperclips');
-		state.milestoneFlag++;
+		run.milestoneFlag++;
 	}
 
-	if (state.endTimer6 >= 600 && state.milestoneFlag == 16) {
+	if (run.endTimer6 >= 600 && run.milestoneFlag == 16) {
 		displayMessage('a game by Frank Lantz');
-		state.milestoneFlag++;
+		run.milestoneFlag++;
 	}
 
-	if (state.endTimer6 >= 700 && state.milestoneFlag == 17) {
+	if (run.endTimer6 >= 700 && run.milestoneFlag == 17) {
 		displayMessage('combat programming by Bennett Foddy');
-		state.milestoneFlag++;
+		run.milestoneFlag++;
 	}
 
-	if (state.endTimer6 >= 800 && state.milestoneFlag == 18) {
+	if (run.endTimer6 >= 800 && run.milestoneFlag == 18) {
 		displayMessage(
 			"'Riversong' by Tonto's Expanding Headband used by kind permission of Malcolm Cecil",
 		);
-		state.milestoneFlag++;
+		run.milestoneFlag++;
 	}
 
-	if (state.endTimer6 >= 900 && state.milestoneFlag == 19) {
+	if (run.endTimer6 >= 900 && run.milestoneFlag == 19) {
 		displayMessage(
 			'Unofficial patch for speedrunning with dark mode by RandomDude',
 		);
-		state.milestoneFlag++;
+		run.milestoneFlag++;
 	}
 
-	if (state.endTimer6 >= 1000 && state.milestoneFlag == 20) {
+	if (run.endTimer6 >= 1000 && run.milestoneFlag == 20) {
 		displayMessage('&#169; 2017 Everybody House Games');
-		state.milestoneFlag++;
+		run.milestoneFlag++;
 	}
 }

@@ -71,7 +71,18 @@ async function openGame(browser, legacy, viewport) {
 async function sample({ page, legacy }, phase) {
 	return page.evaluate(
 		async ({ legacy, phase }) => {
-			const s = legacy ? window : (await import('./src/state.js')).state;
+			const s = legacy ? window : {};
+			if (!legacy) {
+				const groups = await import('./src/state.js');
+				for (const group of Object.values(groups))
+					for (const key of Object.keys(group))
+						Object.defineProperty(s, key, {
+							get: () => group[key],
+							set: (value) => {
+								group[key] = value;
+							},
+						});
+			}
 			const storage = legacy ? window : await import('./src/storage.js');
 			const click = (id) => document.getElementById(id).click();
 			if (phase === 'opening')
@@ -239,20 +250,22 @@ test('compare the original patch with the modules', async (t) => {
 		async () => {
 			const result = await current.page.evaluate(async () => {
 				const { save, load } = await import('./src/storage.js');
-				const { state } = await import('./src/state.js');
-				const before = state.clips;
+				const { business, research, tournament } =
+					await import('./src/state.js');
+				const before = business.clips;
 				save(1);
-				state.clips = 42;
+				business.clips = 42;
 				save(2);
 				load(1);
 				load(1);
 				const ok =
-					state.clips === before &&
-					new Set(state.activeProjects).size === state.activeProjects.length &&
+					business.clips === before &&
+					new Set(research.activeProjects).size ===
+						research.activeProjects.length &&
 					document.querySelector('#stratPicker').options.length ===
-						state.strats.length + 1;
+						tournament.strats.length + 1;
 				load(2);
-				return ok && state.clips === 42;
+				return ok && business.clips === 42;
 			});
 			assert.ok(result);
 		},
@@ -293,7 +306,7 @@ test('compare the original patch with the modules', async (t) => {
 		await page.reload();
 		assert.equal(
 			await page.evaluate(
-				async () => (await import('./src/state.js')).state.clips,
+				async () => (await import('./src/state.js')).business.clips,
 			),
 			1,
 		);
