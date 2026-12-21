@@ -57,7 +57,12 @@ export function mountHistory() {
 	const clock = document.getElementById('readoutClock')!;
 	const anchor = clock.nextSibling;
 	const follow = () => {
-		lines.scrollTop = lines.scrollHeight;
+		// On a short screen, start at the first word of a long new message.
+		if (lines.isConnected)
+			lines.scrollTop = Math.min(
+				old.getBoundingClientRect().height,
+				lines.scrollHeight - lines.clientHeight,
+			);
 	};
 	new MutationObserver(follow).observe(latest, {
 		childList: true,

@@ -115,9 +115,14 @@ for (const engine of [chromium, firefox, webkit]) {
 				const board = page.locator('#consoleDiv');
 				for (const [width, height] of [
 					[320, 568],
+					[568, 320],
 					[844, 390],
 					[768, 1024],
 				]) {
+					await page.evaluate((width) => {
+						document.documentElement.dataset.size =
+							width === 568 ? '200' : '100';
+					}, width);
 					await page.setViewportSize({ width, height });
 					for (const name of ['Lab', 'Projects', 'Systems', 'Home']) {
 						await page.getByRole('button', { name, exact: true }).click();
@@ -133,7 +138,7 @@ for (const engine of [chromium, firefox, webkit]) {
 							await page.evaluate(() => {
 								const panel = document.querySelector('#containerColumns');
 								return (
-									panel.clientHeight >= 44 &&
+									panel.clientHeight >= 88 &&
 									panel.scrollWidth <= panel.clientWidth + 1
 								);
 							}),
