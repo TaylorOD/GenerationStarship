@@ -1,7 +1,8 @@
 <!-- Unofficial patch 2.1 by RandomDude -->
 <!-- All credit to the original creator Frank Lantz, source code from https://www.decisionproblem.com/paperclips/ -->
-<html>
+<html lang="en">
 	<head>
+		<title>Universal Paperclips</title>
 		<meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" type="text/css" href="styles/interface.css" />
@@ -18,6 +19,10 @@
 					<span
 						style="float: right; margin-right: 1em"
 						id="readoutClock"
+						role="button"
+						tabindex="0"
+						aria-label="Reset options"
+						title="Reset options"
 						data-action="resetButtonClock"
 					></span>
 					<br />
@@ -29,7 +34,7 @@
 					<span>&nbsp;.&nbsp;</span><span id="readout2"></span><br />
 				</p>
 				<p class="console">
-					<span>&nbsp;&gt;&nbsp;</span><span id="readout1"></span
+					<span>&nbsp;&gt;&nbsp;</span><span id="readout1" role="status"></span
 					><span id="cursor" class="pulsate">|</span>
 				</p>
 			</div>
@@ -38,7 +43,7 @@
 					&nbsp;Universe: <span id="prestigeUcounter">0</span> / Sim Level:
 					<span id="prestigeScounter">0</span>
 				</div>
-				<div class="toolTip">
+				<div class="toolTip" tabindex="0">
 					<span id="clipCountCrunched" class="toolTipText">0</span>
 					<h2>Paperclips: <span id="clips">0</span></h2>
 				</div>
@@ -46,12 +51,16 @@
 
 			<div id="containerColumns">
 				<div id="leftColumn">
-					<button class="button2" id="btnMakePaperclip" data-action="clipClick1">
+					<button
+						class="button2"
+						id="btnMakePaperclip"
+						data-action="clipClick1"
+					>
 						Make Paperclip</button
 					><br />
 					<br />
 					<div id="creationDiv" style="display: none">
-						<b>Manufacturing</b><br />
+						<b role="heading" aria-level="3">Manufacturing</b><br />
 						<hr />
 						<div id="factoryUpgradeDisplay" style="display: none">
 							<p class="clean">
@@ -105,7 +114,7 @@
 						</div>
 					</div>
 					<div id="wireProductionDiv" style="display: none">
-						<b>Wire Production</b><br />
+						<b role="heading" aria-level="3">Wire Production</b><br />
 						<hr />
 						<div id="droneUpgradeDisplay">
 							<p class="clean">
@@ -139,6 +148,7 @@
 										class="button2"
 										id="btnHarvesterx10"
 										data-action="makeHarvester10"
+										aria-label="Buy 10 harvesters"
 									>
 										+10
 									</button>
@@ -146,6 +156,7 @@
 										class="button2"
 										id="btnHarvesterx100"
 										data-action="makeHarvester100"
+										aria-label="Buy 100 harvesters"
 									>
 										+100
 									</button>
@@ -153,6 +164,7 @@
 										class="button2"
 										id="btnHarvesterx1000"
 										data-action="makeHarvester1000"
+										aria-label="Buy 1000 harvesters"
 									>
 										+1k
 									</button>
@@ -191,6 +203,7 @@
 										class="button2"
 										id="btnWireDronex10"
 										data-action="makeWireDrone10"
+										aria-label="Buy 10 wire drones"
 									>
 										+10
 									</button>
@@ -198,6 +211,7 @@
 										class="button2"
 										id="btnWireDronex100"
 										data-action="makeWireDrone100"
+										aria-label="Buy 100 wire drones"
 									>
 										+100
 									</button>
@@ -205,6 +219,7 @@
 										class="button2"
 										id="btnWireDronex1000"
 										data-action="makeWireDrone1000"
+										aria-label="Buy 1000 wire drones"
 									>
 										+1k
 									</button>
@@ -233,7 +248,7 @@
 						</div>
 					</div>
 					<div id="spaceDiv" style="display: none">
-						<b>Space Exploration</b><br />
+						<b role="heading" aria-level="3">Space Exploration</b><br />
 						<hr />
 						<span id="colonizedDisplay">0</span>% of universe explored<br />
 						<br />
@@ -275,7 +290,7 @@
 						</div>
 					</div>
 					<div id="businessDiv">
-						<b>Business</b><br />
+						<b role="heading" aria-level="3">Business</b><br />
 						<hr />
 						Available Funds: $ <span id="funds">0.00</span><br />
 						<div id="revPerSecDiv" style="display: none">
@@ -306,7 +321,7 @@
 						<br />
 					</div>
 					<div id="manufacturingDiv">
-						<b>Manufacturing</b><br />
+						<b role="heading" aria-level="3">Manufacturing</b><br />
 						<hr />
 						Clips per Second: <span id="clipmakerRate">0</span><br />
 						<br />
@@ -365,12 +380,11 @@
 					<br />
 					<br />
 					<br />
-
 				</div>
 				<!--Right Column-->
 				<div id="middleColumn">
 					<div id="compDiv" style="display: none">
-						<b>Computational Resources</b><br />
+						<b role="heading" aria-level="3">Computational Resources</b><br />
 						<hr />
 						<div id="trustDiv">
 							Trust: <span id="trust">2</span><br />
@@ -412,7 +426,7 @@
 						</div>
 						<br />
 						<div class="swarmEngine" id="swarmEngine" style="display: none">
-							<b>Swarm Computing</b><br />
+							<b role="heading" aria-level="3">Swarm Computing</b><br />
 							Drones: <span id="swarmSize">0</span><br />
 							<div id="swarmStatusDiv">
 								Status: <span id="swarmStatus">x </span>
@@ -420,7 +434,6 @@
 							<div id="giftTimer">
 								Next gift in <span id="giftCountdown">17 seconds</span>
 							</div>
-
 
 							<div id="entertainButtonDiv">
 								<button
@@ -454,12 +467,13 @@
 									value="0"
 									class="slider"
 									id="slider"
+									aria-label="Swarm balance from work to thinking"
 								/>
 							</div>
 							<div id="sliderLabelThink">Think</div>
 						</div>
 						<div class="qEngine" id="qComputing" style="display: none">
-							<b>Quantum Computing</b><br />
+							<b role="heading" aria-level="3">Quantum Computing</b><br />
 							<div class="qChip" id="qChip0"></div>
 							<div class="qChip" id="qChip1"></div>
 							<div class="qChip" id="qChip2"></div>
@@ -471,14 +485,18 @@
 							<div class="qChip" id="qChip8"></div>
 							<div class="qChip" id="qChip9"></div>
 							<br />
-							<button class="button2" id="btnQcompute" data-action="computeQuantumOperations">
+							<button
+								class="button2"
+								id="btnQcompute"
+								data-action="computeQuantumOperations"
+							>
 								Compute
 							</button>
 							<span id="qCompDisplay" style="opacity: -2.474"> &nbsp; </span>
 						</div>
 					</div>
 					<div id="projectsDiv" style="display: none">
-						<b>Projects</b><br />
+						<b role="heading" aria-level="3">Projects</b><br />
 						<hr />
 						<div id="projectListTop"></div>
 					</div>
@@ -486,8 +504,8 @@
 				<div id="rightColumn">
 					<div class="engine" id="investmentEngine" style="display: none">
 						<p class="engineText">
-							<b>Investments</b>
-							<select id="investStrat">
+							<b role="heading" aria-level="3">Investments</b>
+							<select id="investStrat" aria-label="Investment risk">
 								<option value="low">Low Risk</option>
 								<option value="med">Med Risk</option>
 								<option value="hi">High Risk</option>
@@ -495,7 +513,11 @@
 							<br />
 						</p>
 						<div id="investmentDiv1">
-							<button class="button2" id="btnInvest" data-action="investDeposit">
+							<button
+								class="button2"
+								id="btnInvest"
+								data-action="investDeposit"
+							>
 								&nbsp; Deposit &nbsp;</button
 							><br /><br />
 							<button
@@ -577,8 +599,8 @@
 					</div>
 					<div class="engine2" id="strategyEngine" style="display: none">
 						<p class="engineText">
-							<b>Strategic Modeling</b>
-							<select id="stratPicker">
+							<b role="heading" aria-level="3">Strategic Modeling</b>
+							<select id="stratPicker" aria-label="Tournament strategy">
 								<option value="10">Pick a Strat</option>
 								<option value="0">RANDOM</option>
 							</select>
@@ -696,7 +718,7 @@
 					<div id="battleCanvasDiv" style="display: none">
 						<canvas id="canvas" width="310" height="150"></canvas>
 						<div id="battleInterfaceDiv">
-							<b>Combat</b><br />
+							<b role="heading" aria-level="3">Combat</b><br />
 							<p class="clean2">
 								<span id="battleName">Drifter Attack 1</span>
 							</p>
@@ -719,7 +741,7 @@
 					</div>
 					<!--        POWER-->
 					<div id="powerDiv" style="display: none">
-						<b>Power</b>
+						<b role="heading" aria-level="3">Power</b>
 						<hr />
 						Factory/Drone Performance: <span id="performance">0</span>%<br />
 						<br />
@@ -738,13 +760,19 @@
 						</p>
 						<div id="farmMultiButtons">
 							<p class="engineText5">
-								<button class="button2" id="btnFarmx10" data-action="makeFarm10">
+								<button
+									class="button2"
+									id="btnFarmx10"
+									data-action="makeFarm10"
+									aria-label="Buy 10 farms"
+								>
 									+10
 								</button>
 								<button
 									class="button2"
 									id="btnFarmx100"
 									data-action="makeFarm100"
+									aria-label="Buy 100 farms"
 								>
 									+100
 								</button>
@@ -752,7 +780,11 @@
 						</div>
 						<div class="toolTip3">
 							<span id="farmRebootToolTip" class="toolTipText3">+0 clips</span>
-							<button class="button2" id="btnFarmReboot" data-action="farmReboot">
+							<button
+								class="button2"
+								id="btnFarmReboot"
+								data-action="farmReboot"
+							>
 								&nbsp; Disassemble All &nbsp;
 							</button>
 						</div>
@@ -777,6 +809,7 @@
 									class="button2"
 									id="btnBatteryx10"
 									data-action="makeBattery10"
+									aria-label="Buy 10 batteries"
 								>
 									+10
 								</button>
@@ -784,6 +817,7 @@
 									class="button2"
 									id="btnBatteryx100"
 									data-action="makeBattery100"
+									aria-label="Buy 100 batteries"
 								>
 									+100
 								</button>
@@ -808,7 +842,8 @@
 					<!--        POWER-->
 					<div class="engine2" id="probeDesignDiv" style="display: none">
 						<p class="engineText">
-							<b>Von Neumann Probe Design</b><br />
+							<b role="heading" aria-level="3">Von Neumann Probe Design</b
+							><br />
 							Trust:
 							<span id="probeTrustUsedDisplay">0</span> /
 							<span id="probeTrustDisplay">0</span> (<span id="maxTrustDisplay"
@@ -820,6 +855,7 @@
 							class="button2"
 							id="btnLowerProbeSpeed"
 							data-action="lowerProbeSpeed"
+							aria-label="lower probe speed"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -828,11 +864,12 @@
 							class="button2"
 							id="btnRaiseProbeSpeed"
 							data-action="raiseProbeSpeed"
+							aria-label="raise probe speed"
 							disabled=""
 						>
 							<b>&gt;</b>
 						</button>
-						<div class="toolTip2">
+						<div class="toolTip2" tabindex="0">
 							<span class="toolTipText2">Modifies rate of exploration</span>
 							Speed: <span id="probeSpeedDisplay">0</span>
 						</div>
@@ -841,6 +878,7 @@
 							class="button2"
 							id="btnLowerProbeNav"
 							data-action="lowerProbeNav"
+							aria-label="lower probe navigation"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -849,11 +887,12 @@
 							class="button2"
 							id="btnRaiseProbeNav"
 							data-action="raiseProbeNav"
+							aria-label="raise probe navigation"
 							disabled=""
 						>
 							<b>&gt;</b>
 						</button>
-						<div class="toolTip2">
+						<div class="toolTip2" tabindex="0">
 							<span class="toolTipText2"
 								>Rate at which probes gain access to new matter</span
 							>
@@ -864,6 +903,7 @@
 							class="button2"
 							id="btnLowerProbeRep"
 							data-action="lowerProbeRep"
+							aria-label="lower probe replication"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -872,11 +912,12 @@
 							class="button2"
 							id="btnRaiseProbeRep"
 							data-action="raiseProbeRep"
+							aria-label="raise probe replication"
 							disabled=""
 						>
 							<b>&gt;</b>
 						</button>
-						<div class="toolTip2">
+						<div class="toolTip2" tabindex="0">
 							<span class="toolTipText2"
 								>Rate at which probes generate more probes (each new probe costs
 								100 quadrillion clips)
@@ -888,6 +929,7 @@
 							class="button2"
 							id="btnLowerProbeHaz"
 							data-action="lowerProbeHaz"
+							aria-label="lower probe hazard protection"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -896,11 +938,12 @@
 							class="button2"
 							id="btnRaiseProbeHaz"
 							data-action="raiseProbeHaz"
+							aria-label="raise probe hazard protection"
 							disabled=""
 						>
 							<b>&gt;</b>
 						</button>
-						<div class="toolTip2">
+						<div class="toolTip2" tabindex="0">
 							<span class="toolTipText2"
 								>Reduces damage from dust, junk, radiation, and general entropic
 								decay</span
@@ -912,6 +955,7 @@
 							class="button2"
 							id="btnLowerProbeFac"
 							data-action="lowerProbeFac"
+							aria-label="lower probe factory production"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -920,11 +964,12 @@
 							class="button2"
 							id="btnRaiseProbeFac"
 							data-action="raiseProbeFac"
+							aria-label="raise probe factory production"
 							disabled=""
 						>
 							<b>&gt;</b>
 						</button>
-						<div class="toolTip2">
+						<div class="toolTip2" tabindex="0">
 							<span class="toolTipText2"
 								>Rate at which probes build factories (each new factory costs
 								100 million clips)</span
@@ -936,6 +981,7 @@
 							class="button2"
 							id="btnLowerProbeHarv"
 							data-action="lowerProbeHarv"
+							aria-label="lower probe harvester production"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -944,11 +990,12 @@
 							class="button2"
 							id="btnRaiseProbeHarv"
 							data-action="raiseProbeHarv"
+							aria-label="raise probe harvester production"
 							disabled=""
 						>
 							<b>&gt;</b>
 						</button>
-						<div class="toolTip2">
+						<div class="toolTip2" tabindex="0">
 							<span class="toolTipText2"
 								>Rate at which probes spawn Harvester Drones (each new drone
 								costs 2 million clips)</span
@@ -960,6 +1007,7 @@
 							class="button2"
 							id="btnLowerProbeWire"
 							data-action="lowerProbeWire"
+							aria-label="lower probe wire drone production"
 							disabled=""
 						>
 							<b>&lt;</b>
@@ -968,11 +1016,12 @@
 							class="button2"
 							id="btnRaiseProbeWire"
 							data-action="raiseProbeWire"
+							aria-label="raise probe wire drone production"
 							disabled=""
 						>
 							<b>&gt;</b>
 						</button>
-						<div class="toolTip2">
+						<div class="toolTip2" tabindex="0">
 							<span class="toolTipText2"
 								>Rate at which probes spawn Wire Drones (each new drone costs 2
 								million clips)</span
@@ -985,6 +1034,7 @@
 								class="button2"
 								id="btnLowerProbeCombat"
 								data-action="lowerProbeCombat"
+								aria-label="lower probe combat"
 								disabled=""
 							>
 								<b>&lt;</b>
@@ -993,11 +1043,12 @@
 								class="button2"
 								id="btnRaiseProbeCombat"
 								data-action="raiseProbeCombat"
+								aria-label="raise probe combat"
 								disabled=""
 							>
 								<b>&gt;</b>
 							</button>
-							<div class="toolTip2">
+							<div class="toolTip2" tabindex="0">
 								<span class="toolTipText2"
 									>Determines offensive and defensive effectiveness in
 									battle</span

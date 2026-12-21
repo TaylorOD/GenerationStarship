@@ -324,6 +324,38 @@ test('compare the original patch with the modules', async (t) => {
 		});
 		assert.deepEqual(changes, [3, 0]);
 	});
+	await t.test('keyboard access', async () => {
+		const { page, errors } = await openGame(browser, false);
+		await page.keyboard.press('Tab');
+		assert.equal(
+			await page.evaluate(() => document.activeElement.id),
+			'readoutClock',
+		);
+		let reset = '';
+		page.on('dialog', async (dialog) => {
+			reset = dialog.message();
+			await dialog.dismiss();
+		});
+		await page.keyboard.press('Enter');
+		assert.equal(reset, 'Reset current Universe?');
+		await page.keyboard.press('Tab');
+		assert.equal(await page.locator('#clipCountCrunched').isVisible(), true);
+		await page.keyboard.press('Tab');
+		await page.keyboard.press('Space');
+		assert.equal(
+			await page.evaluate(
+				async () => (await import('./src/state.js')).business.clips,
+			),
+			1,
+		);
+		assert.equal(
+			await page
+				.locator('select:not([aria-label]),input[type=range]:not([aria-label])')
+				.count(),
+			0,
+		);
+		assert.deepEqual(errors, []);
+	});
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),

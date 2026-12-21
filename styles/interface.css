@@ -118,7 +118,7 @@ h2 {
 	transition: opacity 1s;
 }
 
-.toolTip:hover .toolTipText {
+.toolTip:is(:hover, :focus-within) .toolTipText {
 	visibility: visible;
 	opacity: 1;
 }
@@ -153,7 +153,7 @@ h2 {
 	transition: opacity 1s;
 }
 
-.toolTip2:hover .toolTipText2 {
+.toolTip2:is(:hover, :focus-within) .toolTipText2 {
 	visibility: visible;
 	opacity: 1;
 }
@@ -183,7 +183,7 @@ h2 {
 	transition: opacity 1s;
 }
 
-.toolTip3:hover .toolTipText3 {
+.toolTip3:is(:hover, :focus-within) .toolTipText3 {
 	visibility: visible;
 	opacity: 1;
 }
@@ -744,5 +744,24 @@ p.hypnoDrone {
 	}
 	.toolTip2 .toolTipText2 {
 		width: min(175px, 52vw);
+	}
+}
+
+#readoutClock {
+	cursor: pointer;
+}
+body :focus-visible {
+	outline: 3px solid #55bcff;
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.pulsate {
+		animation: none;
+		opacity: 1;
+	}
+	.toolTipText,
+	.toolTipText2,
+	.toolTipText3 {
+		transition: none !important;
 	}
 }
