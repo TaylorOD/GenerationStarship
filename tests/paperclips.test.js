@@ -7,8 +7,8 @@ import { chromium } from 'playwright';
 const revision = '7ee595fdf0be4787d0037f3611620fd1f12432e2';
 const origin = 'http://paperclips.test/';
 const cache = new Map();
-async function openGame(browser, legacy, viewport) {
-	const page = await browser.newPage({ viewport });
+async function openGame(browser, legacy, viewport, hasTouch = false) {
+	const page = await browser.newPage({ viewport, hasTouch });
 	const errors = [];
 	page.on('pageerror', (error) => errors.push(error.message));
 	await page.route('**/*', (route) => {
@@ -356,6 +356,31 @@ test('compare the original patch with the modules', async (t) => {
 		);
 		assert.deepEqual(errors, []);
 	});
+	await t.test('touch controls', async () => {
+		const { page, errors } = await openGame(
+			browser,
+			false,
+			{ width: 375, height: 700 },
+			true,
+		);
+		const make = page.locator('#btnMakePaperclip');
+		await make.tap();
+		await make.tap();
+		assert.equal(
+			await page.evaluate(
+				async () => (await import('./src/state.js')).business.clips,
+			),
+			2,
+		);
+		assert.ok(
+			await page
+				.locator('button:visible')
+				.evaluateAll((buttons) =>
+					buttons.every((b) => b.offsetHeight >= 44 && b.offsetWidth >= 44),
+				),
+		);
+		assert.deepEqual(errors, []);
+	});
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),
@@ -369,6 +394,11 @@ test('compare the original patch with the modules', async (t) => {
 			writeFileSync(process.env.SHOTS + '/phone.png', after);
 		for (const phase of ['research', 'factory', 'space', 'battle']) {
 			await sample(b, phase);
+			if (phase === 'research') {
+				const proc = await b.page.locator('#btnAddProc').boundingBox();
+				const mem = await b.page.locator('#btnAddMem').boundingBox();
+				assert.ok(proc.y + proc.height <= mem.y);
+			}
 			for (const width of [320, 390, 768]) {
 				await b.page.setViewportSize({ ...viewport, width });
 				assert.ok(
