@@ -841,3 +841,8 @@ body :focus-visible {
 		touch-action: manipulation;
 	}
 }
+
+.dismissed :is(.toolTipText, .toolTipText2, .toolTipText3) {
+	visibility: hidden !important;
+	opacity: 0 !important;
+}
