@@ -765,3 +765,79 @@ body :focus-visible {
 		transition: none !important;
 	}
 }
+
+@media (max-width: 930px), (pointer: coarse) {
+	body {
+		padding: env(safe-area-inset-top) env(safe-area-inset-right)
+			env(safe-area-inset-bottom) env(safe-area-inset-left);
+	}
+	.button2,
+	select,
+	.projectButton {
+		touch-action: manipulation;
+		min-height: 44px;
+		min-width: 44px;
+		font-size: 14px;
+		margin-block: 3px;
+	}
+	.button2 {
+		padding: 6px 9px;
+		border-radius: 4px;
+		border: 1px solid var(--edge);
+		background: var(--project);
+		color: #13161a;
+		font-family: var(--font);
+		font-weight: 600;
+	}
+	.button2:disabled {
+		background: var(--panel);
+		color: var(--ink);
+		opacity: 0.65;
+	}
+	.button2:enabled:active {
+		background: var(--tip);
+	}
+	select {
+		font-size: 16px;
+	}
+	#btnMakePaperclip {
+		width: 100%;
+		font-size: 16px;
+	}
+	#processorDisplay,
+	#memoryDisplay,
+	.qEngine {
+		height: auto;
+	}
+	.qEngine {
+		display: flow-root;
+	}
+	#investmentDiv1,
+	#investmentDiv3 {
+		width: auto;
+		line-height: normal;
+	}
+	#btnAddProc,
+	#btnAddMem {
+		width: 110px;
+	}
+	#slider,
+	#swarmSliderDiv {
+		height: 44px;
+	}
+	#sliderLabelWork,
+	#sliderLabelThink {
+		line-height: 44px;
+	}
+	#swarmSlider {
+		top: -2px;
+	}
+	.toolTip3 .toolTipText3 {
+		bottom: 100%;
+	}
+	#readoutClock {
+		line-height: 44px;
+		padding-inline: 6px;
+		touch-action: manipulation;
+	}
+}
