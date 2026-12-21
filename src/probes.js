@@ -26,7 +26,6 @@ export function increaseMaxTrust() {
 		state.honor = state.honor - state.maxTrustCost;
 		ui.honorDisplay.innerHTML = formatWithCommas(Math.round(state.honor));
 		state.maxTrust = state.maxTrust + 10;
-		// maxTrustCost = Math.floor(Math.pow(maxTrust, 1.17)*1000);
 		ui.maxTrustDisplay.innerHTML = formatWithCommas(state.maxTrust);
 
 		displayMessage('Maximum trust increased, probe design space expanded');
@@ -51,9 +50,6 @@ export function makeProbe() {
 		ui.probesLaunchedDisplay.innerHTML = formatWithCommas(
 			state.probeLaunchLevel,
 		);
-
-		// probeCost = Math.pow((probeLaunchLevel+1), 1.23)*Math.pow(10, 20);
-		// probeCost = Math.pow(10, 20);
 
 		ui.probeCostDisplay.innerHTML = formatLargeNumber(state.probeCost);
 	}

@@ -141,10 +141,6 @@ function initRenderer() {
 	function doCombat() {
 		const pX = state.probeCombat * state.probeCombatBaseRate;
 
-		//        if (battleNameFlag == 1){
-		//        pX = pX*2;
-		//        }
-
 		const dX = state.drifterCombat;
 
 		let p;
@@ -167,8 +163,6 @@ function initRenderer() {
 
 				numLeftTeam = 0;
 				numRightTeam = 0;
-
-				//Now count how many ships for each team in this cell;
 
 				for (let i = 0; i < state.grid[row][col].numShips; i++) {
 					p = state.grid[row][col].ships[i];
@@ -356,18 +350,8 @@ function initRenderer() {
 		}
 	}
 
-	//Clear the screen,
-
-	//		e.preventDefault();
-	//		battleRestart();
-	//	}
-
 	function clearFrame() {
 		canvas.width = canvas.width;
-
-		//        ctx.font = "16px Times";
-		//        ctx.fillStyle="white";
-		//        ctx.fillText("Combat",10,20);
 	}
 }
 
