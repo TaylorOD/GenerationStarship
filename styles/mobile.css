@@ -778,14 +778,26 @@
 	display: none;
 }
 :root[data-theme='mobile'] {
+	&[data-size='100'] {
+		font-size: 93.75%;
+		& #consoleDiv {
+			height: clamp(7rem, 20dvh, 10rem);
+		}
+		& .mobileNav button {
+			font-size: max(0.85rem, 13px);
+		}
+		& select {
+			font-size: max(1rem, 16px);
+		}
+	}
 	&[data-size='125'] {
-		font-size: 125%;
+		font-size: 117.1875%;
 	}
 	&[data-size='150'] {
-		font-size: 150%;
+		font-size: 140.625%;
 	}
 	&[data-size='200'] {
-		font-size: 200%;
+		font-size: 187.5%;
 	}
 	& .frame {
 		font-size: 1rem;
@@ -1090,5 +1102,31 @@
 	}
 	& #storyHistory {
 		min-height: 0;
+	}
+}
+
+@media (max-height: 350px) and (max-width: 459px) {
+	:root[data-theme='mobile'] #page {
+		overflow-y: auto;
+		& #consoleDiv {
+			position: sticky;
+			top: 0;
+			z-index: 5;
+			min-height: 84px;
+			max-height: 95px;
+		}
+		& #containerColumns {
+			flex: 1 0 auto;
+			overflow: visible;
+		}
+		& #storyHistory {
+			flex: 1 0 auto;
+		}
+		& .mobileNav {
+			position: sticky;
+			bottom: 0;
+			z-index: 4;
+		}
+		scroll-padding-block: 96px 66px;
 	}
 }
