@@ -175,6 +175,88 @@
 		color: var(--ink);
 		background: var(--surface);
 	}
+	& :is(#creationDiv, #wireProductionDiv, #powerDiv, #swarmEngine) p {
+		font-size: 0.98rem;
+		line-height: 1.5;
+		margin: 0.3rem 0;
+	}
+	& :is(#factoryDiv, #harvesterDiv, #wireDroneDiv, #swarmEngine) {
+		padding: 0.65rem 0 0;
+		margin-top: 0.75rem;
+		border: 0;
+		border-top: 1px solid var(--edge);
+	}
+	&
+		:is(
+			#harvesterMultiButtons,
+			#wireDroneMultiButtons,
+			#farmMultiButtons,
+			#batteryMultiButtons
+		)
+		p {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+	&
+		:is(
+			#harvesterMultiButtons,
+			#wireDroneMultiButtons,
+			#farmMultiButtons,
+			#batteryMultiButtons
+		)
+		button {
+		flex: 1;
+		min-width: 3rem;
+	}
+	&
+		:is(
+			#harvesterLevelDisplay,
+			#wireDroneLevelDisplay,
+			#factoryLevelDisplay,
+			#farmLevel,
+			#batteryLevel,
+			#swarmSize,
+			#swarmStatus
+		) {
+		font-weight: bold;
+		color: var(--accent);
+	}
+	& #giftTimer.noEstimate {
+		display: none;
+	}
+	& #swarmSliderDiv {
+		width: 100%;
+		height: auto;
+	}
+	& #swarmSlider {
+		position: static;
+		width: calc(100% - 6.7rem);
+		vertical-align: middle;
+	}
+	& #sliderLabelThink {
+		left: auto;
+	}
+	& #slider {
+		height: 48px;
+		accent-color: var(--accent);
+	}
+	& .toolTip3 .toolTipText3 {
+		transition: none;
+		position: static;
+		display: block;
+		opacity: 1;
+		visibility: visible;
+		background: none;
+		color: var(--quiet);
+		width: auto;
+		text-align: left;
+		padding: 0.2em 0;
+		font-size: 0.9rem;
+	}
+	& .toolTip3 .button2 {
+		border-style: dashed;
+	}
 	& #hypnoDroneEventDiv {
 		order: 1;
 		max-height: 20%;

@@ -1,5 +1,12 @@
-import { run, fleet } from './state.js';
+import { run, fleet, industry } from './state.js';
 export function mountMobile() {
+	const gift = document.getElementById('giftCountdown')!;
+	new MutationObserver(() =>
+		gift.parentElement!.classList.toggle(
+			'noEstimate',
+			!Number.isFinite(industry.giftCountdown),
+		),
+	).observe(gift, { childList: true });
 	const root = document.documentElement;
 	const board = document.getElementById('consoleDiv')!;
 	const feed = document.getElementById('readout1')!;
