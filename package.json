@@ -8,6 +8,7 @@
 		"format": "prettier --write src tests scripts eslint.config.js package.json tsconfig.json",
 		"check": "npm run lint && prettier --check src tests scripts eslint.config.js package.json tsconfig.json && npm test",
 		"build": "tsc && node scripts/site.js",
+		"browsers": "npm run build && node scripts/browsers.js",
 		"benchmark": "npm run build && node --expose-gc scripts/benchmark.js",
 		"playthrough": "npm run build && node scripts/playthrough.js"
 	},
