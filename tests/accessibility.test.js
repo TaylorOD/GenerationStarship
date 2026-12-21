@@ -72,10 +72,11 @@ test('accessible names and contrast across the mobile game', async (t) => {
 						1;
 			} else if (phase === 'industry') {
 				run.humanFlag = 0;
+				business.unusedClips = 1e24;
 				Object.assign(industry, {
 					factoryLevel: 2,
-					harvesterLevel: 100,
-					wireDroneLevel: 100,
+					harvesterLevel: 55000,
+					wireDroneLevel: 55000,
 					farmLevel: 10,
 					swarmFlag: 1,
 					harvesterFlag: 1,
@@ -111,6 +112,17 @@ test('accessible names and contrast across the mobile game', async (t) => {
 		for (const label of ['Home', 'Lab', 'Projects', 'Systems']) {
 			const button = page.getByRole('button', { name: label, exact: true });
 			await button.click({ timeout: 5000 });
+			if (phase === 'industry' && label === 'Home') {
+				for (const id of ['btnHarvesterx1000', 'btnWireDronex1000']) {
+					const button = page.locator('#' + id);
+					assert.ok(await button.isVisible(), id);
+					assert.ok(
+						(await button.getAttribute('aria-label')).includes(
+							(await button.innerText()).trim(),
+						),
+					);
+				}
+			}
 			await scan(phase + ' ' + label);
 		}
 	}
