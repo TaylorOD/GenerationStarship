@@ -123,6 +123,28 @@ test('accessible names and contrast across the mobile game', async (t) => {
 					);
 				}
 			}
+			if (phase === 'space' && label === 'Systems') {
+				const offsets = await page
+					.locator('.probeRow:visible')
+					.evaluateAll((rows) =>
+						rows.map((row) => {
+							const center = (el) => {
+								const r = el.getBoundingClientRect();
+								return (r.top + r.bottom) / 2;
+							};
+							const value = center(row.querySelector('span[id]'));
+							return Math.max(
+								...[...row.querySelectorAll('button')].map((button) =>
+									Math.abs(value - center(button)),
+								),
+							);
+						}),
+					);
+				assert.ok(
+					offsets.length >= 7 && offsets.every((offset) => offset < 1),
+					JSON.stringify(offsets),
+				);
+			}
 			await scan(phase + ' ' + label);
 		}
 	}

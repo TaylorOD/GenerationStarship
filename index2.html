@@ -933,209 +933,233 @@
 							>
 							Max)<br />
 						</p>
-						<button
-							class="button2"
-							id="btnLowerProbeSpeed"
-							data-action="lowerProbeSpeed"
-							aria-label="lower probe speed"
-							disabled=""
-						>
-							<b>&lt;</b>
-						</button>
-						<button
-							class="button2"
-							id="btnRaiseProbeSpeed"
-							data-action="raiseProbeSpeed"
-							aria-label="raise probe speed"
-							disabled=""
-						>
-							<b>&gt;</b>
-						</button>
-						<div class="toolTip2" tabindex="0">
-							<span class="toolTipText2">Modifies rate of exploration</span>
-							Speed: <span id="probeSpeedDisplay">0</span>
-						</div>
-						<br />
-						<button
-							class="button2"
-							id="btnLowerProbeNav"
-							data-action="lowerProbeNav"
-							aria-label="lower probe navigation"
-							disabled=""
-						>
-							<b>&lt;</b>
-						</button>
-						<button
-							class="button2"
-							id="btnRaiseProbeNav"
-							data-action="raiseProbeNav"
-							aria-label="raise probe navigation"
-							disabled=""
-						>
-							<b>&gt;</b>
-						</button>
-						<div class="toolTip2" tabindex="0">
-							<span class="toolTipText2"
-								>Rate at which probes gain access to new matter</span
-							>
-							Exploration: <span id="probeNavDisplay">0</span>
-						</div>
-						<br />
-						<button
-							class="button2"
-							id="btnLowerProbeRep"
-							data-action="lowerProbeRep"
-							aria-label="lower probe replication"
-							disabled=""
-						>
-							<b>&lt;</b>
-						</button>
-						<button
-							class="button2"
-							id="btnRaiseProbeRep"
-							data-action="raiseProbeRep"
-							aria-label="raise probe replication"
-							disabled=""
-						>
-							<b>&gt;</b>
-						</button>
-						<div class="toolTip2" tabindex="0">
-							<span class="toolTipText2"
-								>Rate at which probes generate more probes (each new probe costs
-								100 quadrillion clips)
-							</span>
-							Self-Replication: <span id="probeRepDisplay">0</span>
-						</div>
-						<br />
-						<button
-							class="button2"
-							id="btnLowerProbeHaz"
-							data-action="lowerProbeHaz"
-							aria-label="lower probe hazard protection"
-							disabled=""
-						>
-							<b>&lt;</b>
-						</button>
-						<button
-							class="button2"
-							id="btnRaiseProbeHaz"
-							data-action="raiseProbeHaz"
-							aria-label="raise probe hazard protection"
-							disabled=""
-						>
-							<b>&gt;</b>
-						</button>
-						<div class="toolTip2" tabindex="0">
-							<span class="toolTipText2"
-								>Reduces damage from dust, junk, radiation, and general entropic
-								decay</span
-							>
-							Hazard Remediation: <span id="probeHazDisplay">0</span>
-						</div>
-						<br />
-						<button
-							class="button2"
-							id="btnLowerProbeFac"
-							data-action="lowerProbeFac"
-							aria-label="lower probe factory production"
-							disabled=""
-						>
-							<b>&lt;</b>
-						</button>
-						<button
-							class="button2"
-							id="btnRaiseProbeFac"
-							data-action="raiseProbeFac"
-							aria-label="raise probe factory production"
-							disabled=""
-						>
-							<b>&gt;</b>
-						</button>
-						<div class="toolTip2" tabindex="0">
-							<span class="toolTipText2"
-								>Rate at which probes build factories (each new factory costs
-								100 million clips)</span
-							>
-							Factory Production: <span id="probeFacDisplay">0</span>
-						</div>
-						<br />
-						<button
-							class="button2"
-							id="btnLowerProbeHarv"
-							data-action="lowerProbeHarv"
-							aria-label="lower probe harvester production"
-							disabled=""
-						>
-							<b>&lt;</b>
-						</button>
-						<button
-							class="button2"
-							id="btnRaiseProbeHarv"
-							data-action="raiseProbeHarv"
-							aria-label="raise probe harvester production"
-							disabled=""
-						>
-							<b>&gt;</b>
-						</button>
-						<div class="toolTip2" tabindex="0">
-							<span class="toolTipText2"
-								>Rate at which probes spawn Harvester Drones (each new drone
-								costs 2 million clips)</span
-							>
-							Harvester Drone Production: <span id="probeHarvDisplay">0</span>
-						</div>
-						<br />
-						<button
-							class="button2"
-							id="btnLowerProbeWire"
-							data-action="lowerProbeWire"
-							aria-label="lower probe wire drone production"
-							disabled=""
-						>
-							<b>&lt;</b>
-						</button>
-						<button
-							class="button2"
-							id="btnRaiseProbeWire"
-							data-action="raiseProbeWire"
-							aria-label="raise probe wire drone production"
-							disabled=""
-						>
-							<b>&gt;</b>
-						</button>
-						<div class="toolTip2" tabindex="0">
-							<span class="toolTipText2"
-								>Rate at which probes spawn Wire Drones (each new drone costs 2
-								million clips)</span
-							>
-							Wire Drone Production: <span id="probeWireDisplay">0</span>
-						</div>
-						<br />
-						<div id="combatButtonDiv" style="display: none">
+						<div class="probeRow">
 							<button
 								class="button2"
-								id="btnLowerProbeCombat"
-								data-action="lowerProbeCombat"
-								aria-label="lower probe combat"
+								id="btnLowerProbeSpeed"
+								data-action="lowerProbeSpeed"
+								aria-label="lower probe speed"
 								disabled=""
 							>
 								<b>&lt;</b>
 							</button>
 							<button
 								class="button2"
-								id="btnRaiseProbeCombat"
-								data-action="raiseProbeCombat"
-								aria-label="raise probe combat"
+								id="btnRaiseProbeSpeed"
+								data-action="raiseProbeSpeed"
+								aria-label="raise probe speed"
+								disabled=""
+							>
+								<b>&gt;</b>
+							</button>
+							<div class="toolTip2" tabindex="0">
+								<span class="toolTipText2">Modifies rate of exploration</span>
+								<span class="probeLabel">Speed:</span>
+								<span id="probeSpeedDisplay">0</span>
+							</div>
+						</div>
+						<br />
+						<div class="probeRow">
+							<button
+								class="button2"
+								id="btnLowerProbeNav"
+								data-action="lowerProbeNav"
+								aria-label="lower probe navigation"
+								disabled=""
+							>
+								<b>&lt;</b>
+							</button>
+							<button
+								class="button2"
+								id="btnRaiseProbeNav"
+								data-action="raiseProbeNav"
+								aria-label="raise probe navigation"
 								disabled=""
 							>
 								<b>&gt;</b>
 							</button>
 							<div class="toolTip2" tabindex="0">
 								<span class="toolTipText2"
-									>Determines offensive and defensive effectiveness in
-									battle</span
+									>Rate at which probes gain access to new matter</span
 								>
-								Combat: <span id="probeCombatDisplay">0</span>
+								<span class="probeLabel">Exploration:</span>
+								<span id="probeNavDisplay">0</span>
+							</div>
+						</div>
+						<br />
+						<div class="probeRow">
+							<button
+								class="button2"
+								id="btnLowerProbeRep"
+								data-action="lowerProbeRep"
+								aria-label="lower probe replication"
+								disabled=""
+							>
+								<b>&lt;</b>
+							</button>
+							<button
+								class="button2"
+								id="btnRaiseProbeRep"
+								data-action="raiseProbeRep"
+								aria-label="raise probe replication"
+								disabled=""
+							>
+								<b>&gt;</b>
+							</button>
+							<div class="toolTip2" tabindex="0">
+								<span class="toolTipText2"
+									>Rate at which probes generate more probes (each new probe
+									costs 100 quadrillion clips)
+								</span>
+								<span class="probeLabel">Self-Replication:</span>
+								<span id="probeRepDisplay">0</span>
+							</div>
+						</div>
+						<br />
+						<div class="probeRow">
+							<button
+								class="button2"
+								id="btnLowerProbeHaz"
+								data-action="lowerProbeHaz"
+								aria-label="lower probe hazard protection"
+								disabled=""
+							>
+								<b>&lt;</b>
+							</button>
+							<button
+								class="button2"
+								id="btnRaiseProbeHaz"
+								data-action="raiseProbeHaz"
+								aria-label="raise probe hazard protection"
+								disabled=""
+							>
+								<b>&gt;</b>
+							</button>
+							<div class="toolTip2" tabindex="0">
+								<span class="toolTipText2"
+									>Reduces damage from dust, junk, radiation, and general
+									entropic decay</span
+								>
+								<span class="probeLabel">Hazard Remediation:</span>
+								<span id="probeHazDisplay">0</span>
+							</div>
+						</div>
+						<br />
+						<div class="probeRow">
+							<button
+								class="button2"
+								id="btnLowerProbeFac"
+								data-action="lowerProbeFac"
+								aria-label="lower probe factory production"
+								disabled=""
+							>
+								<b>&lt;</b>
+							</button>
+							<button
+								class="button2"
+								id="btnRaiseProbeFac"
+								data-action="raiseProbeFac"
+								aria-label="raise probe factory production"
+								disabled=""
+							>
+								<b>&gt;</b>
+							</button>
+							<div class="toolTip2" tabindex="0">
+								<span class="toolTipText2"
+									>Rate at which probes build factories (each new factory costs
+									100 million clips)</span
+								>
+								<span class="probeLabel">Factory Production:</span>
+								<span id="probeFacDisplay">0</span>
+							</div>
+						</div>
+						<br />
+						<div class="probeRow">
+							<button
+								class="button2"
+								id="btnLowerProbeHarv"
+								data-action="lowerProbeHarv"
+								aria-label="lower probe harvester production"
+								disabled=""
+							>
+								<b>&lt;</b>
+							</button>
+							<button
+								class="button2"
+								id="btnRaiseProbeHarv"
+								data-action="raiseProbeHarv"
+								aria-label="raise probe harvester production"
+								disabled=""
+							>
+								<b>&gt;</b>
+							</button>
+							<div class="toolTip2" tabindex="0">
+								<span class="toolTipText2"
+									>Rate at which probes spawn Harvester Drones (each new drone
+									costs 2 million clips)</span
+								>
+								<span class="probeLabel">Harvester Drone Production:</span>
+								<span id="probeHarvDisplay">0</span>
+							</div>
+						</div>
+						<br />
+						<div class="probeRow">
+							<button
+								class="button2"
+								id="btnLowerProbeWire"
+								data-action="lowerProbeWire"
+								aria-label="lower probe wire drone production"
+								disabled=""
+							>
+								<b>&lt;</b>
+							</button>
+							<button
+								class="button2"
+								id="btnRaiseProbeWire"
+								data-action="raiseProbeWire"
+								aria-label="raise probe wire drone production"
+								disabled=""
+							>
+								<b>&gt;</b>
+							</button>
+							<div class="toolTip2" tabindex="0">
+								<span class="toolTipText2"
+									>Rate at which probes spawn Wire Drones (each new drone costs
+									2 million clips)</span
+								>
+								<span class="probeLabel">Wire Drone Production:</span>
+								<span id="probeWireDisplay">0</span>
+							</div>
+						</div>
+						<br />
+						<div id="combatButtonDiv" style="display: none">
+							<div class="probeRow">
+								<button
+									class="button2"
+									id="btnLowerProbeCombat"
+									data-action="lowerProbeCombat"
+									aria-label="lower probe combat"
+									disabled=""
+								>
+									<b>&lt;</b>
+								</button>
+								<button
+									class="button2"
+									id="btnRaiseProbeCombat"
+									data-action="raiseProbeCombat"
+									aria-label="raise probe combat"
+									disabled=""
+								>
+									<b>&gt;</b>
+								</button>
+								<div class="toolTip2" tabindex="0">
+									<span class="toolTipText2"
+										>Determines offensive and defensive effectiveness in
+										battle</span
+									>
+									<span class="probeLabel">Combat:</span>
+									<span id="probeCombatDisplay">0</span>
+								</div>
 							</div>
 							<br />
 						</div>
