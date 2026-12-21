@@ -43,7 +43,61 @@ test('accessible names and contrast across the mobile game', async (t) => {
 	await scan('opening');
 	await page.locator('#storyToggle').click();
 	await scan('history');
+	await page.getByLabel('Mute music').check();
+	await page.getByLabel('Reduce motion').check();
+	assert.equal(
+		await page.evaluate(() => localStorage.getItem('paperclips:mute')),
+		'true',
+	);
+	if (process.env.REVIEW) await page.screenshot({ path: '../shots/log.png' });
 	await page.keyboard.press('Escape');
+	assert.equal(
+		await page.evaluate(() => document.activeElement.id),
+		'storyToggle',
+	);
+	await page.locator('.skipNav').focus();
+	await page.keyboard.press('Enter');
+	assert.equal(
+		await page.evaluate(() => document.activeElement.textContent),
+		'Home',
+	);
+	await page.keyboard.press('Enter');
+	assert.equal(
+		await page.evaluate(() => document.activeElement.id),
+		'containerColumns',
+	);
+	if (process.env.REVIEW) await page.screenshot({ path: '../shots/focus.png' });
+	await page.setViewportSize({ width: 320, height: 568 });
+	const spacing = await page.addStyleTag({
+		content:
+			'*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}',
+	});
+	if (process.env.REVIEW)
+		await page.screenshot({ path: '../shots/spacing.png' });
+	await assertFits();
+	async function assertFits() {
+		const result = await page.evaluate(() => {
+			const area = document.getElementById('containerColumns');
+			return {
+				pinned:
+					document.getElementById('consoleDiv').getBoundingClientRect().top ===
+					0,
+				overflow: area.scrollWidth - area.clientWidth,
+				reachable: area.clientHeight >= 44,
+			};
+		});
+		assert.deepEqual(result, { pinned: true, overflow: 0, reachable: true });
+	}
+	await page.emulateMedia({ forcedColors: 'active' });
+	await page.keyboard.press('Tab');
+	assert.ok(
+		await page.evaluate(() => document.activeElement.matches(':focus-visible')),
+	);
+	if (process.env.REVIEW)
+		await page.screenshot({ path: '../shots/forced.png' });
+	await page.emulateMedia({ forcedColors: 'none' });
+	await spacing.evaluate((el) => el.remove());
+	await page.setViewportSize({ width: 390, height: 844 });
 	for (const phase of ['research', 'industry', 'space']) {
 		await page.evaluate(async (phase) => {
 			const {
@@ -146,6 +200,36 @@ test('accessible names and contrast across the mobile game', async (t) => {
 				);
 			}
 			await scan(phase + ' ' + label);
+			await page.setViewportSize({ width: 320, height: 568 });
+			await assertFits();
+			await page.evaluate(
+				() => (document.documentElement.dataset.size = '200'),
+			);
+			await assertFits();
+			await page.evaluate(
+				() => (document.documentElement.dataset.size = '100'),
+			);
+			await page.setViewportSize({ width: 390, height: 844 });
+			if (process.env.REVIEW)
+				await page.screenshot({ path: '../shots/' + phase + label + '.png' });
+			if (phase === 'research' && label === 'Systems') {
+				await page.evaluate(async () => {
+					const { tournament } = await import('./src/state.js');
+					const { revealGrid } = await import('./src/tournaments.js');
+					tournament.resultsFlag = 1;
+					revealGrid();
+					const { revealResults } = await import('./src/tournaments.js');
+					revealResults();
+				});
+				const switcher = page.locator('.payoffToggle');
+				await switcher.focus();
+				if (process.env.REVIEW)
+					await page.screenshot({ path: '../shots/switch.png' });
+				await page.keyboard.press('Space');
+				assert.equal(await switcher.textContent(), 'Show results');
+				await page.keyboard.press('Enter');
+				assert.equal(await switcher.textContent(), 'Show payoff grid');
+			}
 		}
 	}
 });

@@ -1,17 +1,14 @@
 import { announce } from './announcements.js';
 const history: string[] = ['Welcome to Universal Paperclips'];
-const panel = document.createElement('ol');
+const panel = document.createElement('section');
+const entries = document.createElement('ol');
+import { soundtrack } from './soundtrack.js';
 const toggle = document.createElement('button');
 export function recordMessage(text: string) {
 	announce(text);
 	history.push(text);
 	if (history.length > 500) history.shift();
-	if (panel.isConnected && !panel.hidden) {
-		const item = document.createElement('li');
-		item.textContent = text;
-		panel.prepend(item);
-		if (panel.children.length > 500) panel.lastElementChild?.remove();
-	}
+	// Keep the list still while someone reads. Reopening shows new messages.
 }
 export function mountHistory() {
 	const board = document.getElementById('consoleDiv')!;
@@ -19,6 +16,29 @@ export function mountHistory() {
 	panel.ariaLabel = 'Recent messages, newest first';
 	panel.hidden = true;
 	panel.tabIndex = 0;
+	const mute = document.createElement('input');
+	mute.type = 'checkbox';
+	mute.checked = soundtrack.muted;
+	mute.onchange = () => {
+		soundtrack.muted = mute.checked;
+		localStorage.setItem('paperclips:mute', String(mute.checked));
+	};
+	const label = document.createElement('label');
+	label.append(mute, 'Mute music');
+	const steady = document.createElement('input');
+	steady.type = 'checkbox';
+	steady.checked = localStorage.getItem('paperclips:steady') === 'true';
+	function applyMotion() {
+		document.documentElement.classList.toggle('steady', steady.checked);
+	}
+	steady.onchange = () => {
+		localStorage.setItem('paperclips:steady', String(steady.checked));
+		applyMotion();
+	};
+	applyMotion();
+	const motionLabel = document.createElement('label');
+	motionLabel.append(steady, 'Reduce motion');
+	panel.append(label, motionLabel, entries);
 	toggle.id = 'storyToggle';
 	toggle.setAttribute('aria-controls', panel.id);
 	function show(open: boolean) {
@@ -28,7 +48,7 @@ export function mountHistory() {
 			: 'Log, open message history';
 		panel.hidden = !open;
 		if (open) {
-			panel.replaceChildren(
+			entries.replaceChildren(
 				...history
 					.slice()
 					.reverse()
@@ -52,6 +72,8 @@ export function mountHistory() {
 	const lines = document.createElement('div');
 	lines.className = 'storyLines';
 	lines.tabIndex = 0;
+	lines.setAttribute('role', 'region');
+	lines.ariaLabel = 'Story';
 	const previousMessages = board.querySelector('.consoleOld')!;
 	const latest = board.querySelector('.console')!;
 	const clock = document.getElementById('readoutClock')!;

@@ -1,3 +1,5 @@
+import { tournament as strategyState } from './state.js';
+import { control } from './components.js';
 import { revealGrid, revealResults } from './tournaments.js';
 import { toggleWireBuyer, buyWire } from './wire.js';
 import { computeQuantumOperations } from './quantum.js';
@@ -107,6 +109,29 @@ export function initActions() {
 		if (!event.repeat) clock.click();
 	});
 
+	const tournament = document.getElementById('tournamentStuff')!;
+	const results = document.getElementById('tournamentResultsTable')!;
+	const switchView = control('Show payoff grid', () => {
+		if (results.style.display === 'none') revealResults();
+		else revealGrid();
+	});
+	switchView.className = 'button2 payoffToggle';
+	tournament.before(switchView);
+	function syncView() {
+		switchView.hidden = !strategyState.resultsFlag;
+		switchView.textContent =
+			results.style.display === 'none' ? 'Show results' : 'Show payoff grid';
+	}
+	const reportObserver = new MutationObserver(syncView);
+	reportObserver.observe(document.getElementById('btnNewTournament')!, {
+		attributes: true,
+		attributeFilter: ['disabled'],
+	});
+	reportObserver.observe(results, {
+		attributes: true,
+		attributeFilter: ['style'],
+	});
+	syncView();
 	document
 		.getElementById('tournamentStuff')!
 		.addEventListener('mouseover', revealGrid);
