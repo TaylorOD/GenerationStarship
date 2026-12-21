@@ -4,12 +4,12 @@ import { formatWithCommas } from './currency.js';
 
 export function buyAds() {
 	if (business.funds >= business.adCost) {
-		business.marketingLvl = business.marketingLvl + 1;
+		business.marketingLevel = business.marketingLevel + 1;
 		business.funds = business.funds - business.adCost;
 		business.adCost = Math.floor(business.adCost * 2);
 		ui.adCost.innerHTML = String(formatWithCommas(business.adCost, 2));
 		ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
-		ui.marketingLvl.innerHTML = String(business.marketingLvl);
+		ui.marketingLvl.innerHTML = String(business.marketingLevel);
 	}
 }
 

@@ -105,19 +105,19 @@ export function updatePower() {
 				industry.storedPower = industry.storedPower + xsSupply;
 			}
 
-			if (industry.powMod < 1) {
-				industry.powMod = 1;
+			if (industry.powerMultiplier < 1) {
+				industry.powerMultiplier = 1;
 			}
 
 			if (industry.momentum == 1) {
-				industry.powMod = industry.powMod + 0.0005;
+				industry.powerMultiplier = industry.powerMultiplier + 0.0005;
 			}
 		} else if (supply < demand) {
 			xsDemand = demand - supply;
 			if (industry.storedPower > 0) {
 				if (industry.storedPower >= xsDemand) {
 					if (industry.momentum == 1) {
-						industry.powMod = industry.powMod + 0.0005;
+						industry.powerMultiplier = industry.powerMultiplier + 0.0005;
 					}
 
 					industry.storedPower = industry.storedPower - xsDemand;
@@ -125,10 +125,10 @@ export function updatePower() {
 					xsDemand = xsDemand - industry.storedPower;
 					industry.storedPower = 0;
 					nuSupply = supply - xsDemand;
-					industry.powMod = nuSupply / demand;
+					industry.powerMultiplier = nuSupply / demand;
 				}
 			} else if (industry.storedPower <= 0) {
-				industry.powMod = supply / demand;
+				industry.powerMultiplier = supply / demand;
 			}
 		}
 
@@ -157,7 +157,7 @@ export function updatePower() {
 			ui.performance.innerHTML = String(0);
 		} else {
 			ui.performance.innerHTML = String(
-				formatWithCommas(Math.round(industry.powMod * 100)),
+				formatWithCommas(Math.round(industry.powerMultiplier * 100)),
 			);
 		}
 

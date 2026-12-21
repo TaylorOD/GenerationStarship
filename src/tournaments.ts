@@ -5,21 +5,21 @@ import { formatWithCommas } from './currency.js';
 
 export function findBiggestPayoff() {
 	if (
-		tournament.aa >= tournament.ab &&
-		tournament.aa >= tournament.ba &&
-		tournament.aa >= tournament.bb
+		tournament.payoffAA >= tournament.payoffAB &&
+		tournament.payoffAA >= tournament.payoffBA &&
+		tournament.payoffAA >= tournament.payoffBB
 	) {
 		return 1;
 	} else if (
-		tournament.ab >= tournament.aa &&
-		tournament.ab >= tournament.ba &&
-		tournament.ab >= tournament.bb
+		tournament.payoffAB >= tournament.payoffAA &&
+		tournament.payoffAB >= tournament.payoffBA &&
+		tournament.payoffAB >= tournament.payoffBB
 	) {
 		return 2;
 	} else if (
-		tournament.ba >= tournament.aa &&
-		tournament.ba >= tournament.ab &&
-		tournament.ba >= tournament.bb
+		tournament.payoffBA >= tournament.payoffAA &&
+		tournament.payoffBA >= tournament.payoffAB &&
+		tournament.payoffBA >= tournament.payoffBB
 	) {
 		return 3;
 	} else {
@@ -34,26 +34,26 @@ export function whatBeatsLast(myPos: number) {
 	} else {
 		oppsPos = 1;
 	}
-	if (oppsPos == 1 && tournament.hMovePrev == 1) {
-		if (tournament.aa > tournament.ba) {
+	if (oppsPos == 1 && tournament.lastHorizontalMove == 1) {
+		if (tournament.payoffAA > tournament.payoffBA) {
 			return 1;
 		} else {
 			return 2;
 		}
-	} else if (oppsPos == 1 && tournament.hMovePrev == 2) {
-		if (tournament.ab > tournament.bb) {
+	} else if (oppsPos == 1 && tournament.lastHorizontalMove == 2) {
+		if (tournament.payoffAB > tournament.payoffBB) {
 			return 1;
 		} else {
 			return 2;
 		}
-	} else if (oppsPos == 2 && tournament.vMovePrev == 1) {
-		if (tournament.aa > tournament.ba) {
+	} else if (oppsPos == 2 && tournament.lastVerticalMove == 1) {
+		if (tournament.payoffAA > tournament.payoffBA) {
 			return 1;
 		} else {
 			return 2;
 		}
 	} else {
-		if (tournament.ab > tournament.bb) {
+		if (tournament.payoffAB > tournament.payoffBB) {
 			return 1;
 		} else {
 			return 2;
@@ -62,29 +62,31 @@ export function whatBeatsLast(myPos: number) {
 }
 
 export function pickStrats(roundNum: number) {
-	if (roundNum < tournament.strats.length) {
+	if (roundNum < tournament.strategies.length) {
 		tournament.horizontalStrategyIndex = 0;
 		tournament.verticalStrategyIndex = roundNum;
 	} else {
-		tournament.stratCounter++;
-		if (tournament.stratCounter >= tournament.strats.length) {
-			tournament.stratCounter =
-				tournament.stratCounter - tournament.strats.length;
+		tournament.strategyIndex++;
+		if (tournament.strategyIndex >= tournament.strategies.length) {
+			tournament.strategyIndex =
+				tournament.strategyIndex - tournament.strategies.length;
 		}
 		tournament.horizontalStrategyIndex = Math.floor(
-			roundNum / tournament.strats.length,
+			roundNum / tournament.strategies.length,
 		);
-		tournament.verticalStrategyIndex = tournament.stratCounter;
+		tournament.verticalStrategyIndex = tournament.strategyIndex;
 	}
 
-	tournament.vStrat = tournament.strats[tournament.verticalStrategyIndex];
-	tournament.hStrat = tournament.strats[tournament.horizontalStrategyIndex];
+	tournament.verticalStrategy =
+		tournament.strategies[tournament.verticalStrategyIndex];
+	tournament.horizontalStrategy =
+		tournament.strategies[tournament.horizontalStrategyIndex];
 
-	tournament.strats[tournament.horizontalStrategyIndex].currentPos = 1;
-	tournament.strats[tournament.verticalStrategyIndex].currentPos = 2;
+	tournament.strategies[tournament.horizontalStrategyIndex].currentPos = 1;
+	tournament.strategies[tournament.verticalStrategyIndex].currentPos = 2;
 
-	ui.vertStrat.innerHTML = String(tournament.vStrat.name);
-	ui.horizStrat.innerHTML = String(tournament.hStrat.name);
+	ui.vertStrat.innerHTML = String(tournament.verticalStrategy.name);
+	ui.horizStrat.innerHTML = String(tournament.horizontalStrategy.name);
 }
 
 export function generateGrid() {
@@ -93,17 +95,19 @@ export function generateGrid() {
 	tournament.payoffGrid.valueBA = Math.ceil(Math.random() * 10);
 	tournament.payoffGrid.valueBB = Math.ceil(Math.random() * 10);
 
-	tournament.aa = tournament.payoffGrid.valueAA;
-	tournament.ab = tournament.payoffGrid.valueAB;
-	tournament.ba = tournament.payoffGrid.valueBA;
-	tournament.bb = tournament.payoffGrid.valueBB;
+	tournament.payoffAA = tournament.payoffGrid.valueAA;
+	tournament.payoffAB = tournament.payoffGrid.valueAB;
+	tournament.payoffBA = tournament.payoffGrid.valueBA;
+	tournament.payoffBB = tournament.payoffGrid.valueBB;
 
-	const x = Math.floor(Math.random() * tournament.choiceANames.length);
+	const choiceIndex = Math.floor(
+		Math.random() * tournament.choiceANames.length,
+	);
 
-	ui.vLabela.innerHTML = String(tournament.choiceANames[x]);
-	ui.vLabelb.innerHTML = String(tournament.choiceBNames[x]);
-	ui.hLabela.innerHTML = String(tournament.choiceANames[x]);
-	ui.hLabelb.innerHTML = String(tournament.choiceBNames[x]);
+	ui.vLabela.innerHTML = String(tournament.choiceANames[choiceIndex]);
+	ui.vLabelb.innerHTML = String(tournament.choiceBNames[choiceIndex]);
+	ui.hLabela.innerHTML = String(tournament.choiceANames[choiceIndex]);
+	ui.hLabelb.innerHTML = String(tournament.choiceBNames[choiceIndex]);
 	ui.aaPayoffH.innerHTML = String(tournament.payoffGrid.valueAA);
 	ui.aaPayoffV.innerHTML = String(tournament.payoffGrid.valueAA);
 	ui.abPayoffH.innerHTML = String(tournament.payoffGrid.valueAB);
@@ -115,11 +119,11 @@ export function generateGrid() {
 }
 
 export function toggleAutoTourney() {
-	if (tournament.autoTourneyStatus == 1) {
-		tournament.autoTourneyStatus = 0;
+	if (tournament.autoTournamentEnabled == 1) {
+		tournament.autoTournamentEnabled = 0;
 		ui.autoTourneyStatus.innerHTML = 'OFF';
 	} else {
-		tournament.autoTourneyStatus = 1;
+		tournament.autoTournamentEnabled = 1;
 		ui.autoTourneyStatus.innerHTML = 'ON';
 	}
 }
@@ -131,15 +135,16 @@ export function newTourney() {
 	ui.tournamentResultsTable.style.display = 'none';
 
 	tournament.high = 0;
-	tournament.tourneyInProg = 1;
+	tournament.tournamentInProgress = 1;
 	tournament.currentRound = 0;
-	tournament.rounds = tournament.strats.length * tournament.strats.length;
-	for (let i = 0; i < tournament.strats.length; i++) {
-		tournament.strats[i].currentScore = 0;
+	tournament.rounds =
+		tournament.strategies.length * tournament.strategies.length;
+	for (let i = 0; i < tournament.strategies.length; i++) {
+		tournament.strategies[i].currentScore = 0;
 	}
-	tournament.stratCounter = 0;
-	computer.standardOps = computer.standardOps - tournament.tourneyCost;
-	tournament.tourneyLvl++;
+	tournament.strategyIndex = 0;
+	computer.standardOps = computer.standardOps - tournament.tournamentCost;
+	tournament.tournamentLevel++;
 	generateGrid();
 
 	ui.btnRunTournament.disabled = false;
@@ -153,7 +158,7 @@ export function runTourney() {
 	if (tournament.currentRound < tournament.rounds) {
 		round(tournament.currentRound);
 	} else {
-		tournament.tourneyInProg = 0;
+		tournament.tournamentInProgress = 0;
 		pickWinner();
 		calculatePlaceScore();
 		calculateShowScore();
@@ -170,11 +175,11 @@ export function pickWinner() {
 
 	// 1. Make a temp copy of the strats array
 
-	for (let i = 0; i < tournament.strats.length; i++) {
-		temp[i] = tournament.strats[i];
+	for (let i = 0; i < tournament.strategies.length; i++) {
+		temp[i] = tournament.strategies[i];
 	}
 
-	for (let n = 0; n < tournament.strats.length; n++) {
+	for (let n = 0; n < tournament.strategies.length; n++) {
 		tempHigh = 0;
 		tempWinnerPtr = 0;
 
@@ -193,10 +198,10 @@ export function pickWinner() {
 		temp.splice(tempWinnerPtr, 1);
 	}
 
-	for (let i = 0; i < tournament.strats.length; i++) {
-		if (tournament.strats[i].currentScore > tournament.high) {
-			tournament.winnerPtr = i;
-			tournament.high = tournament.strats[i].currentScore;
+	for (let i = 0; i < tournament.strategies.length; i++) {
+		if (tournament.strategies[i].currentScore > tournament.high) {
+			tournament.winnerIndex = i;
+			tournament.high = tournament.strategies[i].currentScore;
 		}
 	}
 }
@@ -232,38 +237,38 @@ export function calculateShowScore() {
 
 export function declareWinner() {
 	if (Number(tournament.pick) < 10) {
-		let bB = 0;
-		let w = 'strats';
+		let beatenCount = 0;
+		let strategyLabel = 'strats';
 		let beatBoost = (calculateStratsBeat() ?? 1) - 1;
 		if (beatBoost == 1) {
-			w = 'strat';
+			strategyLabel = 'strat';
 		}
 		if (beatBoost == 0) {
-			bB = 0;
+			beatenCount = 0;
 			beatBoost = 1;
 		} else {
-			bB = beatBoost;
+			beatenCount = beatBoost;
 		}
 
 		tourneyReport('TOURNAMENT RESULTS (roll over for payoff grid)');
 		tournament.yomi =
 			tournament.yomi +
-			tournament.strats[Number(tournament.pick)].currentScore *
+			tournament.strategies[Number(tournament.pick)].currentScore *
 				tournament.yomiBoost *
 				beatBoost;
 		ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
 
 		if (run.milestoneFlag < 15) {
 			displayMessage(
-				tournament.strats[Number(tournament.pick)].name +
+				tournament.strategies[Number(tournament.pick)].name +
 					' scored ' +
-					tournament.strats[Number(tournament.pick)].currentScore +
+					tournament.strategies[Number(tournament.pick)].currentScore +
 					' and beat ' +
-					bB +
+					beatenCount +
 					' ' +
-					w +
+					strategyLabel +
 					'. Yomi increased by ' +
-					tournament.strats[Number(tournament.pick)].currentScore *
+					tournament.strategies[Number(tournament.pick)].currentScore *
 						tournament.yomiBoost *
 						beatBoost,
 			);
@@ -271,8 +276,8 @@ export function declareWinner() {
 
 		if (
 			research.project128.flag == 1 &&
-			tournament.strats[tournament.winnerPtr].currentScore ==
-				tournament.strats[Number(tournament.pick)].currentScore
+			tournament.strategies[tournament.winnerIndex].currentScore ==
+				tournament.strategies[Number(tournament.pick)].currentScore
 		) {
 			tournament.yomi = tournament.yomi + 50000;
 
@@ -285,7 +290,7 @@ export function declareWinner() {
 		} else if (
 			research.project128.flag == 1 &&
 			tournament.placeScore ==
-				tournament.strats[Number(tournament.pick)].currentScore
+				tournament.strategies[Number(tournament.pick)].currentScore
 		) {
 			tournament.yomi = tournament.yomi + 30000;
 			if (run.milestoneFlag < 15) {
@@ -297,7 +302,7 @@ export function declareWinner() {
 		} else if (
 			research.project128.flag == 1 &&
 			tournament.showScore ==
-				tournament.strats[Number(tournament.pick)].currentScore
+				tournament.strategies[Number(tournament.pick)].currentScore
 		) {
 			tournament.yomi = tournament.yomi + 20000;
 			if (run.milestoneFlag < 15) {
@@ -316,14 +321,14 @@ export function declareWinner() {
 }
 
 export function calculateStratsBeat() {
-	let sb = 0;
+	let strategiesBeaten = 0;
 	for (let i = 0; i < tournament.results.length; i++) {
 		if (
 			tournament.results[i].name ==
-			tournament.strats[Number(tournament.pick)].name
+			tournament.strategies[Number(tournament.pick)].name
 		) {
-			sb = tournament.results.length - i;
-			return sb;
+			strategiesBeaten = tournament.results.length - i;
+			return strategiesBeaten;
 		}
 	}
 }
@@ -344,7 +349,7 @@ export function populateTourneyReport() {
 		if (Number(tournament.pick) < 10) {
 			if (
 				tournament.results[i].name ==
-				tournament.strats[Number(tournament.pick)].name
+				tournament.strategies[Number(tournament.pick)].name
 			) {
 				tournament.tourneyResultsElements[i].style.fontWeight = 'bold';
 			} else {
@@ -363,8 +368,8 @@ export function displayTourneyReport() {
 	ui.tournamentResultsTable.style.display = '';
 }
 
-export function tourneyReport($: string) {
-	ui.tourneyDisplay.innerHTML = String($);
+export function tourneyReport(report: string) {
+	ui.tourneyDisplay.innerHTML = String(report);
 }
 
 export function revealGrid() {
@@ -386,38 +391,38 @@ export function calcPayoff(hm: number, vm: number) {
 	if (hm == 1 && vm == 1) {
 		ui.payoffCellAA.style.backgroundColor = 'LightGrey';
 
-		tournament.strats[tournament.horizontalStrategyIndex].currentScore =
-			tournament.strats[tournament.horizontalStrategyIndex].currentScore +
+		tournament.strategies[tournament.horizontalStrategyIndex].currentScore =
+			tournament.strategies[tournament.horizontalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueAA;
-		tournament.strats[tournament.verticalStrategyIndex].currentScore =
-			tournament.strats[tournament.verticalStrategyIndex].currentScore +
+		tournament.strategies[tournament.verticalStrategyIndex].currentScore =
+			tournament.strategies[tournament.verticalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueAA;
 	} else if (hm == 1 && vm == 2) {
 		ui.payoffCellAB.style.backgroundColor = 'LightGrey';
 
-		tournament.strats[tournament.horizontalStrategyIndex].currentScore =
-			tournament.strats[tournament.horizontalStrategyIndex].currentScore +
+		tournament.strategies[tournament.horizontalStrategyIndex].currentScore =
+			tournament.strategies[tournament.horizontalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueAB;
-		tournament.strats[tournament.verticalStrategyIndex].currentScore =
-			tournament.strats[tournament.verticalStrategyIndex].currentScore +
+		tournament.strategies[tournament.verticalStrategyIndex].currentScore =
+			tournament.strategies[tournament.verticalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueBA;
 	} else if (hm == 2 && vm == 1) {
 		ui.payoffCellBA.style.backgroundColor = 'LightGrey';
 
-		tournament.strats[tournament.horizontalStrategyIndex].currentScore =
-			tournament.strats[tournament.horizontalStrategyIndex].currentScore +
+		tournament.strategies[tournament.horizontalStrategyIndex].currentScore =
+			tournament.strategies[tournament.horizontalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueBA;
-		tournament.strats[tournament.verticalStrategyIndex].currentScore =
-			tournament.strats[tournament.verticalStrategyIndex].currentScore +
+		tournament.strategies[tournament.verticalStrategyIndex].currentScore =
+			tournament.strategies[tournament.verticalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueAB;
 	} else if (hm == 2 && vm == 2) {
 		ui.payoffCellBB.style.backgroundColor = 'LightGrey';
 
-		tournament.strats[tournament.horizontalStrategyIndex].currentScore =
-			tournament.strats[tournament.horizontalStrategyIndex].currentScore +
+		tournament.strategies[tournament.horizontalStrategyIndex].currentScore =
+			tournament.strategies[tournament.horizontalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueBB;
-		tournament.strats[tournament.verticalStrategyIndex].currentScore =
-			tournament.strats[tournament.verticalStrategyIndex].currentScore +
+		tournament.strategies[tournament.verticalStrategyIndex].currentScore =
+			tournament.strategies[tournament.verticalStrategyIndex].currentScore +
 			tournament.payoffGrid.valueBB;
 	}
 }
@@ -427,14 +432,14 @@ export function round(roundNum: number) {
 	roundLoop();
 
 	function roundSetup() {
-		tournament.rCounter = 0;
+		tournament.roundMoveCount = 0;
 		pickStrats(roundNum);
-		const $ = 'Round ' + (roundNum + 1);
-		tourneyReport($);
+		const report = 'Round ' + (roundNum + 1);
+		tourneyReport(report);
 	}
 
 	function roundLoop() {
-		if (tournament.rCounter < 10) {
+		if (tournament.roundMoveCount < 10) {
 			runRound();
 			setTimeout(function () {
 				clearGrid();
@@ -457,14 +462,14 @@ export function round(roundNum: number) {
 	}
 
 	function runRound() {
-		tournament.rCounter++;
+		tournament.roundMoveCount++;
 
-		tournament.hMovePrev = tournament.hMove;
-		tournament.vMovePrev = tournament.vMove;
-		tournament.hMove = tournament.hStrat.pickMove();
-		tournament.vMove = tournament.vStrat.pickMove();
+		tournament.lastHorizontalMove = tournament.horizontalMove;
+		tournament.lastVerticalMove = tournament.verticalMove;
+		tournament.horizontalMove = tournament.horizontalStrategy.pickMove();
+		tournament.verticalMove = tournament.verticalStrategy.pickMove();
 
-		calcPayoff(tournament.hMove, tournament.vMove);
+		calcPayoff(tournament.horizontalMove, tournament.verticalMove);
 	}
 }
 

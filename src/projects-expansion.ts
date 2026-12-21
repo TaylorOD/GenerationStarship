@@ -105,7 +105,7 @@ export function initProjectsExpansion() {
 			farmReboot();
 			batteryReboot();
 			industry.farmLevel = 1;
-			industry.powMod = 1;
+			industry.powerMultiplier = 1;
 			ui.probeCostDisplay.innerHTML = String(
 				formatLargeNumber(fleet.probeCost),
 			);
@@ -127,7 +127,7 @@ export function initProjectsExpansion() {
 		},
 		effect() {
 			research.project50.flag = 1;
-			computer.qFlag = 1;
+			computer.quantumUnlocked = 1;
 			computer.standardOps = computer.standardOps - 10000;
 			displayMessage('Quantum computing online');
 
@@ -138,23 +138,23 @@ export function initProjectsExpansion() {
 	research.project51 = registerProject({
 		id: 'projectButton51',
 		title: 'Photonic Chip ',
-		priceTag: '(' + computer.qChipCost.toLocaleString() + ' ops)',
+		priceTag: '(' + computer.quantumChipCost.toLocaleString() + ' ops)',
 		description: 'Converts electromagnetic waves into quantum operations ',
 		trigger() {
 			return research.project50.flag == 1;
 		},
 		cost() {
-			return computer.operations >= computer.qChipCost;
+			return computer.operations >= computer.quantumChipCost;
 		},
 		effect() {
 			research.project51.flag = 1;
-			computer.standardOps = computer.standardOps - computer.qChipCost;
-			computer.qChipCost = computer.qChipCost + 5000;
-			research.project51.priceTag = '(' + computer.qChipCost + ' ops)';
-			computer.qChips[computer.nextQchip].active = 1;
-			computer.nextQchip = computer.nextQchip + 1;
+			computer.standardOps = computer.standardOps - computer.quantumChipCost;
+			computer.quantumChipCost = computer.quantumChipCost + 5000;
+			research.project51.priceTag = '(' + computer.quantumChipCost + ' ops)';
+			computer.qChips[computer.nextChipIndex].active = 1;
+			computer.nextChipIndex = computer.nextChipIndex + 1;
 			displayMessage('Photonic chip added');
-			if (computer.nextQchip < computer.qChips.length) {
+			if (computer.nextChipIndex < computer.qChips.length) {
 				research.project51.uses = research.project51.uses + 1;
 			}
 
@@ -463,7 +463,7 @@ export function initProjectsExpansion() {
 		},
 		effect() {
 			research.project118.flag = 1;
-			tournament.autoTourneyFlag = 1;
+			tournament.autoTournamentUnlocked = 1;
 			computer.creativity = computer.creativity - 50000;
 			displayMessage('AutoTourney online.');
 
@@ -478,7 +478,7 @@ export function initProjectsExpansion() {
 		description:
 			'Double the cost of strategy modeling and the amount of Yomi generated ',
 		trigger() {
-			return tournament.strats.length >= 8;
+			return tournament.strategies.length >= 8;
 		},
 		cost() {
 			return computer.creativity >= 25000;
@@ -487,9 +487,9 @@ export function initProjectsExpansion() {
 			research.project119.flag = 1;
 			computer.creativity = computer.creativity - 25000;
 			tournament.yomiBoost = 2;
-			tournament.tourneyCost = 16000;
+			tournament.tournamentCost = 16000;
 			document.getElementById('newTourneyCost')!.innerHTML = String(
-				tournament.tourneyCost.toLocaleString(),
+				tournament.tournamentCost.toLocaleString(),
 			);
 			displayMessage('Yomi production doubled.');
 

@@ -413,7 +413,7 @@ export function initProjectsIndustry() {
 		description:
 			'Acquire a controlling interest in Global Fasteners, our biggest rival. (+1 Trust)',
 		trigger() {
-			return market.portTotal >= 10000;
+			return market.portfolioValue >= 10000;
 		},
 		cost() {
 			return business.funds >= 1000000;

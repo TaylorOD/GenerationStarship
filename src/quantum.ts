@@ -3,17 +3,19 @@ import { ui } from './ui.js';
 import { formatWithCommas } from './currency.js';
 
 export function quantumCompute() {
-	computer.qClock = computer.qClock + 0.01;
+	computer.quantumClock = computer.quantumClock + 0.01;
 	for (let i = 0; i < computer.qChips.length; i++) {
 		computer.qChips[i].value = Math.sin(
-			computer.qClock * computer.qChips[i].waveSeed * computer.qChips[i].active,
+			computer.quantumClock *
+				computer.qChips[i].waveSeed *
+				computer.qChips[i].active,
 		);
 		computer.qChipsElements[i].style.opacity = String(computer.qChips[i].value);
 	}
 }
 
 export function computeQuantumOperations() {
-	computer.qFade = 1;
+	computer.quantumFade = 1;
 
 	let q = 0;
 
@@ -31,7 +33,7 @@ export function computeQuantumOperations() {
 		if (qq > buffer) {
 			computer.tempOps = computer.tempOps + Math.ceil(qq / damper) - buffer;
 			qq = buffer;
-			computer.opFade = 0.01;
+			computer.operationsFade = 0.01;
 			computer.opFadeTimer = 0;
 		}
 

@@ -21,7 +21,7 @@ export function calculateRev() {
 			Math.round((business.sum + business.incomeTracker[i]) * 100) / 100;
 	}
 
-	business.trueAvgRev = business.sum / business.incomeTracker.length;
+	business.rollingRevenue = business.sum / business.incomeTracker.length;
 
 	let chanceOfPurchase = business.demand / 100;
 	if (chanceOfPurchase > 1) {
@@ -31,23 +31,23 @@ export function calculateRev() {
 		chanceOfPurchase = 0;
 	}
 
-	business.avgSales =
+	business.averageSales =
 		chanceOfPurchase * (0.7 * Math.pow(business.demand, 1.15)) * 10;
-	business.avgRev =
+	business.averageRevenue =
 		chanceOfPurchase *
 		(0.7 * Math.pow(business.demand, 1.15)) *
 		business.margin *
 		10;
 
 	if (business.demand > business.unsoldClips) {
-		business.avgRev = business.trueAvgRev;
-		business.avgSales = business.avgRev / business.margin;
+		business.averageRevenue = business.rollingRevenue;
+		business.averageSales = business.averageRevenue / business.margin;
 	}
 
 	ui.avgSales.innerHTML = String(
-		formatWithCommas(Math.round(business.avgSales)),
+		formatWithCommas(Math.round(business.averageSales)),
 	);
-	ui.avgRev.innerHTML = String(formatWithCommas(business.avgRev, 2));
+	ui.avgRev.innerHTML = String(formatWithCommas(business.averageRevenue, 2));
 }
 
 export function initEarnings() {

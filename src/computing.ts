@@ -54,11 +54,11 @@ export function calculateOperations() {
 	}
 
 	if (computer.opFadeTimer > computer.opFadeDelay && computer.tempOps > 0) {
-		computer.opFade = computer.opFade + Math.pow(3, 3.5) / 1000;
+		computer.operationsFade = computer.operationsFade + Math.pow(3, 3.5) / 1000;
 	}
 
 	if (computer.tempOps > 0) {
-		computer.tempOps = Math.round(computer.tempOps - computer.opFade);
+		computer.tempOps = Math.round(computer.tempOps - computer.operationsFade);
 	} else {
 		computer.tempOps = 0;
 	}

@@ -1,40 +1,42 @@
 import { run } from './state.js';
 import { ui } from './ui.js';
 
-export function formatDuration(t: number) {
-	const x = t / 100;
-	const h = Math.floor(x / 3600);
-	const m = Math.floor((x % 3600) / 60);
-	const s = Math.floor(((x % 3600) % 60) * 100) / 100;
+export function formatDuration(elapsed: number) {
+	const totalSeconds = elapsed / 100;
+	const hours = Math.floor(totalSeconds / 3600);
+	const minutes = Math.floor((totalSeconds % 3600) / 60);
+	const seconds = Math.floor(((totalSeconds % 3600) % 60) * 100) / 100;
 
-	const hDisplay = h > 0 ? h + (h == 1 ? ' hour ' : ' hours ') : '';
-	const mDisplay = m > 0 ? m + (m == 1 ? ' minute ' : ' minutes ') : '';
-	const sDisplay = s.toFixed(2) + (s <= 1.0 ? ' second' : ' seconds');
+	const hourText = hours > 0 ? hours + (hours == 1 ? ' hour ' : ' hours ') : '';
+	const minuteText =
+		minutes > 0 ? minutes + (minutes == 1 ? ' minute ' : ' minutes ') : '';
+	const secondText =
+		seconds.toFixed(2) + (seconds <= 1.0 ? ' second' : ' seconds');
 
-	return hDisplay + mDisplay + sDisplay;
+	return hourText + minuteText + secondText;
 }
 
 export function updateClock(ticks: number) {
-	const t = ticks / 100;
-	const s = Math.floor((t % 3600) % 60);
+	const elapsed = ticks / 100;
+	const seconds = Math.floor((elapsed % 3600) % 60);
 
-	if (s != run.previousSecond) {
-		run.previousSecond = s;
-		const h = Math.floor(t / 3600);
-		const m = Math.floor((t % 3600) / 60);
+	if (seconds != run.previousSecond) {
+		run.previousSecond = seconds;
+		const hours = Math.floor(elapsed / 3600);
+		const minutes = Math.floor((elapsed % 3600) / 60);
 
-		let hDisplay = h.toString();
-		if (hDisplay.length < 2) {
-			hDisplay = '0' + hDisplay;
+		let hourText = hours.toString();
+		if (hourText.length < 2) {
+			hourText = '0' + hourText;
 		}
-		const mDisplay = ('00' + m).slice(-2);
-		const sDisplay = ('00' + s).slice(-2);
+		const minuteText = ('00' + minutes).slice(-2);
+		const secondText = ('00' + seconds).slice(-2);
 
 		ui.readoutClock.innerHTML = String(
-			'[' + hDisplay + ':' + mDisplay + ':' + sDisplay + ']',
+			'[' + hourText + ':' + minuteText + ':' + secondText + ']',
 		);
 	}
-	return t;
+	return elapsed;
 }
 
 export function initClock() {

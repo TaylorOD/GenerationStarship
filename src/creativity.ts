@@ -5,10 +5,11 @@ export function calculateCreativity() {
 
 	const creativityThreshold = 400;
 
-	const s = run.prestigeS / 10;
-	const ss = computer.creativitySpeed + computer.creativitySpeed * s;
+	const prestigeBonus = run.prestigeS / 10;
+	const effectiveSpeed =
+		computer.creativitySpeed + computer.creativitySpeed * prestigeBonus;
 
-	const creativityCheck = creativityThreshold / ss;
+	const creativityCheck = creativityThreshold / effectiveSpeed;
 
 	if (computer.creativityCounter >= creativityCheck) {
 		if (creativityCheck >= 1) {
@@ -16,7 +17,8 @@ export function calculateCreativity() {
 		}
 
 		if (creativityCheck < 1) {
-			computer.creativity = computer.creativity + ss / creativityThreshold;
+			computer.creativity =
+				computer.creativity + effectiveSpeed / creativityThreshold;
 		}
 
 		computer.creativityCounter = 0;

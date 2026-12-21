@@ -8,8 +8,8 @@ export function checkForBattles() {
 		fleet.probeCount > 0 &&
 		combat.battles.length < business.maxBattles
 	) {
-		const r = Math.random() * 100;
-		if (r >= 50) {
+		const battleRoll = Math.random() * 100;
+		if (battleRoll >= 50) {
 			if (combat.battleFlag == 0) {
 				combat.battleFlag = 1;
 			}
@@ -19,35 +19,34 @@ export function checkForBattles() {
 }
 
 export function generateBattleName() {
-	const x = Math.floor(Math.random() * combat.battleNames.length);
-	const name = combat.battleNames[x] + ' ' + combat.battleNumbers[x];
-	combat.battleNumbers[x] = combat.battleNumbers[x] + 1;
+	const nameIndex = Math.floor(Math.random() * combat.battleNames.length);
+	const name =
+		combat.battleNames[nameIndex] + ' ' + combat.battleNumbers[nameIndex];
+	combat.battleNumbers[nameIndex] = combat.battleNumbers[nameIndex] + 1;
 	return name;
 }
 
 export function initBattles() {
-	combat.battleWIDTH = 310;
-	combat.battleHEIGHT = 150;
-	combat.battleGRID_WIDTH = 31;
+	combat.arenaWidth = 310;
+	combat.arenaHeight = 150;
+	combat.gridColumns = 31;
 
 	//number of grid cells
-	combat.battleGRID_HEIGHT = 15;
-	combat.battleINV_GRID_WIDTH =
-		1 / (combat.battleWIDTH / combat.battleGRID_WIDTH);
-	combat.battleINV_GRID_HEIGHT =
-		1 / (combat.battleHEIGHT / combat.battleGRID_HEIGHT);
-	combat.battleLEFTSHIPS = 200;
-	combat.battleRIGHTSHIPS = 200;
-	combat.battleMAXSPEED = 2;
-	combat.battleDEATH_THRESHOLD = 0.5;
+	combat.gridRows = 15;
+	combat.inverseCellWidth = 1 / (combat.arenaWidth / combat.gridColumns);
+	combat.inverseCellHeight = 1 / (combat.arenaHeight / combat.gridRows);
+	combat.leftFleetSize = 200;
+	combat.rightFleetSize = 200;
+	combat.maxShipSpeed = 2;
+	combat.deathThreshold = 0.5;
 
 	//used to calculate battles
-	combat.battleLEFTCOLOR = '#ffffff';
-	combat.battleRIGHTCOLOR = '#000000';
-	combat.battleEXPLODECOLOR = '#ffffff';
+	combat.leftFleetColor = '#ffffff';
+	combat.rightFleetColor = '#000000';
+	combat.explosionColor = '#ffffff';
 	combat.ships = new Array();
 	combat.numShips = 0;
-	combat.grid = new Array(combat.battleGRID_HEIGHT);
+	combat.grid = new Array(combat.gridRows);
 	combat.numLeftShips = 0;
 	combat.numRightShips = 0;
 	fleet.probeCombat = 0;

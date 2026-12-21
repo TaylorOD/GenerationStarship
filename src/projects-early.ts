@@ -37,7 +37,7 @@ export function initProjectsEarly() {
 			'Admit failure, ask for budget increase to cover cost of 1 spool',
 		trigger() {
 			return (
-				market.portTotal < business.wireCost &&
+				market.portfolioValue < business.wireCost &&
 				business.funds < business.wireCost &&
 				business.wire < 1 &&
 				business.unsoldClips < 1
