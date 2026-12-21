@@ -867,3 +867,39 @@ body :focus-visible {
 		line-height: 1.4;
 	}
 }
+
+:root[data-theme='mobile'] #page #containerColumns .purchaseRow {
+	display: inline-flex;
+	width: 100%;
+	align-items: center;
+	gap: 0.6rem;
+	vertical-align: middle;
+}
+:root[data-theme='mobile'] #page #containerColumns .purchaseRow .purchaseCount {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+:root[data-theme='mobile'] #page #containerColumns .purchaseRow .button2 {
+	flex: 0 1 auto;
+	min-width: 44px;
+	max-width: 60%;
+	width: auto;
+	margin-inline: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+:root[data-theme='mobile']
+	#containerColumns
+	:is(#memoryDisplay, #processorDisplay) {
+	display: block;
+}
+:root[data-theme='mobile'] :is(#memoryDisplay, #processorDisplay) + br {
+	display: none;
+}
+:root[data-theme='mobile']
+	#containerColumns
+	:is(#memoryDisplay, #processorDisplay)
+	.purchaseRow
+	.button2 {
+	width: 7rem;
+}

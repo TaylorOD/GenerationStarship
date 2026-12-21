@@ -446,7 +446,7 @@
 	&
 		:is(#businessDiv, #manufacturingDiv)
 		.button2:not(#btnRaisePrice, #btnLowerPrice) {
-		min-width: 7.8rem;
+		min-width: min(7.2rem, 43%);
 		margin-right: 0.5rem;
 	}
 	& :is(#businessDiv, #manufacturingDiv) > br:last-child {
