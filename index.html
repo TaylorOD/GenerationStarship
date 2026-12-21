@@ -5,27 +5,23 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" type="text/css" href="styles/titlescreen.css" />
+		<link rel="stylesheet" href="styles/themes.css" />
+		<script type="module" src="src/theme.js"></script>
 	</head>
 
 	<body>
-		<div
-			class="frame"
-			id="wrapper"
-			style="
-				position: absolute;
-				top: 0;
-				bottom: 0;
-				left: 0;
-				right: 0;
-				width: 100%;
-				text-align: center;
-				vertical-align: middle;
-				margin: auto;
-			"
-		>
+		<main class="frame">
 			<a href="index2.html">
 				<img src="mobile-title.png" alt="Universal Paperclips" height="355" />
 			</a>
-		</div>
+			<label
+				>Theme
+				<select id="theme">
+					<option value="classic">Classic</option>
+					<option value="paper">Paper</option>
+					<option value="contrast">High contrast</option>
+				</select></label
+			>
+		</main>
 	</body>
 </html>

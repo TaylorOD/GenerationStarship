@@ -1,0 +1,46 @@
+:root[data-theme='paper'] {
+	--surface: #fbf7ec;
+	--ink: #22231e;
+	--console: #e9e5d8;
+	--panel: #efe7d4;
+	--stripe: #f2eddf;
+	--edge: #686256;
+	--project: #fff;
+	--history: #56534c;
+	--focus: #0058a8;
+}
+:root[data-theme='contrast'] {
+	--surface: black;
+	--ink: white;
+	--console: black;
+	--edge: white;
+	--panel: black;
+	--stripe: #262626;
+	--project: #ffeb62;
+	--history: #ddd;
+	--focus: #00ffff;
+}
+:root:is([data-theme='contrast'], [data-theme='paper']) p.consoleOld {
+	color: var(--history);
+}
+:root:is([data-theme='contrast'], [data-theme='paper']) body :focus-visible {
+	outline-color: var(--focus);
+}
+:root:is([data-theme='contrast'], [data-theme='paper']) .button2,
+:root:is([data-theme='contrast'], [data-theme='paper']) .projectButton {
+	background: var(--project);
+	color: black;
+	border: 1px solid var(--edge);
+}
+:root:is([data-theme='contrast'], [data-theme='paper']) button:disabled {
+	color: var(--history);
+	background: var(--panel);
+	opacity: 1;
+	border-color: var(--edge);
+}
+:root:is([data-theme='contrast'], [data-theme='paper']) button:enabled:hover {
+	background: #c1e2ff;
+}
+[data-theme='contrast'] [id^='payoffCell'][style*='lightgrey' i] {
+	color: black;
+}
