@@ -1,0 +1,187 @@
+@charset "UTF-8";
+:root[data-theme='mobile'] {
+	--ink: #f5f9fa;
+	--surface: #10191e;
+	--panel: #1c292f;
+	--stripe: #26373e;
+	--edge: #4b636d;
+	--quiet: #bfd0d6;
+	--accent: #92efd0;
+	--font: system-ui, sans-serif;
+	&:has([data-phase='Industry']) {
+		--accent: #ffcc85;
+	}
+	&:has([data-phase='Space']) {
+		--accent: #c1b6ff;
+	}
+	& body {
+		margin: 0;
+		padding: 0;
+		font: 1rem/1.45 var(--font);
+		font-variant-numeric: tabular-nums;
+	}
+	& * {
+		box-sizing: border-box;
+	}
+	& #page {
+		height: 100vh;
+		height: 100dvh;
+		max-width: 48rem;
+		margin: auto;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		padding: env(safe-area-inset-top) env(safe-area-inset-right)
+			env(safe-area-inset-bottom) env(safe-area-inset-left);
+	}
+	& #page > * {
+		flex-shrink: 0;
+	}
+	& #consoleDiv {
+		position: relative;
+		background: #060d11;
+		min-width: 0;
+		overflow: auto;
+		height: clamp(8rem, 24dvh, 12rem);
+		max-height: 36%;
+		padding: 0.1rem 1rem 0.8rem;
+		border-bottom: 1px solid var(--edge);
+	}
+	& #consoleDiv:before {
+		content: '>_  ' attr(data-phase);
+		font: bold 0.85rem/44px monospace;
+		color: var(--accent);
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+	}
+	& #readoutClock {
+		position: absolute;
+		right: 0;
+		top: 0;
+		line-height: 44px;
+		color: var(--quiet);
+	}
+	& .consoleOld,
+	& .console {
+		font:
+			0.95rem/1.42 ui-monospace,
+			Consolas,
+			monospace;
+		white-space: normal;
+		overflow-wrap: anywhere;
+		margin: 0;
+		color: var(--quiet);
+	}
+	& .consoleOld > :not(#readoutClock, #readout2, #readout3) {
+		display: none;
+	}
+	& :is(#readout2, #readout3):not(:empty) {
+		display: block;
+		padding-left: 1.5ch;
+		text-indent: -1.5ch;
+	}
+	& :is(#readout2, #readout3):not(:empty):before {
+		content: '. ';
+	}
+	& .console {
+		font-weight: 600;
+		color: var(--ink);
+		padding-left: 2ch;
+		text-indent: -2ch;
+	}
+	& .console > span:first-child,
+	& #cursor {
+		color: var(--accent);
+	}
+	& #topDiv {
+		padding: 0.6rem 1rem;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	& h2 {
+		font-size: 1rem;
+		margin: 0;
+		line-height: 1.4;
+	}
+	& #containerColumns {
+		display: block;
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+		white-space: normal;
+		padding: 0 1rem 1rem;
+		scroll-padding: 8px;
+	}
+	& :is(#leftColumn, #middleColumn, #rightColumn) {
+		display: block;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+	& #containerColumns > div > br {
+		display: none;
+	}
+	& #containerColumns > div > div {
+		background: var(--panel);
+		padding: 0.9rem;
+		border-radius: 1rem;
+		border: 1px solid #31444c;
+		margin: 0 0 0.75rem;
+		float: none;
+		width: 100%;
+	}
+	& hr {
+		border: 0;
+		border-top: 1px solid var(--edge);
+		margin: 0.55rem 0;
+	}
+	& .button2,
+	& select {
+		border: 1px solid #69818b;
+		font: 600 0.95rem/1.25 var(--font);
+		border-radius: 0.7rem;
+		color: var(--ink);
+		background: #31444c;
+		min-width: 44px;
+		min-height: 46px;
+		padding: 0.45rem 0.65rem;
+		max-width: 100%;
+		margin-block: 0.2rem;
+		touch-action: manipulation;
+	}
+	& #btnMakePaperclip {
+		width: 100%;
+		background: var(--accent);
+		color: #10191e;
+		font-size: 1.125rem;
+		margin: 0 0 0.7rem;
+		min-height: 54px;
+	}
+	& button:disabled {
+		color: var(--quiet);
+		opacity: 1;
+		background: var(--surface);
+	}
+	& :focus-visible {
+		outline: 3px solid var(--accent);
+		outline-offset: 2px;
+	}
+	& .frame {
+		background: var(--surface);
+		color: var(--accent);
+	}
+	& .frame option {
+		color: var(--ink);
+		background: var(--surface);
+	}
+	& #hypnoDroneEventDiv {
+		order: 1;
+		max-height: 20%;
+		overflow: auto;
+	}
+	& .hypnoDrone {
+		font-size: 1.6rem;
+		line-height: 1;
+	}
+}

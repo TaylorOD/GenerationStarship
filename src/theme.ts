@@ -2,7 +2,10 @@ const key = 'paperclips:theme';
 const picker = document.querySelector<HTMLSelectElement>('#theme');
 function applyTheme() {
 	const saved = localStorage.getItem(key);
-	const theme = saved === 'paper' || saved === 'contrast' ? saved : 'classic';
+	const theme =
+		saved === 'mobile' || saved === 'paper' || saved === 'contrast'
+			? saved
+			: 'classic';
 	document.documentElement.dataset.theme = theme;
 	if (picker) picker.value = theme;
 }
