@@ -44,3 +44,47 @@
 [data-theme='contrast'] [id^='payoffCell'][style*='lightgrey' i] {
 	color: black;
 }
+
+:root[data-theme='mobile'] .pulsate {
+	animation-iteration-count: 4;
+}
+:root[data-theme='mobile'] :is(.button2, select):enabled {
+	border-color: #819ca5;
+}
+:root[data-theme='mobile'] .mobileNav button[aria-pressed='true'] {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+@media (prefers-reduced-motion: reduce) {
+	#cursor {
+		animation: none;
+		opacity: 1;
+	}
+	#hypnoDroneText {
+		white-space: normal;
+	}
+	#battleCanvasDiv canvas {
+		display: none;
+	}
+	#battleInterfaceDiv {
+		position: static;
+	}
+	#qCompDisplay {
+		opacity: 1 !important;
+	}
+}
+@media (forced-colors: active) {
+	button:disabled {
+		color: GrayText !important;
+	}
+	button:enabled,
+	select {
+		border: 2px solid ButtonText !important;
+	}
+	button[aria-pressed='true'] {
+		border-block-start: 4px solid Highlight !important;
+	}
+	:focus-visible {
+		outline: 3px solid Highlight !important;
+	}
+}
