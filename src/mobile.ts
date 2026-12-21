@@ -1,3 +1,4 @@
+import { navigation } from './navigation.js';
 import { run, fleet, industry } from './state.js';
 export function mountMobile() {
 	const gift = document.getElementById('giftCountdown')!;
@@ -9,7 +10,32 @@ export function mountMobile() {
 	).observe(gift, { childList: true });
 	const root = document.documentElement;
 	const board = document.getElementById('consoleDiv')!;
+	const rate = document.createElement('span');
+	rate.className = 'rate';
+	const summary = document.getElementById('topDiv')!;
+	summary.append(rate);
+	const values = [
+		'clipmakerRate',
+		'unusedClipsDisplay',
+		'probesTotalDisplay',
+	].map((id) => document.getElementById(id)!);
+	function updateRate() {
+		const index = fleet.spaceFlag ? 2 : run.humanFlag ? 0 : 1;
+		const text =
+			values[index].textContent +
+			' ' +
+			[
+				values[index].textContent === '1' ? 'clip / sec' : 'clips / sec',
+				'unused',
+				'probes',
+			][index];
+		if (rate.textContent !== text) rate.textContent = text;
+	}
+	const stats = new MutationObserver(updateRate);
+	for (const value of values) stats.observe(value, { childList: true });
+	updateRate();
 	const feed = document.getElementById('readout1')!;
+	navigation();
 	const panels = document.getElementById('containerColumns')!;
 	function refresh() {
 		if (root.dataset.theme !== 'mobile') return;
@@ -18,12 +44,17 @@ export function mountMobile() {
 			: run.humanFlag
 				? 'Business'
 				: 'Industry';
+		updateRate();
 		if (board.dataset.phase !== phase) board.dataset.phase = phase;
 		if (board.scrollHeight > board.clientHeight)
 			board.scrollTop = board.scrollHeight;
 	}
+	const make = document.getElementById('btnMakePaperclip')!;
+	const home = make.parentElement!;
 	function apply() {
 		const mobile = root.dataset.theme === 'mobile';
+		if (mobile) panels.after(make);
+		else if (make.parentElement !== home) home.prepend(make);
 		for (const region of [board, panels])
 			if (mobile) region.tabIndex = 0;
 			else region.removeAttribute('tabindex');

@@ -9,13 +9,11 @@ export function initElements() {
 		'Total',
 		'Profit',
 	] as const) {
-		market[`stock${field}Elements`] = Array.from(
-			{ length: 5 },
-			(_, index) => ui['stock' + (index + 1) + field],
+		market[`stock${field}Elements`] = ([1, 2, 3, 4, 5] as const).map(
+			(index) => ui[`stock${index}${field}`],
 		);
 	}
-	tournament.tourneyResultsElements = Array.from(
-		{ length: 8 },
-		(_, index) => ui['results' + index],
+	tournament.tourneyResultsElements = ([0, 1, 2, 3, 4, 5, 6, 7] as const).map(
+		(index) => ui[`results${index}`],
 	);
 }

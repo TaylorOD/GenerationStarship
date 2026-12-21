@@ -51,7 +51,7 @@ export function initQuantum() {
 		value: 0,
 		active: 0,
 	}));
-	computer.qChipsElements = computer.qChips.map(
-		(_, index) => ui['qChip' + index],
+	computer.qChipsElements = ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const).map(
+		(index) => ui[`qChip${index}`],
 	);
 }
