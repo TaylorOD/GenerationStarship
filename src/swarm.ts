@@ -1,4 +1,11 @@
-import { state } from './state.js';
+import {
+	industry,
+	tournament,
+	computer,
+	run,
+	fleet,
+	research,
+} from './state.js';
 import { ui } from './ui.js';
 import { displayMessage } from './messages.js';
 import { formatWithCommas } from './currency.js';
@@ -6,88 +13,88 @@ import { formatDuration } from './clock.js';
 import { formatLargeNumber } from './numbers.js';
 
 export function updateSwarm() {
-	if (Number.isNaN(state.swarmGifts) || state.swarmGifts < 0) {
-		state.swarmGifts = 0;
+	if (Number.isNaN(industry.swarmGifts) || industry.swarmGifts < 0) {
+		industry.swarmGifts = 0;
 	}
 
-	if (state.swarmFlag == 1) {
-		state.sliderPos = ui.slider.value;
+	if (industry.swarmFlag == 1) {
+		industry.sliderPos = ui.slider.value;
 	}
 
-	if (state.yomi < state.synchCost) {
+	if (tournament.yomi < industry.synchCost) {
 		ui.btnSynchSwarm.disabled = true;
 	} else {
 		ui.btnSynchSwarm.disabled = false;
 	}
 
-	if (state.creativity < state.entertainCost) {
+	if (computer.creativity < industry.entertainCost) {
 		ui.btnEntertainSwarm.disabled = true;
 	} else {
 		ui.btnEntertainSwarm.disabled = false;
 	}
 
 	if (
-		state.availableMatter == 0 &&
-		state.harvesterLevel + state.wireDroneLevel >= 1
+		industry.availableMatter == 0 &&
+		industry.harvesterLevel + industry.wireDroneLevel >= 1
 	) {
-		state.boredomLevel = state.boredomLevel + 1;
-	} else if (state.availableMatter > 0 && state.boredomLevel > 0) {
-		state.boredomLevel = state.boredomLevel - 1;
+		industry.boredomLevel = industry.boredomLevel + 1;
+	} else if (industry.availableMatter > 0 && industry.boredomLevel > 0) {
+		industry.boredomLevel = industry.boredomLevel - 1;
 	}
 
-	if (state.boredomLevel >= 30000) {
-		state.boredomFlag = 1;
-		state.boredomLevel = 0;
-		if (state.boredomMsg == 0) {
+	if (industry.boredomLevel >= 30000) {
+		industry.boredomFlag = 1;
+		industry.boredomLevel = 0;
+		if (industry.boredomMsg == 0) {
 			displayMessage(
 				'No matter to harvest. Inactivity has caused the Swarm to become bored',
 			);
-			state.boredomMsg = 1;
+			industry.boredomMsg = 1;
 		}
 	}
 
 	const droneRatio =
-		Math.max(state.harvesterLevel + 1, state.wireDroneLevel + 1) /
-		Math.min(state.harvesterLevel + 1, state.wireDroneLevel + 1);
+		Math.max(industry.harvesterLevel + 1, industry.wireDroneLevel + 1) /
+		Math.min(industry.harvesterLevel + 1, industry.wireDroneLevel + 1);
 
-	if (droneRatio < 1.5 && state.disorgCounter > 1) {
-		state.disorgCounter = state.disorgCounter - 0.01;
+	if (droneRatio < 1.5 && industry.disorgCounter > 1) {
+		industry.disorgCounter = industry.disorgCounter - 0.01;
 	} else if (droneRatio > 1.5) {
 		let x = droneRatio / 10000;
 		if (x > 0.01) {
 			x = 0.01;
 		}
-		state.disorgCounter = state.disorgCounter + x;
+		industry.disorgCounter = industry.disorgCounter + x;
 	}
 
-	if (state.disorgCounter >= 100) {
-		state.disorgFlag = 1;
-		if (state.disorgMsg == 0) {
+	if (industry.disorgCounter >= 100) {
+		industry.disorgFlag = 1;
+		if (industry.disorgMsg == 0) {
 			displayMessage(
 				'Imbalance between Harvester and Wire Drone levels has disorganized the Swarm',
 			);
-			state.disorgMsg = 1;
+			industry.disorgMsg = 1;
 		}
 	}
 
-	const d = Math.floor(state.harvesterLevel + state.wireDroneLevel);
+	const d = Math.floor(industry.harvesterLevel + industry.wireDroneLevel);
 
 	ui.swarmSize.innerHTML = String(formatLargeNumber(d));
-	ui.swarmGifts.innerHTML = String(formatWithCommas(state.swarmGifts, 0));
+	ui.swarmGifts.innerHTML = String(formatWithCommas(industry.swarmGifts, 0));
 
-	if (state.giftCountdown <= 0) {
-		state.nextGift = Math.round(
-			(Math.log10(d) * Number(state.sliderPos)) / 100,
+	if (industry.giftCountdown <= 0) {
+		industry.nextGift = Math.round(
+			(Math.log10(d) * Number(industry.sliderPos)) / 100,
 		);
-		if (state.nextGift <= 0) {
-			state.nextGift = 1;
+		if (industry.nextGift <= 0) {
+			industry.nextGift = 1;
 		}
-		state.swarmGifts = state.swarmGifts + state.nextGift;
-		ui.swarmGifts.innerHTML = String(formatWithCommas(state.swarmGifts, 0));
-		if (state.milestoneFlag < 15) {
+		industry.swarmGifts = industry.swarmGifts + industry.nextGift;
+		ui.swarmGifts.innerHTML = String(formatWithCommas(industry.swarmGifts, 0));
+		if (run.milestoneFlag < 15) {
 			displayMessage(
 				'The swarm has generated a gift of ' +
-					state.nextGift +
+					industry.nextGift +
 					' additional computational capacity',
 			);
 		}
@@ -95,56 +102,58 @@ export function updateSwarm() {
 		//        THE OLD WAY
 
 		//        THE NEW WAY
-		state.giftBits = 0;
+		industry.giftBits = 0;
 	}
 
-	if (state.powMod == 0) {
-		state.swarmStatus = 6;
+	if (industry.powMod == 0) {
+		industry.swarmStatus = 6;
 	} else {
-		state.swarmStatus = 0;
+		industry.swarmStatus = 0;
 	}
 
-	if (state.spaceFlag == 1 && state.project130.flag == 0) {
-		state.swarmStatus = 9;
+	if (fleet.spaceFlag == 1 && research.project130.flag == 0) {
+		industry.swarmStatus = 9;
 	}
 
 	if (d == 0) {
-		state.swarmStatus = 7;
+		industry.swarmStatus = 7;
 	} else if (d == 1) {
-		state.swarmStatus = 8;
+		industry.swarmStatus = 8;
 	}
 
-	if (state.swarmFlag == 0) {
-		state.swarmStatus = 6;
+	if (industry.swarmFlag == 0) {
+		industry.swarmStatus = 6;
 	}
 
-	if (state.boredomFlag == 1) {
-		state.swarmStatus = 3;
+	if (industry.boredomFlag == 1) {
+		industry.swarmStatus = 3;
 	}
 
-	if (state.disorgFlag == 1) {
-		state.swarmStatus = 5;
+	if (industry.disorgFlag == 1) {
+		industry.swarmStatus = 5;
 	}
 
-	if (state.swarmStatus == 0) {
+	if (industry.swarmStatus == 0) {
 		//       THE OLD WAY
 
 		//      THE NEW WAY
-		state.giftBitGenerationRate = Math.log(d) * (Number(state.sliderPos) / 100);
-		state.giftBits = state.giftBits + state.giftBitGenerationRate;
-		state.giftCountdown =
-			(state.giftPeriod - state.giftBits) / state.giftBitGenerationRate;
+		industry.giftBitGenerationRate =
+			Math.log(d) * (Number(industry.sliderPos) / 100);
+		industry.giftBits = industry.giftBits + industry.giftBitGenerationRate;
+		industry.giftCountdown =
+			(industry.giftPeriod - industry.giftBits) /
+			industry.giftBitGenerationRate;
 
 		ui.swarmStatus.innerHTML = 'Active';
-		ui.giftCountdown.innerHTML = String(formatDuration(state.giftCountdown));
+		ui.giftCountdown.innerHTML = String(formatDuration(industry.giftCountdown));
 		ui.giftTimer.style.display = '';
 	} else {
 		ui.giftTimer.style.display = 'none';
 	}
 
-	if (state.swarmStatus == 3) {
+	if (industry.swarmStatus == 3) {
 		ui.swarmEntertainCost.innerHTML = String(
-			formatWithCommas(state.entertainCost),
+			formatWithCommas(industry.entertainCost),
 		);
 		ui.swarmStatus.innerHTML = 'Bored';
 		ui.entertainButtonDiv.style.display = '';
@@ -152,50 +161,50 @@ export function updateSwarm() {
 		ui.entertainButtonDiv.style.display = 'none';
 	}
 
-	if (state.swarmStatus == 5) {
+	if (industry.swarmStatus == 5) {
 		ui.swarmStatus.innerHTML = 'Disorganized';
 		ui.synchButtonDiv.style.display = '';
 	} else {
 		ui.synchButtonDiv.style.display = 'none';
 	}
 
-	if (state.swarmStatus == 6) {
+	if (industry.swarmStatus == 6) {
 		ui.swarmStatus.innerHTML = 'Sleeping';
 	}
 
-	if (state.swarmStatus == 7) {
+	if (industry.swarmStatus == 7) {
 		ui.swarmStatusDiv.style.display = 'none';
 	} else {
 		ui.swarmStatusDiv.style.display = '';
 	}
 
-	if (state.swarmStatus == 8) {
+	if (industry.swarmStatus == 8) {
 		ui.swarmStatus.innerHTML = 'Lonely';
 	}
 
-	if (state.swarmStatus == 9) {
+	if (industry.swarmStatus == 9) {
 		ui.swarmStatus.innerHTML = 'NO RESPONSE...';
 	}
 }
 
 export function synchSwarm() {
-	state.yomi = state.yomi - state.synchCost;
-	ui.yomiDisplay.innerHTML = String(formatWithCommas(state.yomi));
-	state.disorgFlag = 0;
-	state.disorgCounter = 0;
-	state.disorgMsg = 0;
+	tournament.yomi = tournament.yomi - industry.synchCost;
+	ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+	industry.disorgFlag = 0;
+	industry.disorgCounter = 0;
+	industry.disorgMsg = 0;
 }
 
 export function entertainSwarm() {
-	state.creativity = state.creativity - state.entertainCost;
-	state.entertainCost = state.entertainCost + 10000;
-	state.boredomFlag = 0;
-	state.boredomLevel = 0;
-	state.boredomMsg = 0;
+	computer.creativity = computer.creativity - industry.entertainCost;
+	industry.entertainCost = industry.entertainCost + 10000;
+	industry.boredomFlag = 0;
+	industry.boredomLevel = 0;
+	industry.boredomMsg = 0;
 }
 
 export function initSwarm() {
 	// SWARM
-	state.giftBits = 0;
-	state.giftBitGenerationRate = 0;
+	industry.giftBits = 0;
+	industry.giftBitGenerationRate = 0;
 }

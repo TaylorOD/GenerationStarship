@@ -1,10 +1,20 @@
-import { state } from './state.js';
+import {
+	industry,
+	research,
+	fleet,
+	business,
+	tournament,
+	computer,
+	combat,
+	run,
+	market,
+} from './state.js';
 import { ui } from './ui.js';
 import { newTourney, runTourney } from './tournaments.js';
 import { formatLargeNumber } from './numbers.js';
 
 export function updateControls() {
-	if (state.swarmFlag == 0) {
+	if (industry.swarmFlag == 0) {
 		ui.swarmEngine.style.display = 'none';
 		ui.swarmGiftDiv.style.display = 'none';
 	} else {
@@ -13,37 +23,37 @@ export function updateControls() {
 	}
 
 	ui.powerDiv.style.display =
-		state.project127.flag == 1 && state.spaceFlag == 0 ? '' : 'none';
+		research.project127.flag == 1 && fleet.spaceFlag == 0 ? '' : 'none';
 
-	if (state.spaceFlag == 0) {
+	if (fleet.spaceFlag == 0) {
 		ui.mdpsDiv.style.display = 'none';
-	} else if (state.spaceFlag == 1) {
+	} else if (fleet.spaceFlag == 1) {
 		ui.mdpsDiv.style.display = '';
 	}
 
 	ui.factoryRebootToolTip.innerHTML = String(
-		'+' + formatLargeNumber(state.factoryBill) + ' clips',
+		'+' + formatLargeNumber(industry.factoryBill) + ' clips',
 	);
 	ui.harvesterRebootToolTip.innerHTML = String(
-		'+' + formatLargeNumber(state.harvesterBill) + ' clips',
+		'+' + formatLargeNumber(industry.harvesterBill) + ' clips',
 	);
 	ui.wireDroneRebootToolTip.innerHTML = String(
-		'+' + formatLargeNumber(state.wireDroneBill) + ' clips',
+		'+' + formatLargeNumber(industry.wireDroneBill) + ' clips',
 	);
 	ui.farmRebootToolTip.innerHTML = String(
-		'+' + formatLargeNumber(state.farmBill) + ' clips',
+		'+' + formatLargeNumber(industry.farmBill) + ' clips',
 	);
 	ui.batteryRebootToolTip.innerHTML = String(
-		'+' + formatLargeNumber(state.batteryBill) + ' clips',
+		'+' + formatLargeNumber(industry.batteryBill) + ' clips',
 	);
 
-	ui.swarmSliderDiv.style.display = state.swarmFlag == 1 ? '' : 'none';
+	ui.swarmSliderDiv.style.display = industry.swarmFlag == 1 ? '' : 'none';
 
 	ui.clipCountCrunched.innerHTML = String(
-		formatLargeNumber(Math.round(state.clips)),
+		formatLargeNumber(Math.round(business.clips)),
 	);
 
-	if (state.autoTourneyFlag == 1) {
+	if (tournament.autoTourneyFlag == 1) {
 		ui.autoTourneyStatusDiv.style.display = '';
 		ui.autoTourneyControl.style.display = '';
 	} else {
@@ -51,27 +61,30 @@ export function updateControls() {
 		ui.autoTourneyControl.style.display = 'none';
 	}
 
-	ui.qCompDisplay.style.opacity = String(state.qFade);
-	state.qFade = state.qFade - 0.001;
+	ui.qCompDisplay.style.opacity = String(computer.qFade);
+	computer.qFade = computer.qFade - 0.001;
 
-	ui.wireBuyerDiv.style.display = state.wireBuyerFlag == 1 ? '' : 'none';
+	ui.wireBuyerDiv.style.display = business.wireBuyerFlag == 1 ? '' : 'none';
 
 	if (
-		state.resultsFlag == 1 &&
-		state.autoTourneyFlag == 1 &&
-		state.autoTourneyStatus == 1 &&
+		tournament.resultsFlag == 1 &&
+		tournament.autoTourneyFlag == 1 &&
+		tournament.autoTourneyStatus == 1 &&
 		ui.tournamentResultsTable.style.display == ''
 	) {
-		state.resultsTimer++;
+		tournament.resultsTimer++;
 
-		if (state.resultsTimer >= 300 && state.operations >= state.tourneyCost) {
+		if (
+			tournament.resultsTimer >= 300 &&
+			computer.operations >= tournament.tourneyCost
+		) {
 			newTourney();
 			runTourney();
-			state.resultsTimer = 0;
+			tournament.resultsTimer = 0;
 		}
 	}
 
-	if (state.project121.flag == 0) {
+	if (research.project121.flag == 0) {
 		ui.increaseMaxTrustDiv.style.display = 'none';
 		ui.honorDiv.style.display = 'none';
 	} else {
@@ -79,47 +92,53 @@ export function updateControls() {
 		ui.honorDiv.style.display = '';
 	}
 
-	ui.drifterDiv.style.display = state.battleFlag == 0 ? 'none' : '';
+	ui.drifterDiv.style.display = combat.battleFlag == 0 ? 'none' : '';
 
-	ui.battleCanvasDiv.style.display = state.battleFlag == 0 ? 'none' : '';
+	ui.battleCanvasDiv.style.display = combat.battleFlag == 0 ? 'none' : '';
 
-	ui.combatButtonDiv.style.display = state.project131.flag == 0 ? 'none' : '';
+	ui.combatButtonDiv.style.display =
+		research.project131.flag == 0 ? 'none' : '';
 
 	ui.factoryUpgradeDisplay.style.display =
-		state.maxFactoryLevel >= 50 || state.project45.flag == 0 ? 'none' : '';
+		industry.maxFactoryLevel >= 50 || research.project45.flag == 0
+			? 'none'
+			: '';
 
-	if (state.maxDroneLevel >= 50000) {
+	if (industry.maxDroneLevel >= 50000) {
 		ui.droneUpgradeDisplay.style.display = 'none';
 	}
 
-	ui.btnIncreaseMaxTrust.disabled = state.honor < state.maxTrustCost;
+	ui.btnIncreaseMaxTrust.disabled = combat.honor < fleet.maxTrustCost;
 
-	ui.btnMakeProbe.disabled = state.unusedClips < state.probeCost;
+	ui.btnMakeProbe.disabled = business.unusedClips < fleet.probeCost;
 
-	if (state.probesLostHaz < 1) {
+	if (fleet.probesLostHaz < 1) {
 		ui.hazardBodyCount.style.display = 'none';
 	} else {
 		ui.hazardBodyCount.style.display = '';
 
 		ui.probesLostHazardsDisplay.innerHTML = String(
-			formatLargeNumber(state.probesLostHaz),
+			formatLargeNumber(fleet.probesLostHaz),
 		);
 	}
 
-	ui.driftBodyCount.style.display = state.probesLostDrift < 1 ? 'none' : '';
+	ui.driftBodyCount.style.display = fleet.probesLostDrift < 1 ? 'none' : '';
 
-	ui.combatBodyCount.style.display = state.probesLostCombat < 1 ? 'none' : '';
+	ui.combatBodyCount.style.display = fleet.probesLostCombat < 1 ? 'none' : '';
 
 	ui.prestigeDiv.style.display =
-		state.prestigeU < 1 && state.prestigeS < 1 ? 'none' : '';
+		run.prestigeU < 1 && run.prestigeS < 1 ? 'none' : '';
 
-	ui.btnMakePaperclip.disabled = state.wire < 1;
-	ui.btnBuyWire.disabled = state.funds < state.wireCost;
-	ui.btnMakeClipper.disabled = state.funds < state.clipperCost;
-	ui.btnExpandMarketing.disabled = state.funds < state.adCost;
-	ui.btnLowerPrice.disabled = state.margin <= 0.01;
+	ui.btnMakePaperclip.disabled = business.wire < 1;
+	ui.btnBuyWire.disabled = business.funds < business.wireCost;
+	ui.btnMakeClipper.disabled = business.funds < business.clipperCost;
+	ui.btnExpandMarketing.disabled = business.funds < business.adCost;
+	ui.btnLowerPrice.disabled = business.margin <= 0.01;
 
-	if (state.trust <= state.processors + state.memory && state.swarmGifts <= 0) {
+	if (
+		computer.trust <= computer.processors + computer.memory &&
+		industry.swarmGifts <= 0
+	) {
 		ui.btnAddProc.disabled = true;
 		ui.btnAddMem.disabled = true;
 	} else {
@@ -127,10 +146,12 @@ export function updateControls() {
 		ui.btnAddMem.disabled = false;
 	}
 	ui.btnNewTournament.disabled = !(
-		state.operations >= state.tourneyCost && state.tourneyInProg == 0
+		computer.operations >= tournament.tourneyCost &&
+		tournament.tourneyInProg == 0
 	);
-	ui.btnImproveInvestments.disabled = state.yomi < state.investUpgradeCost;
-	if (state.investmentEngineFlag == 0) {
+	ui.btnImproveInvestments.disabled =
+		tournament.yomi < market.investUpgradeCost;
+	if (market.investmentEngineFlag == 0) {
 		ui.investmentEngine.style.display = 'none';
 		ui.investmentEngineUpgrade.style.display = 'none';
 	} else {
@@ -138,7 +159,7 @@ export function updateControls() {
 		ui.investmentEngineUpgrade.style.display = '';
 	}
 
-	if (state.strategyEngineFlag == 0) {
+	if (tournament.strategyEngineFlag == 0) {
 		ui.strategyEngine.style.display = 'none';
 		ui.tournamentManagement.style.display = 'none';
 	} else {
@@ -146,31 +167,32 @@ export function updateControls() {
 		ui.tournamentManagement.style.display = '';
 	}
 
-	ui.megaClipperDiv.style.display = state.megaClipperFlag == 0 ? 'none' : '';
+	ui.megaClipperDiv.style.display = business.megaClipperFlag == 0 ? 'none' : '';
 
-	ui.btnMakeMegaClipper.disabled = state.funds < state.megaClipperCost;
+	ui.btnMakeMegaClipper.disabled = business.funds < business.megaClipperCost;
 
-	ui.autoClipperDiv.style.display = state.autoClipperFlag === 0 ? 'none' : '';
+	ui.autoClipperDiv.style.display =
+		business.autoClipperFlag === 0 ? 'none' : '';
 
-	if (state.funds >= 5) {
-		state.autoClipperFlag = 1;
+	if (business.funds >= 5) {
+		business.autoClipperFlag = 1;
 	}
 
-	ui.revPerSecDiv.style.display = state.revPerSecFlag === 0 ? 'none' : '';
+	ui.revPerSecDiv.style.display = business.revPerSecFlag === 0 ? 'none' : '';
 
-	ui.compDiv.style.display = state.compFlag === 0 ? 'none' : '';
+	ui.compDiv.style.display = computer.compFlag === 0 ? 'none' : '';
 
 	ui.creativityDiv.style.display =
-		(state.creativityOn as boolean | number) === 0 ? 'none' : '';
+		(computer.creativityOn as boolean | number) === 0 ? 'none' : '';
 
-	ui.projectsDiv.style.display = state.projectsFlag === 0 ? 'none' : '';
+	ui.projectsDiv.style.display = research.projectsFlag === 0 ? 'none' : '';
 
-	if (state.humanFlag === 0) {
+	if (run.humanFlag === 0) {
 		ui.businessDiv.style.display = 'none';
 		ui.manufacturingDiv.style.display = 'none';
 		ui.trustDiv.style.display = 'none';
-		state.investmentEngineFlag = 0;
-		state.wireBuyerFlag = 0;
+		market.investmentEngineFlag = 0;
+		business.wireBuyerFlag = 0;
 		ui.creationDiv.style.display = '';
 	} else {
 		ui.businessDiv.style.display = '';
@@ -179,22 +201,22 @@ export function updateControls() {
 		ui.creationDiv.style.display = 'none';
 	}
 
-	ui.factoryDiv.style.display = state.factoryFlag === 0 ? 'none' : '';
+	ui.factoryDiv.style.display = industry.factoryFlag === 0 ? 'none' : '';
 
-	if (state.wireProductionFlag === 0) {
+	if (industry.wireProductionFlag === 0) {
 		ui.wireProductionDiv.style.display = 'none';
 	} else {
 		ui.wireProductionDiv.style.display = '';
 		ui.wireTransDiv.style.display = 'none';
 	}
 
-	ui.harvesterDiv.style.display = state.harvesterFlag === 0 ? 'none' : '';
+	ui.harvesterDiv.style.display = industry.harvesterFlag === 0 ? 'none' : '';
 
-	ui.wireDroneDiv.style.display = state.wireDroneFlag === 0 ? 'none' : '';
+	ui.wireDroneDiv.style.display = industry.wireDroneFlag === 0 ? 'none' : '';
 
-	ui.tothDiv.style.display = state.tothFlag === 0 ? 'none' : '';
+	ui.tothDiv.style.display = business.tothFlag === 0 ? 'none' : '';
 
-	if (state.spaceFlag === 0) {
+	if (fleet.spaceFlag === 0) {
 		ui.spaceDiv.style.display = 'none';
 		ui.factoryDivSpace.style.display = 'none';
 		ui.droneDivSpace.style.display = 'none';
@@ -211,15 +233,15 @@ export function updateControls() {
 		ui.wireDroneDiv.style.display = 'none';
 	}
 
-	ui.qComputing.style.display = state.qFlag === 0 ? 'none' : '';
+	ui.qComputing.style.display = computer.qFlag === 0 ? 'none' : '';
 
-	ui.btnMakeFactory.disabled = state.unusedClips < state.factoryCost;
+	ui.btnMakeFactory.disabled = business.unusedClips < industry.factoryCost;
 
-	ui.btnHarvesterReboot.disabled = state.harvesterLevel === 0;
+	ui.btnHarvesterReboot.disabled = industry.harvesterLevel === 0;
 
-	ui.btnWireDroneReboot.disabled = state.wireDroneLevel === 0;
+	ui.btnWireDroneReboot.disabled = industry.wireDroneLevel === 0;
 
-	ui.btnFactoryReboot.disabled = state.factoryLevel === 0;
+	ui.btnFactoryReboot.disabled = industry.factoryLevel === 0;
 
 	updateProbeButtons();
 }
@@ -234,16 +256,17 @@ const attributes = [
 	'Combat',
 ] as const;
 function updateProbeButtons() {
-	state.probeUsedTrust = attributes.reduce(
-		(sum, key) => sum + state[`probe${key}`],
+	fleet.probeUsedTrust = attributes.reduce(
+		(sum, key) => sum + fleet[`probe${key}`],
 		0,
 	);
-	ui.probeTrustUsedDisplay.textContent = String(state.probeUsedTrust);
+	ui.probeTrustUsedDisplay.textContent = String(fleet.probeUsedTrust);
 	ui.btnIncreaseProbeTrust.disabled =
-		state.yomi < state.probeTrustCost || state.probeTrust >= state.maxTrust;
+		tournament.yomi < fleet.probeTrustCost ||
+		fleet.probeTrust >= fleet.maxTrust;
 	for (const key of attributes) {
 		ui[`btnRaiseProbe${key}`].disabled =
-			state.probeTrust - state.probeUsedTrust < 1;
-		ui[`btnLowerProbe${key}`].disabled = state[`probe${key}`] < 1;
+			fleet.probeTrust - fleet.probeUsedTrust < 1;
+		ui[`btnLowerProbe${key}`].disabled = fleet[`probe${key}`] < 1;
 	}
 }

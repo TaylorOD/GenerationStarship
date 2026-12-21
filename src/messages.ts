@@ -1,4 +1,4 @@
-import { state } from './state.js';
+import { run } from './state.js';
 import { ui } from './ui.js';
 
 export function longBlink(element: HTMLElement) {
@@ -7,27 +7,27 @@ export function longBlink(element: HTMLElement) {
 	}, 32);
 
 	function longToggleVisibility(element: HTMLElement) {
-		state.longBlinkCounter++;
+		run.longBlinkCounter++;
 
-		if (state.longBlinkCounter > 5 && state.longBlinkCounter < 10) {
+		if (run.longBlinkCounter > 5 && run.longBlinkCounter < 10) {
 			ui.hypnoDroneText.innerHTML = 'Release';
 		}
 
-		if (state.longBlinkCounter > 30 && state.longBlinkCounter < 40) {
+		if (run.longBlinkCounter > 30 && run.longBlinkCounter < 40) {
 			ui.hypnoDroneText.innerHTML = '<br /><br /><br />Release';
 		}
 
-		if (state.longBlinkCounter > 45 && state.longBlinkCounter < 55) {
+		if (run.longBlinkCounter > 45 && run.longBlinkCounter < 55) {
 			ui.hypnoDroneText.innerHTML = '<br />Release';
 		}
 
-		if (state.longBlinkCounter > 55) {
+		if (run.longBlinkCounter > 55) {
 			ui.hypnoDroneText.innerHTML = 'Release<br/>the<br/>Hypno<br/>Drones';
 		}
 
-		if (state.longBlinkCounter >= 120) {
+		if (run.longBlinkCounter >= 120) {
 			clearInterval(handle);
-			state.longBlinkCounter = 0;
+			run.longBlinkCounter = 0;
 			element.style.display = 'none';
 		} else {
 			if (element.style.display != '') {
@@ -63,11 +63,11 @@ export function blink(element: HTMLElement) {
 	}, 30);
 
 	function toggleVisibility(element: HTMLElement) {
-		state.blinkCounter = state.blinkCounter + 1;
+		run.blinkCounter = run.blinkCounter + 1;
 
-		if (state.blinkCounter >= 12) {
+		if (run.blinkCounter >= 12) {
 			clearInterval(handle);
-			state.blinkCounter = 0;
+			run.blinkCounter = 0;
 			element.style.visibility = 'visible';
 		} else {
 			if (element.style.visibility != 'hidden') {
@@ -82,5 +82,5 @@ export function blink(element: HTMLElement) {
 export function initMessages() {
 	//  HYPNODRONE EVENT
 	ui.hypnoDroneEventDiv.style.display = 'none';
-	state.longBlinkCounter = 0;
+	run.longBlinkCounter = 0;
 }

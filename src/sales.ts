@@ -1,48 +1,49 @@
-import { state } from './state.js';
+import { business } from './state.js';
 import { ui } from './ui.js';
 import { formatWithCommas } from './currency.js';
 
 export function buyAds() {
-	if (state.funds >= state.adCost) {
-		state.marketingLvl = state.marketingLvl + 1;
-		state.funds = state.funds - state.adCost;
-		state.adCost = Math.floor(state.adCost * 2);
-		ui.adCost.innerHTML = String(formatWithCommas(state.adCost, 2));
-		ui.funds.innerHTML = String(formatWithCommas(state.funds, 2));
-		ui.marketingLvl.innerHTML = String(state.marketingLvl);
+	if (business.funds >= business.adCost) {
+		business.marketingLvl = business.marketingLvl + 1;
+		business.funds = business.funds - business.adCost;
+		business.adCost = Math.floor(business.adCost * 2);
+		ui.adCost.innerHTML = String(formatWithCommas(business.adCost, 2));
+		ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
+		ui.marketingLvl.innerHTML = String(business.marketingLvl);
 	}
 }
 
 export function sellClips(clipsDemanded: number) {
-	if (state.unsoldClips > 0) {
-		if (clipsDemanded > state.unsoldClips) {
-			state.transaction =
-				Math.floor(state.unsoldClips * state.margin * 1000) / 1000;
-			state.funds = state.funds + state.transaction;
-			state.income = state.income + state.transaction;
-			state.clipsSold = state.clipsSold + state.unsoldClips;
-			state.unsoldClips = 0;
+	if (business.unsoldClips > 0) {
+		if (clipsDemanded > business.unsoldClips) {
+			business.transaction =
+				Math.floor(business.unsoldClips * business.margin * 1000) / 1000;
+			business.funds = business.funds + business.transaction;
+			business.income = business.income + business.transaction;
+			business.clipsSold = business.clipsSold + business.unsoldClips;
+			business.unsoldClips = 0;
 		} else {
-			state.transaction =
-				Math.floor(clipsDemanded * state.margin * 1000) / 1000;
-			state.funds = Math.floor((state.funds + state.transaction) * 100) / 100;
-			state.income = state.income + state.transaction;
-			state.clipsSold = state.clipsSold + clipsDemanded;
-			state.unsoldClips = state.unsoldClips - clipsDemanded;
+			business.transaction =
+				Math.floor(clipsDemanded * business.margin * 1000) / 1000;
+			business.funds =
+				Math.floor((business.funds + business.transaction) * 100) / 100;
+			business.income = business.income + business.transaction;
+			business.clipsSold = business.clipsSold + clipsDemanded;
+			business.unsoldClips = business.unsoldClips - clipsDemanded;
 		}
 	}
 }
 
 export function raisePrice() {
-	state.margin = Math.round((state.margin + 0.01) * 100) / 100;
-	ui.demand.innerHTML = String(state.demand.toFixed(2));
-	ui.margin.innerHTML = String(state.margin.toFixed(2));
+	business.margin = Math.round((business.margin + 0.01) * 100) / 100;
+	ui.demand.innerHTML = String(business.demand.toFixed(2));
+	ui.margin.innerHTML = String(business.margin.toFixed(2));
 }
 
 export function lowerPrice() {
-	if (state.margin >= 0.01) {
-		state.margin = Math.round((state.margin - 0.01) * 100) / 100;
-		ui.demand.innerHTML = String(state.demand.toFixed(2));
-		ui.margin.innerHTML = String(state.margin.toFixed(2));
+	if (business.margin >= 0.01) {
+		business.margin = Math.round((business.margin - 0.01) * 100) / 100;
+		ui.demand.innerHTML = String(business.demand.toFixed(2));
+		ui.margin.innerHTML = String(business.margin.toFixed(2));
 	}
 }

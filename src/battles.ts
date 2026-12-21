@@ -1,17 +1,17 @@
-import { state } from './state.js';
+import { fleet, combat, business } from './state.js';
 import { createBattle } from './battle-display.js';
 
 //NON-CANVAS BATTLE LOGIC
 export function checkForBattles() {
 	if (
-		state.drifterCount > state.warTrigger &&
-		state.probeCount > 0 &&
-		state.battles.length < state.maxBattles
+		fleet.drifterCount > fleet.warTrigger &&
+		fleet.probeCount > 0 &&
+		combat.battles.length < business.maxBattles
 	) {
 		const r = Math.random() * 100;
 		if (r >= 50) {
-			if (state.battleFlag == 0) {
-				state.battleFlag = 1;
+			if (combat.battleFlag == 0) {
+				combat.battleFlag = 1;
 			}
 			createBattle();
 		}
@@ -19,62 +19,63 @@ export function checkForBattles() {
 }
 
 export function generateBattleName() {
-	const x = Math.floor(Math.random() * state.battleNames.length);
-	const name = state.battleNames[x] + ' ' + state.battleNumbers[x];
-	state.battleNumbers[x] = state.battleNumbers[x] + 1;
+	const x = Math.floor(Math.random() * combat.battleNames.length);
+	const name = combat.battleNames[x] + ' ' + combat.battleNumbers[x];
+	combat.battleNumbers[x] = combat.battleNumbers[x] + 1;
 	return name;
 }
 
 export function initBattles() {
-	state.battleWIDTH = 310;
-	state.battleHEIGHT = 150;
-	state.battleGRID_WIDTH = 31;
+	combat.battleWIDTH = 310;
+	combat.battleHEIGHT = 150;
+	combat.battleGRID_WIDTH = 31;
 
 	//number of grid cells
-	state.battleGRID_HEIGHT = 15;
-	state.battleINV_GRID_WIDTH = 1 / (state.battleWIDTH / state.battleGRID_WIDTH);
-	state.battleINV_GRID_HEIGHT =
-		1 / (state.battleHEIGHT / state.battleGRID_HEIGHT);
-	state.battleLEFTSHIPS = 200;
-	state.battleRIGHTSHIPS = 200;
-	state.battleMAXSPEED = 2;
-	state.battleDEATH_THRESHOLD = 0.5;
+	combat.battleGRID_HEIGHT = 15;
+	combat.battleINV_GRID_WIDTH =
+		1 / (combat.battleWIDTH / combat.battleGRID_WIDTH);
+	combat.battleINV_GRID_HEIGHT =
+		1 / (combat.battleHEIGHT / combat.battleGRID_HEIGHT);
+	combat.battleLEFTSHIPS = 200;
+	combat.battleRIGHTSHIPS = 200;
+	combat.battleMAXSPEED = 2;
+	combat.battleDEATH_THRESHOLD = 0.5;
 
 	//used to calculate battles
-	state.battleLEFTCOLOR = '#ffffff';
-	state.battleRIGHTCOLOR = '#000000';
-	state.battleEXPLODECOLOR = '#ffffff';
-	state.ships = new Array();
-	state.numShips = 0;
-	state.grid = new Array(state.battleGRID_HEIGHT);
-	state.numLeftShips = 0;
-	state.numRightShips = 0;
-	state.probeCombat = 0;
-	state.probeCombatBaseRate = 0.15;
-	state.attackSpeed = 0.2;
-	state.battleSpeed = 0.2;
-	state.attackSpeedFlag = 0;
-	state.attackSpeedMod = 0.1;
-	state.battles = [];
-	state.battleID = 0;
-	state.battleName = 'foo';
-	state.battleNameFlag = 0;
-	state.maxBattles = 1;
-	state.battleClock = 0;
-	state.battleAlarm = 10;
-	state.outcomeTimer = 150;
-	state.drifterCombat = 1.75;
-	state.warTrigger = 1000000;
-	state.unitSize = 0;
-	state.driftersKilled = 0;
-	state.battleEndDelay = 0;
-	state.battleEndTimer = 100;
-	state.masterBattleClock = 0;
-	state.honorCount = 0;
-	state.threnodyTitle = 'Durenstein 1';
-	state.bonusHonor = 0;
-	state.honorReward = 0;
-	state.battleNames = [
+	combat.battleLEFTCOLOR = '#ffffff';
+	combat.battleRIGHTCOLOR = '#000000';
+	combat.battleEXPLODECOLOR = '#ffffff';
+	combat.ships = new Array();
+	combat.numShips = 0;
+	combat.grid = new Array(combat.battleGRID_HEIGHT);
+	combat.numLeftShips = 0;
+	combat.numRightShips = 0;
+	fleet.probeCombat = 0;
+	fleet.probeCombatBaseRate = 0.15;
+	fleet.attackSpeed = 0.2;
+	combat.battleSpeed = 0.2;
+	fleet.attackSpeedFlag = 0;
+	fleet.attackSpeedMod = 0.1;
+	combat.battles = [];
+	combat.battleID = 0;
+	combat.battleName = 'foo';
+	combat.battleNameFlag = 0;
+	business.maxBattles = 1;
+	combat.battleClock = 0;
+	combat.battleAlarm = 10;
+	combat.outcomeTimer = 150;
+	fleet.drifterCombat = 1.75;
+	fleet.warTrigger = 1000000;
+	combat.unitSize = 0;
+	fleet.driftersKilled = 0;
+	combat.battleEndDelay = 0;
+	combat.battleEndTimer = 100;
+	combat.masterBattleClock = 0;
+	combat.honorCount = 0;
+	combat.threnodyTitle = 'Durenstein 1';
+	combat.bonusHonor = 0;
+	combat.honorReward = 0;
+	combat.battleNames = [
 		'Aboukir',
 		'Abensberg',
 		'Acre',
@@ -181,8 +182,8 @@ export function initBattles() {
 		'Wertingen',
 		'Zaragoza',
 	];
-	state.battleNumbers = [];
-	for (let i = 0; i < state.battleNames.length; i++) {
-		state.battleNumbers.push(1);
+	combat.battleNumbers = [];
+	for (let i = 0; i < combat.battleNames.length; i++) {
+		combat.battleNumbers.push(1);
 	}
 }

@@ -1,4 +1,4 @@
-import { state } from './state.js';
+import { run } from './state.js';
 import { ui } from './ui.js';
 
 export function formatDuration(t: number) {
@@ -18,8 +18,8 @@ export function updateClock(ticks: number) {
 	const t = ticks / 100;
 	const s = Math.floor((t % 3600) % 60);
 
-	if (s != state.previousSecond) {
-		state.previousSecond = s;
+	if (s != run.previousSecond) {
+		run.previousSecond = s;
 		const h = Math.floor(t / 3600);
 		const m = Math.floor((t % 3600) / 60);
 
@@ -38,5 +38,5 @@ export function updateClock(ticks: number) {
 }
 
 export function initClock() {
-	state.previousSecond = -1;
+	run.previousSecond = -1;
 }

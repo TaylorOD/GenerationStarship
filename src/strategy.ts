@@ -1,13 +1,13 @@
 import { displayMessage } from './messages.js';
-import { state } from './state.js';
+import { tournament } from './state.js';
 import { ui } from './ui.js';
 import { findBiggestPayoff, whatBeatsLast } from './tournaments.js';
 
 export function initStrategy() {
 	//STRATEGY
-	state.tourneyCost = 1000;
-	state.tourneyLvl = 1;
-	state.choiceANames = [
+	tournament.tourneyCost = 1000;
+	tournament.tourneyLvl = 1;
+	tournament.choiceANames = [
 		'cooperate',
 		'swerve',
 		'macro',
@@ -26,7 +26,7 @@ export function initStrategy() {
 		'accept',
 		'attack',
 	];
-	state.choiceBNames = [
+	tournament.choiceBNames = [
 		'defect',
 		'straight',
 		'micro',
@@ -45,39 +45,39 @@ export function initStrategy() {
 		'deny',
 		'decay',
 	];
-	state.stratCounter = 0;
-	state.roundNum = 0;
-	state.hMove = 1;
-	state.vMove = 1;
-	state.hMovePrev = 1;
-	state.vMovePrev = 1;
-	state.aa = 0;
-	state.ab = 0;
-	state.ba = 0;
-	state.bb = 0;
-	state.rounds = 0;
-	state.currentRound = 0;
-	state.rCounter = 0;
-	state.tourneyInProg = 0;
-	state.winnerPtr = 0;
-	state.placeScore = 0;
-	state.showScore = 0;
-	state.high = 0;
-	state.pick = 10;
-	state.yomi = 0;
-	state.yomiBoost = 1;
-	state.allStrats = [];
-	state.strats = [];
-	state.resultsTimer = 0;
-	state.results = [];
-	state.resultsFlag = 0;
-	state.payoffGrid = {
+	tournament.stratCounter = 0;
+	tournament.roundNum = 0;
+	tournament.hMove = 1;
+	tournament.vMove = 1;
+	tournament.hMovePrev = 1;
+	tournament.vMovePrev = 1;
+	tournament.aa = 0;
+	tournament.ab = 0;
+	tournament.ba = 0;
+	tournament.bb = 0;
+	tournament.rounds = 0;
+	tournament.currentRound = 0;
+	tournament.rCounter = 0;
+	tournament.tourneyInProg = 0;
+	tournament.winnerPtr = 0;
+	tournament.placeScore = 0;
+	tournament.showScore = 0;
+	tournament.high = 0;
+	tournament.pick = 10;
+	tournament.yomi = 0;
+	tournament.yomiBoost = 1;
+	tournament.allStrats = [];
+	tournament.strats = [];
+	tournament.resultsTimer = 0;
+	tournament.results = [];
+	tournament.resultsFlag = 0;
+	tournament.payoffGrid = {
 		valueAA: 0,
 		valueAB: 0,
 		valueBA: 0,
 		valueBB: 0,
 	};
-	state.stratRandom = {
+	tournament.stratRandom = {
 		name: 'RANDOM',
 		active: 1,
 		currentScore: 0,
@@ -91,9 +91,9 @@ export function initStrategy() {
 			}
 		},
 	};
-	state.allStrats.push(state.stratRandom);
-	state.strats.push(state.stratRandom);
-	state.stratA100 = {
+	tournament.allStrats.push(tournament.stratRandom);
+	tournament.strats.push(tournament.stratRandom);
+	tournament.stratA100 = {
 		name: 'A100',
 		active: 0,
 		currentScore: 0,
@@ -102,8 +102,8 @@ export function initStrategy() {
 			return 1;
 		},
 	};
-	state.allStrats.push(state.stratA100);
-	state.stratB100 = {
+	tournament.allStrats.push(tournament.stratA100);
+	tournament.stratB100 = {
 		name: 'B100',
 		active: 0,
 		currentScore: 0,
@@ -112,8 +112,8 @@ export function initStrategy() {
 			return 2;
 		},
 	};
-	state.allStrats.push(state.stratB100);
-	state.stratGreedy = {
+	tournament.allStrats.push(tournament.stratB100);
+	tournament.stratGreedy = {
 		name: 'GREEDY',
 		active: 0,
 		currentScore: 0,
@@ -127,8 +127,8 @@ export function initStrategy() {
 			}
 		},
 	};
-	state.allStrats.push(state.stratGreedy);
-	state.stratGenerous = {
+	tournament.allStrats.push(tournament.stratGreedy);
+	tournament.stratGenerous = {
 		name: 'GENEROUS',
 		active: 0,
 		currentScore: 0,
@@ -144,8 +144,8 @@ export function initStrategy() {
 			}
 		},
 	};
-	state.allStrats.push(state.stratGenerous);
-	state.stratMinimax = {
+	tournament.allStrats.push(tournament.stratGenerous);
+	tournament.stratMinimax = {
 		name: 'MINIMAX',
 		active: 0,
 		currentScore: 0,
@@ -161,22 +161,22 @@ export function initStrategy() {
 			}
 		},
 	};
-	state.allStrats.push(state.stratMinimax);
-	state.stratTitfortat = {
+	tournament.allStrats.push(tournament.stratMinimax);
+	tournament.stratTitfortat = {
 		name: 'TIT FOR TAT',
 		active: 0,
 		currentScore: 0,
 		currentPos: 1,
 		pickMove() {
 			if (this.currentPos == 1) {
-				return state.vMovePrev;
+				return tournament.vMovePrev;
 			} else {
-				return state.hMovePrev;
+				return tournament.hMovePrev;
 			}
 		},
 	};
-	state.allStrats.push(state.stratTitfortat);
-	state.stratBeatlast = {
+	tournament.allStrats.push(tournament.stratTitfortat);
+	tournament.stratBeatlast = {
 		name: 'BEAT LAST',
 		active: 0,
 		currentScore: 0,
@@ -186,21 +186,23 @@ export function initStrategy() {
 			return w;
 		},
 	};
-	state.allStrats.push(state.stratBeatlast);
-	state.hStrat = state.strats[0];
-	state.vStrat = state.strats[0];
+	tournament.allStrats.push(tournament.stratBeatlast);
+	tournament.hStrat = tournament.strats[0];
+	tournament.vStrat = tournament.strats[0];
 	ui.btnRunTournament.disabled = true;
 }
 
 export function addStrategy(index: number) {
-	const strategy = state.allStrats[index];
+	const strategy = tournament.allStrats[index];
 	strategy.active = 1;
-	state.strats.push(strategy);
+	tournament.strats.push(strategy);
 	ui.stratPicker.add(new Option(strategy.name, String(index)));
 }
 export function unlockStrategy(index: number) {
 	addStrategy(index);
-	displayMessage(state.allStrats[index].name + ' added to strategy pool');
-	state.tourneyCost += 1000;
-	ui.newTourneyCost.textContent = String(state.tourneyCost.toLocaleString());
+	displayMessage(tournament.allStrats[index].name + ' added to strategy pool');
+	tournament.tourneyCost += 1000;
+	ui.newTourneyCost.textContent = String(
+		tournament.tourneyCost.toLocaleString(),
+	);
 }

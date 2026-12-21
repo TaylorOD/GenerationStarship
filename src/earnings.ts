@@ -1,48 +1,55 @@
-import { state } from './state.js';
+import { business } from './state.js';
 import { ui } from './ui.js';
 import { formatWithCommas } from './currency.js';
 
 export function calculateRev() {
-	state.incomeThen = state.incomeNow;
-	state.incomeNow = state.income;
-	state.incomeLastSecond =
-		Math.round((state.incomeNow - state.incomeThen) * 100) / 100;
+	business.incomeThen = business.incomeNow;
+	business.incomeNow = business.income;
+	business.incomeLastSecond =
+		Math.round((business.incomeNow - business.incomeThen) * 100) / 100;
 
-	state.incomeTracker.push(state.incomeLastSecond);
+	business.incomeTracker.push(business.incomeLastSecond);
 
-	if (state.incomeTracker.length > 10) {
-		state.incomeTracker.splice(0, 1);
+	if (business.incomeTracker.length > 10) {
+		business.incomeTracker.splice(0, 1);
 	}
 
-	state.sum = 0;
+	business.sum = 0;
 
-	for (let i = 0; i < state.incomeTracker.length; i++) {
-		state.sum = Math.round((state.sum + state.incomeTracker[i]) * 100) / 100;
+	for (let i = 0; i < business.incomeTracker.length; i++) {
+		business.sum =
+			Math.round((business.sum + business.incomeTracker[i]) * 100) / 100;
 	}
 
-	state.trueAvgRev = state.sum / state.incomeTracker.length;
+	business.trueAvgRev = business.sum / business.incomeTracker.length;
 
-	let chanceOfPurchase = state.demand / 100;
+	let chanceOfPurchase = business.demand / 100;
 	if (chanceOfPurchase > 1) {
 		chanceOfPurchase = 1;
 	}
-	if (state.unsoldClips < 1) {
+	if (business.unsoldClips < 1) {
 		chanceOfPurchase = 0;
 	}
 
-	state.avgSales = chanceOfPurchase * (0.7 * Math.pow(state.demand, 1.15)) * 10;
-	state.avgRev =
-		chanceOfPurchase * (0.7 * Math.pow(state.demand, 1.15)) * state.margin * 10;
+	business.avgSales =
+		chanceOfPurchase * (0.7 * Math.pow(business.demand, 1.15)) * 10;
+	business.avgRev =
+		chanceOfPurchase *
+		(0.7 * Math.pow(business.demand, 1.15)) *
+		business.margin *
+		10;
 
-	if (state.demand > state.unsoldClips) {
-		state.avgRev = state.trueAvgRev;
-		state.avgSales = state.avgRev / state.margin;
+	if (business.demand > business.unsoldClips) {
+		business.avgRev = business.trueAvgRev;
+		business.avgSales = business.avgRev / business.margin;
 	}
 
-	ui.avgSales.innerHTML = String(formatWithCommas(Math.round(state.avgSales)));
-	ui.avgRev.innerHTML = String(formatWithCommas(state.avgRev, 2));
+	ui.avgSales.innerHTML = String(
+		formatWithCommas(Math.round(business.avgSales)),
+	);
+	ui.avgRev.innerHTML = String(formatWithCommas(business.avgRev, 2));
 }
 
 export function initEarnings() {
-	state.revTimer = 0;
+	business.revTimer = 0;
 }
