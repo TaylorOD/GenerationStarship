@@ -137,6 +137,8 @@ for (const engine of [chromium, firefox, webkit]) {
 						assert.ok(
 							await page.evaluate(() => {
 								const panel = document.querySelector('#containerColumns');
+								window.scrollTo(0, document.body.scrollHeight);
+								if (window.scrollY !== 0) return false;
 								return (
 									panel.clientHeight >= 88 &&
 									panel.scrollWidth <= panel.clientWidth + 1
