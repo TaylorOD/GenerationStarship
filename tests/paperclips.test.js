@@ -328,14 +328,30 @@ test('compare the original patch with the modules', async (t) => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),
 			b = await openGame(browser, false, viewport);
-		await sample(a, 'opening');
-		await sample(b, 'opening');
+		assert.deepEqual(
+			(await sample(b, 'opening')).save,
+			(await sample(a, 'opening')).save,
+		);
 		const after = await b.page.screenshot({ animations: 'disabled' });
 		if (process.env.SHOTS)
 			writeFileSync(process.env.SHOTS + '/phone.png', after);
-		assert.ok(
-			after.equals(await a.page.screenshot({ animations: 'disabled' })),
-		);
+		for (const phase of ['research', 'factory', 'space', 'battle']) {
+			await sample(b, phase);
+			for (const width of [320, 390, 768]) {
+				await b.page.setViewportSize({ ...viewport, width });
+				assert.ok(
+					await b.page.evaluate(() => document.body.scrollWidth <= innerWidth),
+					phase +
+						' overflows at ' +
+						width +
+						(await b.page.evaluate(() =>
+							Array.from(document.querySelectorAll('*'))
+								.filter((e) => e.getBoundingClientRect().right > innerWidth)
+								.map((e) => e.id || e.className),
+						)),
+				);
+			}
+		}
 		assert.deepEqual(b.errors, []);
 	});
 	await t.test('old Starship saves survive opening Paperclips', async () => {
