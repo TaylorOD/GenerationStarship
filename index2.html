@@ -11,6 +11,7 @@
 		<link rel="stylesheet" href="styles/mobile.css" />
 	</head>
 	<body>
+		<span hidden id="resetText">Reset options</span>
 		<div id="page">
 			<div id="cover" style="display: none"></div>
 			<div id="hypnoDroneEventDiv" style="display: none">
@@ -24,7 +25,7 @@
 						id="readoutClock"
 						role="button"
 						tabindex="0"
-						aria-label="Reset options"
+						aria-labelledby="readoutClock resetText"
 						title="Reset options"
 						data-action="resetButtonClock"
 					></span>
@@ -48,7 +49,9 @@
 				</div>
 				<div class="toolTip" tabindex="0">
 					<span id="clipCountCrunched" class="toolTipText">0</span>
-					<h2>Paperclips: <span id="clips">0</span></h2>
+					<h2 role="heading" aria-level="1">
+						Paperclips: <span id="clips">0</span>
+					</h2>
 				</div>
 			</div>
 
@@ -63,7 +66,7 @@
 					><br />
 					<br />
 					<div id="creationDiv" style="display: none">
-						<b role="heading" aria-level="3">Manufacturing</b><br />
+						<b role="heading" aria-level="2">Manufacturing</b><br />
 						<hr />
 						<div id="factoryUpgradeDisplay" style="display: none">
 							<p class="clean">
@@ -117,7 +120,7 @@
 						</div>
 					</div>
 					<div id="wireProductionDiv" style="display: none">
-						<b role="heading" aria-level="3">Wire Production</b><br />
+						<b role="heading" aria-level="2">Wire Production</b><br />
 						<hr />
 						<div id="droneUpgradeDisplay">
 							<p class="clean">
@@ -251,7 +254,7 @@
 						</div>
 					</div>
 					<div id="spaceDiv" style="display: none">
-						<b role="heading" aria-level="3">Space Exploration</b><br />
+						<b role="heading" aria-level="2">Space Exploration</b><br />
 						<hr />
 						<span id="colonizedDisplay">0</span>% of universe explored<br />
 						<br />
@@ -293,7 +296,7 @@
 						</div>
 					</div>
 					<div id="businessDiv">
-						<b role="heading" aria-level="3">Business</b><br />
+						<b role="heading" aria-level="2">Business</b><br />
 						<hr />
 						Available Funds: $ <span id="funds">0.00</span><br />
 						<div id="revPerSecDiv" style="display: none">
@@ -324,7 +327,7 @@
 						<br />
 					</div>
 					<div id="manufacturingDiv">
-						<b role="heading" aria-level="3">Manufacturing</b><br />
+						<b role="heading" aria-level="2">Manufacturing</b><br />
 						<hr />
 						Clips per Second: <span id="clipmakerRate">0</span><br />
 						<br />
@@ -387,7 +390,7 @@
 				<!--Right Column-->
 				<div id="middleColumn">
 					<div id="compDiv" style="display: none">
-						<b role="heading" aria-level="3">Computational Resources</b><br />
+						<b role="heading" aria-level="2">Computational Resources</b><br />
 						<hr />
 						<div id="trustDiv">
 							Trust: <span id="trust">2</span><br />
@@ -429,7 +432,7 @@
 						</div>
 						<br />
 						<div class="swarmEngine" id="swarmEngine" style="display: none">
-							<b role="heading" aria-level="3">Swarm Computing</b><br />
+							<b role="heading" aria-level="2">Swarm Computing</b><br />
 							Drones: <span id="swarmSize">0</span><br />
 							<div id="swarmStatusDiv">
 								Status: <span id="swarmStatus">x </span>
@@ -461,6 +464,10 @@
 							</div>
 						</div>
 						<div id="swarmSliderDiv" style="display: none">
+							<span hidden id="sliderHelp"
+								>Move left for work and right for thinking. Use the arrow keys
+								for fine adjustments.</span
+							>
 							<div id="sliderLabelWork">Work</div>
 							<div id="swarmSlider">
 								<input
@@ -469,6 +476,7 @@
 									max="200"
 									value="0"
 									class="slider"
+									aria-describedby="sliderHelp"
 									id="slider"
 									aria-label="Swarm balance from work to thinking"
 								/>
@@ -476,7 +484,7 @@
 							<div id="sliderLabelThink">Think</div>
 						</div>
 						<div class="qEngine" id="qComputing" style="display: none">
-							<b role="heading" aria-level="3">Quantum Computing</b><br />
+							<b role="heading" aria-level="2">Quantum Computing</b><br />
 							<div class="qChip" id="qChip0"></div>
 							<div class="qChip" id="qChip1"></div>
 							<div class="qChip" id="qChip2"></div>
@@ -499,7 +507,7 @@
 						</div>
 					</div>
 					<div id="projectsDiv" style="display: none">
-						<b role="heading" aria-level="3">Projects</b><br />
+						<b role="heading" aria-level="2">Projects</b><br />
 						<hr />
 						<div id="projectListTop"></div>
 					</div>
@@ -507,7 +515,7 @@
 				<div id="rightColumn">
 					<div class="engine" id="investmentEngine" style="display: none">
 						<p class="engineText">
-							<b role="heading" aria-level="3">Investments</b>
+							<b role="heading" aria-level="2">Investments</b>
 							<select id="investStrat" aria-label="Investment risk">
 								<option value="low">Low Risk</option>
 								<option value="med">Med Risk</option>
@@ -602,7 +610,7 @@
 					</div>
 					<div class="engine2" id="strategyEngine" style="display: none">
 						<p class="engineText">
-							<b role="heading" aria-level="3">Strategic Modeling</b>
+							<b role="heading" aria-level="2">Strategic Modeling</b>
 							<select id="stratPicker" aria-label="Tournament strategy">
 								<option value="10">Pick a Strat</option>
 								<option value="0">RANDOM</option>
@@ -728,7 +736,7 @@
 							height="150"
 						></canvas>
 						<div id="battleInterfaceDiv">
-							<b role="heading" aria-level="3">Combat</b><br />
+							<b role="heading" aria-level="2">Combat</b><br />
 							<p class="clean2">
 								<span id="battleName">Drifter Attack 1</span>
 							</p>
@@ -751,7 +759,7 @@
 					</div>
 					<!--        POWER-->
 					<div id="powerDiv" style="display: none">
-						<b role="heading" aria-level="3">Power</b>
+						<b role="heading" aria-level="2">Power</b>
 						<hr />
 						Factory/Drone Performance: <span id="performance">0</span>%<br />
 						<br />
@@ -852,7 +860,7 @@
 					<!--        POWER-->
 					<div class="engine2" id="probeDesignDiv" style="display: none">
 						<p class="engineText">
-							<b role="heading" aria-level="3">Von Neumann Probe Design</b
+							<b role="heading" aria-level="2">Von Neumann Probe Design</b
 							><br />
 							Trust:
 							<span id="probeTrustUsedDisplay">0</span> /

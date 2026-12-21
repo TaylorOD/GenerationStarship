@@ -21,7 +21,9 @@ export function mountHistory() {
 	toggle.setAttribute('aria-controls', panel.id);
 	function show(open: boolean) {
 		toggle.setAttribute('aria-expanded', String(open));
-		toggle.ariaLabel = open ? 'Close message history' : 'Open message history';
+		toggle.ariaLabel = open
+			? 'Log, close message history'
+			: 'Log, open message history';
 		panel.hidden = !open;
 		if (open) {
 			panel.replaceChildren(

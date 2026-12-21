@@ -87,6 +87,19 @@ const actions: Record<string, () => void> = {
 };
 
 export function initActions() {
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		for (const tip of document.querySelectorAll(
+			'.toolTip,.toolTip2,.toolTip3',
+		)) {
+			if (tip.matches(':hover,:focus-within')) tip.classList.add('dismissed');
+		}
+	});
+	for (const tip of document.querySelectorAll('.toolTip,.toolTip2,.toolTip3')) {
+		for (const event of ['mouseenter', 'focusin'])
+			tip.addEventListener(event, () => tip.classList.remove('dismissed'));
+	}
+
 	const clock = document.getElementById('readoutClock')!;
 	clock.addEventListener('keydown', (event) => {
 		if (event.key !== 'Enter' && event.key !== ' ') return;
