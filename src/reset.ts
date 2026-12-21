@@ -4,6 +4,8 @@ import { run } from './state.js';
 import { resetPrestige } from './prestige.js';
 
 export function reset() {
+	for (const key of ['v1', 'backup', 'slot'])
+		host.storage.removeItem('paperclips:' + key + ':');
 	saves.removeItem('saveGame');
 	saves.removeItem('saveProjectsUses');
 	saves.removeItem('saveProjectsFlags');
@@ -13,7 +15,17 @@ export function reset() {
 }
 
 export function loadPrestige() {
-	const loadPrestige = JSON.parse(saves.getItem('savePrestige')!);
+	let loadPrestige;
+	try {
+		loadPrestige = JSON.parse(saves.getItem('savePrestige')!);
+	} catch {
+		return;
+	}
+	if (
+		!Number.isFinite(loadPrestige?.prestigeU) ||
+		!Number.isFinite(loadPrestige?.prestigeS)
+	)
+		return;
 	run.prestigeU = loadPrestige.prestigeU;
 	run.prestigeS = loadPrestige.prestigeS;
 }
