@@ -1,9 +1,9 @@
-import type { Output, Platform } from './ui.js';
-function output(value = ''): Output {
+import { type Output, type Platform, playerInputs } from './ui.js';
+function output(): Output {
 	return {
 		textContent: '',
 		disabled: false,
-		value,
+
 		style: {
 			display: '',
 			visibility: '',
@@ -15,13 +15,9 @@ function output(value = ''): Output {
 	};
 }
 export function headless(data = new Map<string, string>()): Platform {
-	const controls: Record<string, Output> = {
-		slider: output('0'),
-		investStrat: output('low'),
-		stratPicker: output('10'),
-	};
 	return {
-		outputs: new Proxy(controls, {
+		inputs: playerInputs(),
+		outputs: new Proxy({} as Record<string, Output>, {
 			get: (obj, key: string) => (obj[key] ??= output()),
 		}) as Platform['outputs'],
 		storage: {
@@ -36,6 +32,6 @@ export function headless(data = new Map<string, string>()): Platform {
 		restart() {},
 		loadMusic() {},
 		playMusic() {},
-		arena: () => ({ fillStyle: '', fillRect() {}, clear() {} }),
+		arena: () => () => {},
 	};
 }

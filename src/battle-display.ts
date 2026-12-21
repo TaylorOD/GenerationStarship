@@ -1,4 +1,4 @@
-import { host, ui } from './ui.js';
+import { host, ui, type Sprite } from './ui.js';
 import { cadence, every } from './scheduler.js';
 import { combat, research, fleet, industry } from './state.js';
 import { generateBattleName } from './battles.js';
@@ -9,17 +9,17 @@ function initRenderer() {
 	battleRestart();
 
 	// Both initial resets consume random numbers in the original patch.
-	const context = host.arena(combat.arenaWidth, combat.arenaHeight);
+	const publish = host.arena(combat.arenaWidth, combat.arenaHeight);
 
 	every(update, cadence.combat);
 
 	battleRestart();
 
 	function update() {
-		clearFrame();
 		updateGrid();
-		moveShips();
+		const frame = moveShips();
 		doCombat();
+		publish(frame);
 	}
 
 	function checkForBattleEnd() {
@@ -221,6 +221,7 @@ function initRenderer() {
 	}
 
 	function moveShips() {
+		const frame: Sprite[] = [];
 		let ship;
 		const centroid = findCentroid();
 
@@ -228,48 +229,20 @@ function initRenderer() {
 			ship = combat.ships[i];
 			if (!ship.alive) {
 				if (ship.framesDead < 10) {
-					//draw explosion
-					context.fillStyle = combat.explosionColor;
-					if (ship.framesDead < 1) {
-						context.fillRect(ship.x - 3, ship.y - 3, 7, 7); //big square for one frame
-					} else if (ship.framesDead < 2) {
-						context.fillRect(ship.x - 1, ship.y - 1, 3, 3); //little square for 1 frame
-					}
-					//4 little pixel squares moving out from the point of explosion
-					context.fillRect(
-						ship.x + ship.framesDead,
-						ship.y + ship.framesDead,
-						1,
-						1,
-					);
-					context.fillRect(
-						ship.x - ship.framesDead,
-						ship.y + ship.framesDead,
-						1,
-						1,
-					);
-					context.fillRect(
-						ship.x + ship.framesDead,
-						ship.y - ship.framesDead,
-						1,
-						1,
-					);
-					context.fillRect(
-						ship.x - ship.framesDead,
-						ship.y - ship.framesDead,
-						1,
-						1,
-					);
-					ship.framesDead++;
+					frame.push({
+						x: ship.x,
+						y: ship.y,
+						color: combat.explosionColor,
+						explosion: ship.framesDead++,
+					});
 				}
 			} else {
 				moveSingleShip(ship, centroid);
-				context.fillStyle = ship.color;
-				context.fillRect(ship.x - 1, ship.y - 1, 2, 2);
+				frame.push({ x: ship.x, y: ship.y, color: ship.color });
 			}
 		}
+		return frame;
 	}
-
 	function findCentroid() {
 		//find the statistical center of all the ships
 
@@ -370,10 +343,6 @@ function initRenderer() {
 			ship.y = 0;
 			ship.velocityY = combat.maxShipSpeed;
 		}
-	}
-
-	function clearFrame() {
-		context.clear();
 	}
 }
 

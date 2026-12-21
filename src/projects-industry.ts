@@ -25,6 +25,7 @@ export function initProjectsIndustry() {
 
 			removeProject(research.project20);
 			tournament.strategyEngineFlag = 1;
+			tournament.showingResults = false;
 			ui.tournamentResultsTable.style.display = 'none';
 		},
 	});

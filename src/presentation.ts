@@ -2,8 +2,17 @@
 // must still see the newest requested value, including visibility changes.
 type Paint = () => void;
 let frame: Set<Paint> | undefined;
+export function present(paint: Paint) {
+	if (frame) frame.add(paint);
+	else paint();
+}
+let sampleInputs: () => void = () => {};
+export function beforeCalculation(sample: () => void) {
+	sampleInputs = sample;
+}
 export function calculate(task: () => void) {
 	if (frame) return task();
+	sampleInputs();
 	const pending = new Set<Paint>();
 	frame = pending;
 	try {
@@ -14,21 +23,16 @@ export function calculate(task: () => void) {
 	}
 }
 export function property<T>(read: () => T, write: (value: T) => void) {
-	let requested: T;
-	let pending = false;
+	let value = read();
 	function paint() {
-		pending = false;
-		if (read() !== requested) write(requested);
+		if (read() !== value) write(value);
 	}
 	return {
-		get: () => (pending ? requested : read()),
-		set(value: T) {
-			if (pending && requested === value) return;
-			requested = value;
-			if (frame) {
-				pending = true;
-				frame.add(paint);
-			} else paint();
+		get: () => value,
+		set(next: T) {
+			if (next === value) return;
+			value = next;
+			present(paint);
 		},
 	};
 }

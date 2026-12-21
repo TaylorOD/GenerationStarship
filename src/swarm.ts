@@ -1,4 +1,4 @@
-import { ui } from './ui.js';
+import { host, ui } from './ui.js';
 import {
 	industry,
 	tournament,
@@ -19,7 +19,7 @@ export function updateSwarm() {
 	}
 
 	if (industry.swarmFlag == 1) {
-		industry.swarmSliderPosition = ui.slider.value;
+		industry.swarmSliderPosition = host.inputs.swarmBalance;
 	}
 
 	if (tournament.yomi < industry.synchCost) {

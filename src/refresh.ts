@@ -101,6 +101,7 @@ export function refresh() {
 	ui.probeTrustCostDisplay.textContent = String(
 		formatWithCommas(fleet.probeTrustCost),
 	);
+	tournament.showingResults = false;
 	ui.tournamentResultsTable.style.display = 'none';
 	ui.farmCost.textContent = String(formatLargeNumber(industry.farmCost));
 	ui.batteryCost.textContent = String(formatLargeNumber(industry.batteryCost));

@@ -23,6 +23,7 @@ export interface TournamentState {
 	roundMoveCount: number;
 	results: Strategy[];
 	resultsFlag: number;
+	showingResults: boolean;
 	resultsTimer: number;
 	roundNum: number;
 	rounds: number;

@@ -117,7 +117,7 @@ function manageBusiness() {
 	)
 		makeMegaClipper();
 	if (done(21)) {
-		host.outputs.investStrat.value = 'hi';
+		host.inputs.investmentRisk = 'hi';
 		if (
 			market.investLevel < 7 &&
 			tournament.yomi > market.investUpgradeCost + 3000
@@ -164,7 +164,7 @@ function boost() {
 }
 function manageIndustry() {
 	if (industry.swarmFlag)
-		host.outputs.slider.value = computer.memory < 320 ? '125' : '0';
+		host.inputs.swarmBalance = computer.memory < 320 ? '125' : '0';
 	if (industry.swarmGifts > 0) {
 		if (computer.memory < 320) addMem();
 		else if (computer.processors < 500) addProc();
@@ -381,8 +381,7 @@ for (let step = 0; step < 200000 && !restart; step++) {
 			computer.operations >= tournament.tournamentCost &&
 			tournament.yomi < 600000
 		) {
-			host.outputs.stratPicker.value =
-				tournament.strategies.length > 7 ? '7' : '0';
+			host.inputs.strategy = tournament.strategies.length > 7 ? '7' : '0';
 			newTourney();
 			runTourney();
 		}

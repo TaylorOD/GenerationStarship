@@ -71,6 +71,7 @@ export function initStrategy() {
 	tournament.strategies = [];
 	tournament.resultsTimer = 0;
 	tournament.results = [];
+	tournament.showingResults = false;
 	tournament.resultsFlag = 0;
 	tournament.payoffGrid = {
 		valueAA: 0,
