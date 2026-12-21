@@ -1,4 +1,7 @@
 @charset "UTF-8";
+:root:not([data-theme='mobile']) #topDiv .rate {
+	display: none;
+}
 :root[data-theme='mobile'] {
 	--ink: #f5f9fa;
 	--surface: #10191e;
@@ -92,6 +95,42 @@
 	& .console > span:first-child,
 	& #cursor {
 		color: var(--accent);
+	}
+	& #topDiv {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 0.6rem;
+		flex-wrap: wrap;
+		max-height: 18dvh;
+		overflow: auto;
+	}
+	& #prestigeDiv {
+		width: 100%;
+	}
+	& #topDiv .rate {
+		color: var(--accent);
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+	& #topDiv .toolTip {
+		min-width: 0;
+		max-width: 100%;
+	}
+	& #topDiv .toolTip:focus .toolTipText,
+	& #topDiv .toolTip:hover .toolTipText {
+		position: static;
+		display: block;
+		width: auto;
+		margin: 0;
+		text-align: left;
+		padding: 0;
+		background: transparent;
+		color: var(--accent);
+		transition: none;
+	}
+	& #topDiv .toolTip:not(:focus):not(:hover) .toolTipText {
+		display: none;
 	}
 	& #topDiv {
 		padding: 0.6rem 1rem;
