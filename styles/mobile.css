@@ -297,6 +297,79 @@
 		outline: 3px solid var(--accent);
 		outline-offset: 2px;
 	}
+	& #investmentEngine,
+	& #strategyEngine,
+	& #tournamentManagement {
+		display: flow-root;
+	}
+	&
+		:is(
+			#investmentDiv1,
+			#investmentDiv2,
+			#tourneyButton,
+			#autoTourneyControl,
+			#autoTourneyStatusDiv
+		) {
+		float: none;
+		width: auto;
+		margin: 0.45rem 0;
+		line-height: 1.5;
+	}
+	& #investmentDiv1 {
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+	& #investmentDiv1 > br {
+		display: none;
+	}
+	&
+		:is(
+			#investStrat,
+			#stratPicker,
+			#btnRunTournament,
+			#btnNewTournament,
+			#btnImproveInvestments
+		) {
+		display: block;
+		width: 100%;
+		font-size: 1rem;
+	}
+	& :is(#strategyEngine, #investmentEngine) table {
+		width: 100%;
+		table-layout: fixed;
+		font-size: 0.87rem;
+		border-collapse: collapse;
+	}
+	& :is(#strategyEngine, #investmentEngine) :is(th, td) {
+		font-size: inherit;
+		overflow-wrap: anywhere;
+		padding: 0.25rem 0.1rem;
+		text-align: center;
+	}
+	& #tournamentStuff {
+		height: auto;
+		min-height: 6rem;
+		display: flow-root;
+	}
+	& #tournamentTable table {
+		width: 73%;
+	}
+	& :is(#horizStrat, #vertStrat) {
+		font-size: 0.86rem;
+	}
+	& [id^='payoffCell'][style*='lightgrey' i] {
+		color: #10191e;
+	}
+	& :is(#investmentEngine, #strategyEngine, #tournamentManagement) p {
+		font-size: 1rem;
+	}
+	& #tournamentManagement {
+		clear: both;
+	}
+	& #portValue {
+		color: var(--accent);
+	}
 	& .frame {
 		background: var(--surface);
 		color: var(--accent);
