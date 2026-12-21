@@ -57,6 +57,77 @@
 		letter-spacing: 0.09em;
 		text-transform: uppercase;
 	}
+	& #consoleDiv:has(#storyToggle):before {
+		display: none;
+	}
+	& #consoleDiv:has(#storyToggle) {
+		overflow: hidden;
+		padding: 0 1rem;
+	}
+	& .storyLines {
+		overflow: auto;
+		height: calc(100% - 44px);
+		padding-bottom: 0.25rem;
+		outline-offset: -3px;
+	}
+	& #storyToggle {
+		position: sticky;
+		top: 0;
+		background: #060d11;
+		border: none;
+		color: var(--accent);
+		min-height: 44px;
+		padding: 0 0.2rem;
+		min-width: 44px;
+		text-align: left;
+		font: bolder 0.88rem monospace;
+		letter-spacing: 0.03em;
+		outline-offset: -3px;
+	}
+	& #storyToggle:before {
+		content: '>_ LOG +';
+	}
+	& #storyToggle[aria-expanded='true']:before {
+		content: '>_ LOG X';
+	}
+	& #consoleDiv:has(#storyToggle):after {
+		content: attr(data-phase);
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		color: var(--accent);
+		font: bold 0.8rem/44px monospace;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+	& #storyHistory {
+		flex: 1;
+		overflow: auto;
+		padding: 0 1.1rem;
+		margin: 0;
+		list-style: none;
+		font: 1rem/1.5 monospace;
+		overflow-wrap: anywhere;
+		outline-offset: -3px;
+	}
+	& #storyHistory li {
+		border-bottom: 1px solid var(--edge);
+		padding: 0.75em 0;
+	}
+	& #storyHistory li:first-child {
+		color: var(--accent);
+	}
+	&
+		#page:has(#storyHistory:not([hidden]))
+		> :is(#containerColumns, .mobileNav, #btnMakePaperclip, #topDiv) {
+		display: none;
+	}
+	@media (max-width: 360px) {
+		& #consoleDiv:has(#storyToggle):after {
+			display: none;
+		}
+	}
 	& #readoutClock {
 		position: absolute;
 		right: 0;
