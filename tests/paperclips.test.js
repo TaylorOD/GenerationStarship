@@ -428,6 +428,55 @@ test('compare the original patch with the modules', async (t) => {
 		);
 		assert.deepEqual(errors, []);
 	});
+	await t.test('mobile values share their button center', async () => {
+		const game = await openGame(browser, false, { width: 390, height: 844 });
+		const { page } = game;
+		await page.evaluate(() =>
+			localStorage.setItem('paperclips:theme', 'mobile'),
+		);
+		await page.reload();
+		await sample(game, 'opening');
+		await sample(game, 'research');
+		for (const percent of [100, 125, 150]) {
+			await page.evaluate((size) => {
+				document.documentElement.style.fontSize = size + '%';
+			}, percent);
+			for (const [tab, pairs] of [
+				[
+					'leftColumn',
+					[
+						['btnBuyWire', 'wire'],
+						['btnMakeClipper', 'clipmakerLevel2'],
+						['btnExpandMarketing', 'marketingLvl'],
+					],
+				],
+				[
+					'compDiv',
+					[
+						['btnAddProc', 'processors'],
+						['btnAddMem', 'memory'],
+					],
+				],
+			]) {
+				await page.locator('[aria-controls=' + tab + ']').click();
+				for (const [btn, id] of pairs) {
+					const diff = await page.evaluate(
+						([a, b]) => {
+							const rect = (id) =>
+								document.getElementById(id).getBoundingClientRect();
+							const x = rect(a),
+								y = rect(b);
+							if (!x.width || !y.width) throw Error('Missing ' + b);
+							return Math.abs((x.top + x.bottom - y.top - y.bottom) / 2);
+						},
+						[btn, id],
+					);
+					assert.ok(diff <= 2, id + ' at ' + percent + '% off by ' + diff);
+				}
+			}
+		}
+		await page.close();
+	});
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),
