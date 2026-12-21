@@ -5,6 +5,21 @@ import { tournament, market, business, run } from './state.js';
 import { displayMessage } from './messages.js';
 import { formatWithCommas } from './currency.js';
 
+// These numeric values are part of the original save format.
+const riskLevels = { low: 7, med: 5, hi: 1 } as const;
+export function applyInvestmentRisk() {
+	const choice = host.inputs.investmentRisk;
+	market.riskiness =
+		choice === 'hi' || choice === 'med' ? riskLevels[choice] : riskLevels.low;
+}
+export function restoreInvestmentRisk(saved: unknown) {
+	const choice =
+		Object.entries(riskLevels).find(([, value]) => value === saved)?.[0] ??
+		'low';
+	host.inputs.investmentRisk = choice;
+	host.setInvestmentRisk?.(choice);
+	applyInvestmentRisk();
+}
 export function investUpgrade() {
 	tournament.yomi = tournament.yomi - market.investUpgradeCost;
 	market.investLevel++;
@@ -233,13 +248,7 @@ export function initInvestments() {
 
 	// Stock List Display Routine
 	every(function () {
-		if (host.inputs.investmentRisk == 'low') {
-			market.riskiness = 7;
-		} else if (host.inputs.investmentRisk == 'med') {
-			market.riskiness = 5;
-		} else {
-			market.riskiness = 1;
-		}
+		applyInvestmentRisk();
 
 		market.stockValueTotal = 0;
 

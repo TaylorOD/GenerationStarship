@@ -12,10 +12,16 @@ const elements = Object.fromEntries(
 		return [id, element];
 	}),
 ) as Record<(typeof outputIds)[number], HTMLElement>;
+const investmentRisk = elements.investStrat as HTMLSelectElement;
 const picker = elements.stratPicker as HTMLSelectElement;
 
 export const browser: Platform = {
 	inputs: playerInputs(),
+	setInvestmentRisk(value) {
+		present(() => {
+			investmentRisk.value = value;
+		});
+	},
 	outputs: Object.fromEntries(
 		Object.entries(elements).map(([key, element]) => [
 			key,
@@ -68,9 +74,7 @@ const preference = matchMedia('(prefers-reduced-motion: reduce)');
 function sample() {
 	browser.inputs.swarmBalance = (elements.slider as HTMLInputElement).value;
 	browser.inputs.strategy = picker.value;
-	browser.inputs.investmentRisk = (
-		elements.investStrat as HTMLSelectElement
-	).value;
+	browser.inputs.investmentRisk = investmentRisk.value;
 	steady =
 		document.documentElement.dataset.theme === 'mobile' || preference.matches;
 }
