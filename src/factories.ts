@@ -110,15 +110,15 @@ export function makeWireDrone(amount: number) {
 }
 
 export function updateDronePrices() {
-	business.x = 1000;
+	business.lastBatchSize = 1000;
 	for (const count of [10, 100, 1000] as const) {
-		industry[`p${count}h`] = batchPrice(
+		industry[`harvesterCostFor${count}`] = batchPrice(
 			industry.harvesterLevel,
 			count,
 			2.25,
 			1e6,
 		);
-		industry[`p${count}w`] = batchPrice(
+		industry[`wireDroneCostFor${count}`] = batchPrice(
 			industry.wireDroneLevel,
 			count,
 			2.25,
@@ -134,19 +134,19 @@ export function updateDroneButtons() {
 		ui.btnMakeHarvester.disabled = false;
 	}
 
-	if (business.unusedClips < industry.p10h) {
+	if (business.unusedClips < industry.harvesterCostFor10) {
 		ui.btnHarvesterx10.disabled = true;
 	} else {
 		ui.btnHarvesterx10.disabled = false;
 	}
 
-	if (business.unusedClips < industry.p100h) {
+	if (business.unusedClips < industry.harvesterCostFor100) {
 		ui.btnHarvesterx100.disabled = true;
 	} else {
 		ui.btnHarvesterx100.disabled = false;
 	}
 
-	if (business.unusedClips < industry.p1000h) {
+	if (business.unusedClips < industry.harvesterCostFor1000) {
 		ui.btnHarvesterx1000.disabled = true;
 	} else {
 		ui.btnHarvesterx1000.disabled = false;
@@ -158,19 +158,19 @@ export function updateDroneButtons() {
 		ui.btnMakeWireDrone.disabled = false;
 	}
 
-	if (business.unusedClips < industry.p10w) {
+	if (business.unusedClips < industry.wireDroneCostFor10) {
 		ui.btnWireDronex10.disabled = true;
 	} else {
 		ui.btnWireDronex10.disabled = false;
 	}
 
-	if (business.unusedClips < industry.p100w) {
+	if (business.unusedClips < industry.wireDroneCostFor100) {
 		ui.btnWireDronex100.disabled = true;
 	} else {
 		ui.btnWireDronex100.disabled = false;
 	}
 
-	if (business.unusedClips < industry.p1000w) {
+	if (business.unusedClips < industry.wireDroneCostFor1000) {
 		ui.btnWireDronex1000.disabled = true;
 	} else {
 		ui.btnWireDronex1000.disabled = false;
@@ -222,10 +222,10 @@ export function factoryReboot() {
 }
 
 export function initFactories() {
-	industry.p10h = 0;
-	industry.p100h = 0;
-	industry.p1000h = 0;
-	industry.p10w = 0;
-	industry.p100w = 0;
-	industry.p1000w = 0;
+	industry.harvesterCostFor10 = 0;
+	industry.harvesterCostFor100 = 0;
+	industry.harvesterCostFor1000 = 0;
+	industry.wireDroneCostFor10 = 0;
+	industry.wireDroneCostFor100 = 0;
+	industry.wireDroneCostFor1000 = 0;
 }

@@ -52,5 +52,5 @@ export function calculateRev() {
 }
 
 export function initEarnings() {
-	business.revTimer = 0;
+	business.revenueTimer = 0;
 }

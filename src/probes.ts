@@ -8,7 +8,6 @@ import {
 	research,
 } from './state.js';
 
-import { checkForBattles } from './battles.js';
 import { displayMessage } from './messages.js';
 import { formatWithCommas } from './currency.js';
 import { formatLargeNumber } from './numbers.js';
@@ -53,7 +52,8 @@ export function adjustProbe(
 	const key = `probe${attribute}` as const;
 	if (delta > 0 ? fleet.probeUsedTrust >= fleet.probeTrust : fleet[key] <= 0)
 		return;
-	if (attribute === 'Speed') fleet.attackSpeed += delta * fleet.attackSpeedMod;
+	if (attribute === 'Speed')
+		fleet.attackSpeed += delta * fleet.attackSpeedModifier;
 	fleet[key] += delta;
 	ui[`${key}Display`].textContent = String(fleet[key]);
 }
@@ -77,7 +77,8 @@ export function makeProbe() {
 }
 
 export function spawnProbes() {
-	let nextGen = fleet.probeCount * fleet.probeRepBaseRate * fleet.probeRep;
+	let nextGen =
+		fleet.probeCount * fleet.probeReplicationBaseRate * fleet.probeRep;
 
 	// Cap Probe Growth
 	if (fleet.probeCount >= 999999999999999999999999999999999999999999999999) {
@@ -119,7 +120,7 @@ export function exploreUniverse() {
 	);
 	let xRate =
 		Math.floor(fleet.probeCount) *
-		fleet.probeXBaseRate *
+		fleet.probeExplorationBaseRate *
 		fleet.probeSpeed *
 		fleet.probeNav;
 	if (xRate > industry.totalMatter - industry.foundMatter) {
@@ -139,22 +140,22 @@ export function exploreUniverse() {
 
 export function encounterHazards() {
 	const boost = Math.pow(fleet.probeHaz, 1.6);
-	let amount = fleet.probeCount * (fleet.probeHazBaseRate / (3 * boost + 1));
+	let amount = fleet.probeCount * (fleet.probeHazardBaseRate / (3 * boost + 1));
 	if (research.project129.flag == 1) {
 		amount = 0.5 * amount;
 	}
 	if (amount < 1) {
-		fleet.partialProbeHaz = fleet.partialProbeHaz + amount;
-		if (fleet.partialProbeHaz >= 1) {
+		fleet.fractionalHazardLoss = fleet.fractionalHazardLoss + amount;
+		if (fleet.fractionalHazardLoss >= 1) {
 			amount = 1;
-			fleet.partialProbeHaz = 0;
+			fleet.fractionalHazardLoss = 0;
 			fleet.probeCount = fleet.probeCount - amount;
 			if (fleet.probeCount < 0) {
 				fleet.probeCount = 0;
 			}
-			fleet.probesLostHaz = fleet.probesLostHaz + amount;
+			fleet.probesLostToHazards = fleet.probesLostToHazards + amount;
 			ui.probesLostHazardsDisplay.textContent = String(
-				formatLargeNumber(fleet.probesLostHaz),
+				formatLargeNumber(fleet.probesLostToHazards),
 			);
 			ui.probesTotalDisplay.textContent = String(
 				formatLargeNumber(fleet.probeCount),
@@ -168,9 +169,9 @@ export function encounterHazards() {
 		if (fleet.probeCount < 0) {
 			fleet.probeCount = 0;
 		}
-		fleet.probesLostHaz = fleet.probesLostHaz + amount;
+		fleet.probesLostToHazards = fleet.probesLostToHazards + amount;
 		ui.probesLostHazardsDisplay.textContent = String(
-			formatLargeNumber(fleet.probesLostHaz),
+			formatLargeNumber(fleet.probesLostToHazards),
 		);
 		ui.probesTotalDisplay.textContent = String(
 			formatLargeNumber(fleet.probeCount),
@@ -179,7 +180,7 @@ export function encounterHazards() {
 }
 
 export function spawnFactories() {
-	let amount = fleet.probeCount * fleet.probeFacBaseRate * fleet.probeFac;
+	let amount = fleet.probeCount * fleet.probeFactoryBaseRate * fleet.probeFac;
 
 	//FACTORIES COST 100M CLIPS EACH
 	if (amount * 100000000 > business.unusedClips) {
@@ -197,7 +198,8 @@ export function spawnFactories() {
 }
 
 export function spawnHarvesters() {
-	let amount = fleet.probeCount * fleet.probeHarvBaseRate * fleet.probeHarv;
+	let amount =
+		fleet.probeCount * fleet.probeHarvesterBaseRate * fleet.probeHarv;
 
 	//DRONES COST 2M CLIPS EACH
 	if (amount * 2000000 > business.unusedClips) {
@@ -254,28 +256,24 @@ export function drift() {
 	ui.drifterCount.textContent = String(formatLargeNumber(fleet.drifterCount));
 }
 
-export function war() {
-	checkForBattles();
-}
-
 export function initProbes() {
 	// PROBES
 	fleet.probeSpeed = 0;
 	fleet.probeNav = 0;
-	fleet.probeXBaseRate = 1750000000000000000;
+	fleet.probeExplorationBaseRate = 1750000000000000000;
 	fleet.probeRep = 0;
-	fleet.probeRepBaseRate = 0.00005;
+	fleet.probeReplicationBaseRate = 0.00005;
 	fleet.partialProbeSpawn = 0;
 	fleet.probeHaz = 0;
-	fleet.probeHazBaseRate = 0.01;
-	fleet.partialProbeHaz = 0;
-	fleet.probesLostHaz = 0;
+	fleet.probeHazardBaseRate = 0.01;
+	fleet.fractionalHazardLoss = 0;
+	fleet.probesLostToHazards = 0;
 	fleet.probesLostDrift = 0;
 	fleet.probesLostCombat = 0;
 	fleet.probeFac = 0;
-	fleet.probeFacBaseRate = 0.000001;
+	fleet.probeFactoryBaseRate = 0.000001;
 	fleet.probeHarv = 0;
-	fleet.probeHarvBaseRate = 0.000002;
+	fleet.probeHarvesterBaseRate = 0.000002;
 	fleet.probeWire = 0;
 	fleet.probeWireBaseRate = 0.000002;
 	fleet.probeDescendents = 0;

@@ -51,10 +51,13 @@ export function addMem() {
 
 export function calculateOperations() {
 	if (computer.tempOps > 0) {
-		computer.opFadeTimer++;
+		computer.operationsFadeTimer++;
 	}
 
-	if (computer.opFadeTimer > computer.opFadeDelay && computer.tempOps > 0) {
+	if (
+		computer.operationsFadeTimer > computer.operationsFadeDelay &&
+		computer.tempOps > 0
+	) {
 		computer.operationsFade = computer.operationsFade + Math.pow(3, 3.5) / 1000;
 	}
 

@@ -76,7 +76,7 @@ export function initProjectsSpace() {
 
 	research.project127 = registerProject('project127', {
 		trigger() {
-			return business.tothFlag == 1;
+			return business.unusedClipsUnlocked == 1;
 		},
 		effect() {
 			displayMessage('Power grid online.');
@@ -100,7 +100,7 @@ export function initProjectsSpace() {
 
 	research.project129 = registerProject('project129', {
 		trigger() {
-			return fleet.probesLostHaz >= 100;
+			return fleet.probesLostToHazards >= 100;
 		},
 		effect() {
 			displayMessage(

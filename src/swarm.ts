@@ -19,7 +19,7 @@ export function updateSwarm() {
 	}
 
 	if (industry.swarmFlag == 1) {
-		industry.sliderPos = ui.slider.value;
+		industry.swarmSliderPosition = ui.slider.value;
 	}
 
 	if (tournament.yomi < industry.synchCost) {
@@ -46,11 +46,11 @@ export function updateSwarm() {
 	if (industry.boredomLevel >= 30000) {
 		industry.boredomFlag = 1;
 		industry.boredomLevel = 0;
-		if (industry.boredomMsg == 0) {
+		if (industry.boredomMessage == 0) {
 			displayMessage(
 				'No matter to harvest. Inactivity has caused the Swarm to become bored',
 			);
-			industry.boredomMsg = 1;
+			industry.boredomMessage = 1;
 		}
 	}
 
@@ -61,11 +61,12 @@ export function updateSwarm() {
 	if (droneRatio < 1.5 && industry.disorganizationCounter > 1) {
 		industry.disorganizationCounter = industry.disorganizationCounter - 0.01;
 	} else if (droneRatio > 1.5) {
-		let x = droneRatio / 10000;
-		if (x > 0.01) {
-			x = 0.01;
+		let disorganizationIncrease = droneRatio / 10000;
+		if (disorganizationIncrease > 0.01) {
+			disorganizationIncrease = 0.01;
 		}
-		industry.disorganizationCounter = industry.disorganizationCounter + x;
+		industry.disorganizationCounter =
+			industry.disorganizationCounter + disorganizationIncrease;
 	}
 
 	if (industry.disorganizationCounter >= 100) {
@@ -87,7 +88,7 @@ export function updateSwarm() {
 
 	if (industry.giftCountdown <= 0) {
 		industry.nextGift = Math.round(
-			(Math.log10(droneCount) * Number(industry.sliderPos)) / 100,
+			(Math.log10(droneCount) * Number(industry.swarmSliderPosition)) / 100,
 		);
 		if (industry.nextGift <= 0) {
 			industry.nextGift = 1;
@@ -143,7 +144,7 @@ export function updateSwarm() {
 
 		//      THE NEW WAY
 		industry.giftBitGenerationRate =
-			Math.log(droneCount) * (Number(industry.sliderPos) / 100);
+			Math.log(droneCount) * (Number(industry.swarmSliderPosition) / 100);
 		industry.giftBits = industry.giftBits + industry.giftBitGenerationRate;
 		industry.giftCountdown =
 			(industry.giftPeriod - industry.giftBits) /
@@ -207,7 +208,7 @@ export function entertainSwarm() {
 	industry.entertainCost = industry.entertainCost + 10000;
 	industry.boredomFlag = 0;
 	industry.boredomLevel = 0;
-	industry.boredomMsg = 0;
+	industry.boredomMessage = 0;
 }
 
 export function initSwarm() {
