@@ -3,10 +3,11 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"test": "node --test tests/*.test.js",
-		"lint": "eslint src tests",
-		"format": "prettier --write src tests eslint.config.js package.json",
-		"check": "npm run lint && prettier --check src tests eslint.config.js package.json && npm test"
+		"test": "npm run build && node --test tests/*.test.js",
+		"lint": "eslint src tests scripts",
+		"format": "prettier --write src tests scripts eslint.config.js package.json tsconfig.json",
+		"check": "npm run lint && prettier --check src tests scripts eslint.config.js package.json tsconfig.json && npm test",
+		"build": "tsc && node scripts/site.js"
 	},
 	"prettier": {
 		"useTabs": true,
@@ -17,6 +18,8 @@
 		"eslint": "^10.17.0",
 		"globals": "^17.15.0",
 		"playwright": "^1.66.1",
-		"prettier": "^3.10.3"
+		"prettier": "^3.10.3",
+		"typescript": "~5.9.3",
+		"typescript-eslint": "^8.76.0"
 	}
 }

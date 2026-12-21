@@ -23,7 +23,7 @@ async function openGame(browser, legacy, viewport) {
 					? execFileSync('git', ['show', revision + ':' + file], {
 							maxBuffer: 8e6,
 						})
-					: readFileSync(file),
+					: readFileSync('dist/' + file),
 			);
 		const type = {
 			html: 'text/html',
