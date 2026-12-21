@@ -6,3 +6,6 @@ initActions();
 
 import { mountMobile } from './mobile.js';
 mountMobile();
+
+import { mountHistory } from './history.js';
+mountHistory();

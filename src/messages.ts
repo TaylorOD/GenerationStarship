@@ -1,4 +1,4 @@
-import { ui, type Output } from './ui.js';
+import { host, ui, type Output } from './ui.js';
 import { cadence, every } from './scheduler.js';
 import { run } from './state.js';
 
@@ -47,6 +47,7 @@ export function hypnoDroneEvent() {
 
 //  MESSAGES
 export function displayMessage(msg: string) {
+	host.message?.(msg);
 	ui.readout8.textContent = String(ui.readout7.textContent);
 	ui.readout7.textContent = String(ui.readout6.textContent);
 	ui.readout6.textContent = String(ui.readout5.textContent);

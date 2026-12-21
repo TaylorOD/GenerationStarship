@@ -1,3 +1,4 @@
+import { recordMessage } from './history.js';
 import { outputIds } from './output-ids.js';
 import { bindOutput } from './render.js';
 import type { Platform } from './ui.js';
@@ -18,6 +19,7 @@ export const browser: Platform = {
 		]),
 	) as Platform['outputs'],
 	storage: localStorage,
+	message: recordMessage,
 	showProject(project) {
 		const button = document.createElement('button');
 		button.id = project.id;

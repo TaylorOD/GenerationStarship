@@ -17,6 +17,7 @@ export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 export interface Platform {
 	outputs: Record<OutputId, Output>;
 	storage: Store;
+	message?: (text: string) => void;
 	showProject: (project: Project) => Output;
 	resetStrategies: () => void;
 	addStrategy: (name: string, index: number) => void;
