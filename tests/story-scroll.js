@@ -30,8 +30,11 @@ export async function checkStoryScroll(page) {
 		for (let i = 1; i <= 550; i++) displayMessage('Message ' + i);
 	});
 	const oldest = lines.locator('.storyArchive > div').first();
-	assert.equal(await oldest.textContent(), 'Message 51');
-	let first = 51;
+	const welcome = 'Welcome to Universal Paperclips';
+	assert.equal(await oldest.textContent(), welcome);
+	const messages = (await lines.locator('.storyArchive > div').count()) + 3;
+	assert.ok(messages >= 551);
+	let incoming = 0;
 	const offset = (locator) => locator.evaluate((el) => el.scrollTop);
 	for (const [width, height] of [
 		[390, 844],
@@ -59,19 +62,17 @@ export async function checkStoryScroll(page) {
 			'preserve position ' + width,
 		);
 
-		first++;
-		assert.equal(await oldest.textContent(), 'Message ' + first);
+		incoming++;
+		assert.equal(await oldest.textContent(), welcome);
 		await lines.tap();
 		assert.ok(await log.isVisible());
 		await swipe(page, log, false);
 		assert.ok((await offset(log)) > 15, 'swipe in history ' + width);
 
 		await log.evaluate((el) => (el.scrollTop = el.scrollHeight));
-		assert.equal(await log.locator('li').count(), 500);
-		assert.equal(
-			await log.locator('li').last().textContent(),
-			'Message ' + first,
-		);
+		assert.equal(await log.getByText('Message 1', { exact: true }).count(), 1);
+		assert.equal(await log.locator('li').count(), messages + incoming);
+		assert.equal(await log.locator('li').last().textContent(), welcome);
 		assert.equal(
 			await page
 				.locator('#consoleDiv')

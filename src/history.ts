@@ -1,6 +1,5 @@
 import { soundtrack } from './soundtrack.js';
 import { announce } from './announcements.js';
-const historyLimit = 500;
 const lines = document.createElement('div');
 let following = true;
 const archive = document.createElement('div');
@@ -11,15 +10,6 @@ const toggle = document.createElement('button');
 export function recordMessage(text: string) {
 	announce(text);
 	history.push(text);
-	if (history.length > historyLimit) {
-		history.shift();
-		const oldest = archive.firstElementChild;
-		if (oldest) {
-			// Keep the same message under the reader's finger as the oldest one expires.
-			if (!following) lines.scrollTop -= oldest.getBoundingClientRect().height;
-			oldest.remove();
-		}
-	}
 	// The original readouts already show the last three messages.
 	if (archive.isConnected) appendOlderMessages();
 }
