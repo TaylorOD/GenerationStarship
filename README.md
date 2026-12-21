@@ -6,34 +6,17 @@ I started with [RandomDude4's unofficial patch](https://github.com/RandomDude4/U
 
 This picks up at [7ee595fd](https://github.com/TaylorOD/UniversalPaperclips/commit/7ee595fdf0be4787d0037f3611620fd1f12432e2), my last cleanup before Generation Starship.
 
-## Run it
+## Play
 
-Players can just open the link above. To run it locally, use `npm ci`, `npm run build` and `npx http-server dist -a 127.0.0.1 -p 8080`. Open [the title screen](http://127.0.0.1:8080/). Rebuild after editing TypeScript. GitHub Actions publishes the same static HTML, CSS and JavaScript from dist.
+Pick a theme and click the box of paperclips. Classic keeps the dark look of the unofficial patch. Paper and High contrast are optional. The clock opens reset options. You can also tab to it and press Enter.
 
-The game saves in your browser every five seconds. Stick with the same browser, host and port to keep using that save. If a slot contains a Generation Starship save, Paperclips uses separate keys for that slot and leaves the old save alone.
+The game saves in your browser every five seconds. Use the same browser profile and site address to keep your progress. A local copy has its own saves. If a slot contains a Generation Starship save, Paperclips uses separate keys and leaves that save alone.
 
-## Where things live
+## Work on the game
 
-| File | What it does |
-| --- | --- |
-| [src/main.ts](src/main.ts) | Starts each part of the game in order |
-| [src/loop.ts](src/loop.ts) | Runs the main game every 10 ms and sales and saves every 100 ms |
-| [src/defaults.ts](src/defaults.ts) | Sets up the starting values in shared state |
-| [src/actions.ts](src/actions.ts) | Connects the buttons in index2.html to game functions |
-| [src/controls.ts](src/controls.ts) | Shows and enables controls as you progress |
-| [src/projects.ts](src/projects.ts) | Registers projects and handles the project list |
-| [src/storage.ts](src/storage.ts) | Reads and writes the original save format |
-| [tests/paperclips.test.js](tests/paperclips.test.js) | Runs both versions side by side in a browser |
+Use Node 24 and a full clone. Run `npm ci`, `npm run build` and `npx http-server dist -a 127.0.0.1 -p 8080`. Open [the local title screen](http://127.0.0.1:8080/). Rebuild after editing the source.
 
-For example, start with [wire.ts](src/wire.ts) for wire prices or [probes.ts](src/probes.ts) for exploration. Project definitions start in [projects-early.ts](src/projects-early.ts). The order of the five project files in main.ts matters because saves store project flags and uses by position.
-
-## Check changes
-
-Use Node 22.13 or newer and a clone that includes the history back to `7ee595fd`. Run `npm ci` and then `npm run check`. Windows uses Chrome by default. On other systems run `npx playwright install chromium` first. Set `CHROME_CHANNEL=chrome` to use installed Chrome instead.
-
-GitHub Actions runs the same checks on each pull request and push to main. Run `npm run format` to apply the shared formatting rules.
-
-The tests run the old code from Git and the current files with the same clock and random numbers. They compare saves, project order, unlocks, buttons, text and screenshots. Later stages use preset game states so the tests can cover battles and the credits in a few seconds.
+[How the game works](docs/architecture.md) covers the game loop, project order and saves. [The contributor guide](CONTRIBUTING.md) covers tests, full playthroughs and publishing.
 
 ## Original patch notes
 
