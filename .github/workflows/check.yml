@@ -23,7 +23,12 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check
-      - run: node scripts/browsers.js
+      - run: node scripts/browsers.js --record
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: tests/screenshots/linux
+          retention-days: 1
       - run: node --expose-gc scripts/benchmark.js
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'

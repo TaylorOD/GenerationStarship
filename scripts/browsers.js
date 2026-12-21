@@ -1,3 +1,9 @@
+import {
+	captureStages,
+	compare,
+	verifyScreenshots,
+	changedPixels,
+} from './visual.js';
 import { testClock } from '../tests/test-clock.js';
 import { chromium, firefox, webkit } from 'playwright';
 import assert from 'node:assert/strict';
@@ -49,6 +55,7 @@ for (const engine of [chromium, firefox, webkit]) {
 				});
 			await page.mouse.move(0, 0);
 			const before = await screenshot();
+			await compare(page, engine.name() + '-' + theme + '-opening', before);
 			await page.setViewportSize({ width: 844, height: 390 });
 			await page.setViewportSize({ width: 390, height: 844 });
 			await page.evaluate(() => document.body.getBoundingClientRect().width);
@@ -60,39 +67,20 @@ for (const engine of [chromium, firefox, webkit]) {
 					: undefined,
 			});
 			// Rounded button corners can rasterize a few pixels differently on rotation.
-			const changed = await page.evaluate(
-				async (images) => {
-					const canvas = document.createElement('canvas');
-					canvas.width = innerWidth;
-					canvas.height = innerHeight;
-					const ctx = canvas.getContext('2d');
-					const [first, last] = await Promise.all(
-						images.map(async (data) => {
-							const image = new Image();
-							image.src = 'data:image/png;base64,' + data;
-							await image.decode();
-							ctx.drawImage(image, 0, 0);
-							return ctx.getImageData(0, 0, innerWidth, innerHeight).data;
-						}),
-					);
-					let diff = 0;
-					for (let i = 0; i < first.length; i += 4)
-						if (
-							first[i] !== last[i] ||
-							first[i + 1] !== last[i + 1] ||
-							first[i + 2] !== last[i + 2]
-						)
-							diff++;
-					return diff;
-				},
-				[before, after].map((img) => img.toString('base64')),
-			);
+			const changed = await changedPixels(page, before, after);
 			assert.ok(
 				changed <= 100,
 				label + ' changed ' + changed + ' pixels after rotation',
 			);
 			for (let i = 0; i < 5; i++) await make.tap();
-			await page.evaluate(() => window.advance(4600));
+			const elapsed = await page.evaluate(() => {
+				const start = performance.now();
+				window.advance(4600);
+				document.body.getBoundingClientRect();
+				return performance.now() - start;
+			});
+			console.log(label, '460 ticks and layout', Math.round(elapsed), 'ms');
+			assert.ok(elapsed < 2500, label + ' exceeded the 2500 ms budget');
 			const save = await page.evaluate(() => JSON.parse(localStorage.saveGame));
 			assert.equal(save.clips, 5);
 			expected ??= save;
@@ -152,6 +140,8 @@ for (const engine of [chromium, firefox, webkit]) {
 				await page.keyboard.press('Escape');
 				assert.equal(await page.locator('#storyHistory').isVisible(), false);
 			}
+			await page.reload();
+			await captureStages(page, theme, engine.name());
 			assert.deepEqual(errors, []);
 			console.log(label, 'passed');
 			await page.close();
@@ -160,3 +150,5 @@ for (const engine of [chromium, firefox, webkit]) {
 		await browser.close();
 	}
 }
+
+verifyScreenshots();
