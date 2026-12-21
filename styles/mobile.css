@@ -754,3 +754,195 @@
 :root:not([data-theme='mobile']) .mobileNav {
 	display: none;
 }
+
+:root:not([data-theme='mobile']) .mobileSize {
+	display: none;
+}
+:root[data-theme='mobile'] {
+	&[data-size='125'] {
+		font-size: 125%;
+	}
+	&[data-size='150'] {
+		font-size: 150%;
+	}
+	&[data-size='200'] {
+		font-size: 200%;
+	}
+	& .frame {
+		font-size: 1rem;
+	}
+	& .frame img {
+		max-height: 52dvh;
+	}
+	& .frame label {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		justify-content: center;
+		max-width: 96vw;
+	}
+	& .frame select {
+		margin-inline: 0.25rem;
+		max-width: 96vw;
+	}
+	& #topDiv .toolTip:not(:focus) #clipCountCrunched {
+		display: block;
+		position: static;
+		visibility: visible;
+		opacity: 1;
+		transition: none;
+		margin: 0;
+		padding: 0;
+		background: none;
+		color: var(--ink);
+		font-weight: bold;
+		text-align: left;
+		width: auto;
+	}
+	& #topDiv .toolTip:not(:focus) #clipCountCrunched:after {
+		content: ' clips';
+	}
+	& #topDiv .toolTip:not(:focus) h2 {
+		position: absolute;
+		clip-path: inset(50%);
+		height: 1px;
+		width: 1px;
+		overflow: hidden;
+	}
+	& #topDiv .toolTip:focus #clipCountCrunched {
+		display: none;
+	}
+	&:not([data-size='100']) {
+		& #consoleDiv:has(#storyToggle):after {
+			display: none;
+		}
+		& #readoutClock {
+			font-size: min(0.92rem, 4.6vw);
+			margin-right: 4px !important;
+		}
+		& #storyToggle {
+			font-size: min(0.9rem, 5vw);
+		}
+		& #containerColumns {
+			padding-inline: 8px;
+		}
+		& #containerColumns > div > div {
+			padding: 10px;
+		}
+		& .mobileNav {
+			overflow: auto;
+			justify-content: start;
+			scrollbar-width: thin;
+		}
+		& .mobileNav button {
+			min-width: max-content;
+			padding: 4px 0.5rem;
+		}
+		& #containerColumns button {
+			width: auto;
+			white-space: normal;
+			overflow-wrap: anywhere;
+			max-width: 100%;
+			min-width: 44px;
+		}
+		& #probeDesignDiv .toolTip2 {
+			display: block;
+			width: 100%;
+		}
+		& #swarmSlider {
+			display: block;
+			width: 96%;
+		}
+		& #page > #btnMakePaperclip {
+			padding: 6px;
+			font-size: 1rem;
+			min-height: 44px;
+			margin-block: 4px;
+		}
+		& #topDiv {
+			padding-block: 3px;
+			max-height: 16dvh;
+		}
+		& .storyLines {
+			max-width: 100%;
+		}
+		& #topDiv .rate {
+			overflow-wrap: anywhere;
+			max-width: 100%;
+		}
+		& .qEngine {
+			height: auto;
+			display: flow-root;
+		}
+		& #processorDisplay,
+		& #memoryDisplay {
+			height: auto;
+		}
+	}
+	@media (max-height: 540px) {
+		&:not([data-size='100']) .mobileNav button {
+			min-width: 0;
+			font-size: 1rem;
+			overflow-wrap: anywhere;
+		}
+		&:not([data-size='100']) .mobileNav {
+			max-height: 21dvh;
+		}
+	}
+}
+
+:root[data-theme='mobile']:is(
+		[data-size='125'],
+		[data-size='150'],
+		[data-size='200']
+	) {
+	& #businessDiv #btnRaisePrice {
+		margin-right: max(1px, calc(100% - 9rem));
+	}
+	& #topDiv {
+		gap: 0 0.4rem;
+	}
+	& #topDiv .toolTip {
+		overflow-wrap: anywhere;
+	}
+	& .mobileNav button {
+		padding: 3px 1px;
+		min-width: 0;
+	}
+	@media (max-width: 540px) and (min-height: 500px) {
+		&:is([data-size='150'], [data-size='200']) .mobileNav {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+		}
+		& .mobileNav svg {
+			display: none;
+		}
+		& .mobileNav button {
+			min-height: 44px;
+		}
+	}
+	& #topDiv .toolTip:focus h2 {
+		font-size: 1rem;
+	}
+	& .engineText6,
+	& .engineText7,
+	& .engineText10 {
+		overflow-wrap: anywhere;
+	}
+	& #qCompDisplay {
+		display: block;
+	}
+}
+:root[data-theme='mobile'] #topDiv.ending .toolTip:not(:focus) h2 {
+	clip-path: none;
+	position: static;
+	overflow: visible;
+	width: auto;
+	height: auto;
+}
+:root[data-theme='mobile']
+	#topDiv.ending
+	.toolTip:not(:focus)
+	#clipCountCrunched {
+	display: none;
+}
