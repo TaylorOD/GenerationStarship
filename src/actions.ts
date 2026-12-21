@@ -87,6 +87,13 @@ const actions: Record<string, () => void> = {
 };
 
 export function initActions() {
+	const clock = document.getElementById('readoutClock')!;
+	clock.addEventListener('keydown', (event) => {
+		if (event.key !== 'Enter' && event.key !== ' ') return;
+		event.preventDefault();
+		if (!event.repeat) clock.click();
+	});
+
 	document
 		.getElementById('tournamentStuff')!
 		.addEventListener('mouseover', revealGrid);
