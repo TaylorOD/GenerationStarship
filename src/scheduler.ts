@@ -1,3 +1,4 @@
+import { calculate } from './presentation.js';
 // Use the original browser cadences. A throttled tab must not replay missed turns.
 export const cadence = {
 	combat: 16,
@@ -76,7 +77,7 @@ function schedule(task: Task, delay: number, repeat: boolean) {
 	const cancel = clock.schedule(
 		() => {
 			if (!repeat) running.delete(stop);
-			task();
+			calculate(task);
 		},
 		delay,
 		repeat,
