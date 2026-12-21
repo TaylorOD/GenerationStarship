@@ -1,5 +1,5 @@
 import { host } from './ui.js';
-// Generation Starship used these same keys with a shorter project list.
+// Saves with a different project count can share the same storage keys.
 // Pick a namespace for each slot before the first write and keep it through resets.
 const prefix = 'paperclips:';
 function namespace(slot: string) {
