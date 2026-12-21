@@ -530,7 +530,7 @@ test('compare the original patch with the modules', async (t) => {
 		}
 		assert.deepEqual(b.errors, []);
 	});
-	await t.test('old Starship saves survive opening Paperclips', async () => {
+	await t.test('saves with a different project count stay intact', async () => {
 		const { page, errors } = await openGame(browser, false);
 		const old = {
 			saveGame: JSON.stringify({ clips: 800 }),
