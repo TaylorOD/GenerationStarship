@@ -1021,3 +1021,74 @@
 		}
 	}
 }
+
+.payoffToggle {
+	display: none;
+}
+:root[data-theme='mobile'] {
+	& .payoffToggle:not([hidden]) {
+		display: inline-block;
+	}
+	& #storyHistory ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	& #storyHistory label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 48px;
+		margin-right: 1rem;
+	}
+	& #storyHistory input {
+		width: 24px;
+		height: 24px;
+		accent-color: var(--accent);
+	}
+	& #storyHistory label:has(:focus-visible) {
+		outline: 2px solid var(--accent);
+	}
+	& .skipNav {
+		position: fixed;
+		left: 0;
+		top: 0;
+		transform: translateY(-150%);
+		z-index: 100;
+		background: var(--accent);
+		color: #10191e;
+		padding: 1rem;
+		font: inherit;
+	}
+	& .skipNav:focus {
+		transform: none;
+	}
+	& #containerColumns:focus-visible,
+	& #consoleDiv:focus-visible,
+	& #readoutClock:focus-visible,
+	& .mobileNav button:focus-visible {
+		outline-offset: -4px;
+	}
+	& #readoutClock {
+		min-height: 44px;
+	}
+	& [id^='payoffCell'][style*='lightgrey' i] {
+		outline: 2px solid currentColor;
+		outline-offset: -3px;
+	}
+	&.steady #battleCanvasDiv canvas {
+		display: none;
+	}
+	&.steady #cursor {
+		animation: none;
+	}
+	&.steady #qCompDisplay {
+		opacity: 1 !important;
+	}
+	&.steady #hypnoDroneText {
+		white-space: normal;
+	}
+	& #storyHistory {
+		min-height: 0;
+	}
+}

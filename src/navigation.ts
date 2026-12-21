@@ -7,6 +7,10 @@ const pages = [
 ] as const;
 export function navigation() {
 	const area = document.getElementById('containerColumns')!;
+	const skip = control('Skip to navigation', () =>
+		bar.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus(),
+	);
+	skip.className = 'skipNav';
 	const bar = document.createElement('nav');
 	bar.className = 'mobileNav';
 	bar.ariaLabel = 'Game sections';
@@ -15,6 +19,8 @@ export function navigation() {
 		const previous = area.dataset.view;
 		if (previous) scroll.set(previous, area.scrollTop);
 		area.dataset.view = id;
+		if (document.documentElement.dataset.theme === 'mobile')
+			area.ariaLabel = pages.find(([, target]) => target === id)?.[0] ?? '';
 		for (const button of bar.querySelectorAll('button'))
 			button.setAttribute(
 				'aria-pressed',
@@ -42,7 +48,11 @@ export function navigation() {
 	}
 	const observer = new MutationObserver(update);
 	for (const [label, id, path] of pages) {
-		const button = control(label, () => select(id));
+		const button = control(label, () => {
+			select(id);
+
+			area.focus({ preventScroll: true });
+		});
 		button.prepend(icon(path));
 		button.setAttribute('aria-controls', id);
 
@@ -52,8 +62,14 @@ export function navigation() {
 			observer.observe(node, { attributes: true, attributeFilter: ['style'] });
 	}
 	function syncBar() {
-		if (document.documentElement.dataset.theme === 'mobile') area.after(bar);
-		else bar.remove();
+		if (document.documentElement.dataset.theme === 'mobile') {
+			area.before(skip);
+			area.after(bar);
+		} else {
+			skip.remove();
+			bar.remove();
+			area.removeAttribute('aria-label');
+		}
 	}
 	new MutationObserver(syncBar).observe(document.documentElement, {
 		attributes: true,

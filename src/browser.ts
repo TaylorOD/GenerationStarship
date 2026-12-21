@@ -1,4 +1,5 @@
 import { projectCard } from './components.js';
+import { soundtrack as music } from './soundtrack.js';
 import { recordMessage } from './history.js';
 import { outputIds } from './output-ids.js';
 import { bindOutput } from './render.js';
@@ -11,7 +12,7 @@ const elements = Object.fromEntries(
 	}),
 ) as Record<(typeof outputIds)[number], HTMLElement>;
 const picker = elements.stratPicker as HTMLSelectElement;
-const music = new Audio();
+
 export const browser: Platform = {
 	outputs: Object.fromEntries(
 		Object.entries(elements).map(([key, element]) => [
