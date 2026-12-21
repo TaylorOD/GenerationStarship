@@ -20,9 +20,20 @@ async function openGame(browser, legacy, viewport) {
 			cache.set(
 				key,
 				legacy
-					? execFileSync('git', ['show', revision + ':' + file], {
-							maxBuffer: 8e6,
-						})
+					? execFileSync(
+							'git',
+							[
+								'show',
+								(legacy === 'upstream'
+									? 'edd9ee13364c41e2e12ed4e793073c79013a4122'
+									: revision) +
+									':' +
+									file,
+							],
+							{
+								maxBuffer: 8e6,
+							},
+						)
 					: readFileSync('dist/' + file),
 			);
 		const type = {
@@ -208,8 +219,9 @@ test('compare the original patch with the modules', async (t) => {
 	});
 	t.after(() => browser.close());
 	const original = await openGame(browser, true);
+	const upstream = await openGame(browser, 'upstream');
 	const current = await openGame(browser, false);
-	for (const game of [original, current]) {
+	for (const game of [original, current, upstream]) {
 		assert.deepEqual(
 			await game.page.evaluate(() => window.intervals()),
 			[16, 100, 1000, 2500, 100, 10, 100],
@@ -234,13 +246,30 @@ test('compare the original patch with the modules', async (t) => {
 					localStorage.clear();
 					Object.assign(localStorage, data);
 				}, oldSave);
-				await Promise.all([current.page.reload(), original.page.reload()]);
+				await Promise.all([
+					current.page.reload(),
+					original.page.reload(),
+					upstream.page.reload(),
+				]);
 			}
 			const expected = await sample(original, phase);
+			const patch = await sample(upstream, phase);
+			assert.deepEqual(patch.ids, expected.ids);
+			assert.deepEqual(patch.projects, expected.projects);
+			for (const [key, value] of Object.entries(patch.save)) {
+				const record = JSON.parse(value);
+				// RandomDude4 stored both spellings. The extra field was never used for purchases.
+				if (key === 'saveGame') {
+					assert.equal(record.clippperCost, 5);
+					delete record.clippperCost;
+				}
+				assert.deepEqual(record, JSON.parse(expected.save[key]));
+			}
 			const actual = await sample(current, phase);
 			assert.equal(actual.ids.length, 96);
 			assert.deepEqual(actual, expected);
-			for (const game of [original, current]) assert.deepEqual(game.errors, []);
+			for (const game of [original, current, upstream])
+				assert.deepEqual(game.errors, []);
 			if (phase === 'opening' || phase === 'research') {
 				const before = await original.page.screenshot({
 						animations: 'disabled',
