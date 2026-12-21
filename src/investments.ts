@@ -1,3 +1,4 @@
+import { cadence, every } from './scheduler.js';
 import { tournament, market, business, run } from './state.js';
 import { ui } from './ui.js';
 import { displayMessage } from './messages.js';
@@ -230,7 +231,7 @@ export function initInvestments() {
 	market.stockReportCounter = 0;
 
 	// Stock List Display Routine
-	window.setInterval(function () {
+	every(function () {
 		if (ui.investStrat.value == 'low') {
 			market.riskiness = 7;
 		} else if (ui.investStrat.value == 'med') {
@@ -282,13 +283,13 @@ export function initInvestments() {
 			market.stockTotalElements[i].innerHTML = '&nbsp';
 			market.stockProfitElements[i].innerHTML = '&nbsp';
 		}
-	}, 100);
-	window.setInterval(function () {
+	}, cadence.quotes);
+	every(function () {
 		if (run.humanFlag == 1) {
 			stockShop();
 		}
-	}, 1000);
-	window.setInterval(function () {
+	}, cadence.orders);
+	every(function () {
 		market.sellDelay = market.sellDelay + 1;
 
 		if (
@@ -304,5 +305,5 @@ export function initInvestments() {
 		if (market.portfolioSize > 0 && run.humanFlag == 1) {
 			updateStocks();
 		}
-	}, 2500);
+	}, cadence.market);
 }

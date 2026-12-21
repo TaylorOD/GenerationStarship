@@ -1,10 +1,11 @@
+import { cadence, every } from './scheduler.js';
 import { run } from './state.js';
 import { ui } from './ui.js';
 
 export function longBlink(element: HTMLElement) {
-	const handle = setInterval(function () {
+	const handle = every(function () {
 		longToggleVisibility(element);
-	}, 32);
+	}, cadence.hypnosis);
 
 	function longToggleVisibility(element: HTMLElement) {
 		run.longBlinkCounter++;
@@ -26,7 +27,7 @@ export function longBlink(element: HTMLElement) {
 		}
 
 		if (run.longBlinkCounter >= 120) {
-			clearInterval(handle);
+			handle();
 			run.longBlinkCounter = 0;
 			element.style.display = 'none';
 		} else {
@@ -58,15 +59,15 @@ export function displayMessage(msg: string) {
 
 // BLINK
 export function blink(element: HTMLElement) {
-	const handle = setInterval(function () {
+	const handle = every(function () {
 		toggleVisibility(element);
-	}, 30);
+	}, cadence.blink);
 
 	function toggleVisibility(element: HTMLElement) {
 		run.blinkCounter = run.blinkCounter + 1;
 
 		if (run.blinkCounter >= 12) {
-			clearInterval(handle);
+			handle();
 			run.blinkCounter = 0;
 			element.style.visibility = 'visible';
 		} else {

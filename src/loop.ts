@@ -1,3 +1,4 @@
+import { cadence, every } from './scheduler.js';
 import { saves } from './save-keys.js';
 import {
 	run,
@@ -57,8 +58,8 @@ export function initLoop() {
 
 	run.autosaveTicks = 0;
 	run.salesTicks = 0;
-	window.setInterval(tick, 10);
-	window.setInterval(slowTick, 100);
+	every(tick, cadence.production);
+	every(slowTick, cadence.sales);
 }
 
 function tick() {
