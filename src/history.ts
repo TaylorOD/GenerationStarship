@@ -1,14 +1,24 @@
+import { soundtrack } from './soundtrack.js';
 import { announce } from './announcements.js';
+const lines = document.createElement('div');
+let following = true;
+const archive = document.createElement('div');
 const history: string[] = ['Welcome to Universal Paperclips'];
 const panel = document.createElement('section');
 const entries = document.createElement('ol');
-import { soundtrack } from './soundtrack.js';
 const toggle = document.createElement('button');
 export function recordMessage(text: string) {
 	announce(text);
 	history.push(text);
-	if (history.length > 500) history.shift();
-	// Keep the list still while someone reads. Reopening shows new messages.
+	// The original readouts already show the last three messages.
+	if (archive.isConnected) appendOlderMessages();
+}
+function appendOlderMessages() {
+	while (archive.childElementCount < history.length - 3) {
+		const message = document.createElement('div');
+		message.textContent = history[archive.childElementCount];
+		archive.append(message);
+	}
 }
 export function mountHistory() {
 	const board = document.getElementById('consoleDiv')!;
@@ -47,17 +57,16 @@ export function mountHistory() {
 			? 'Log, close message history'
 			: 'Log, open message history';
 		panel.hidden = !open;
+		if (!open) entries.replaceChildren();
 		if (open) {
-			entries.replaceChildren(
-				...history
-					.slice()
-					.reverse()
-					.map((text) => {
-						const item = document.createElement('li');
-						item.textContent = text;
-						return item;
-					}),
-			);
+			// Keep the expanded Log still while someone reads.
+			const snapshot = document.createDocumentFragment();
+			for (let index = history.length - 1; index >= 0; index--) {
+				const item = document.createElement('li');
+				item.textContent = history[index];
+				snapshot.append(item);
+			}
+			entries.replaceChildren(snapshot);
 			panel.scrollTop = 0;
 			panel.focus();
 		}
@@ -69,7 +78,7 @@ export function mountHistory() {
 			toggle.focus();
 		}
 	});
-	const lines = document.createElement('div');
+
 	lines.className = 'storyLines';
 	lines.tabIndex = 0;
 	lines.setAttribute('role', 'region');
@@ -97,15 +106,26 @@ export function mountHistory() {
 	const latest = board.querySelector('.console')!;
 	const clock = document.getElementById('readoutClock')!;
 	const anchor = clock.nextSibling;
-	const follow = () => {
-		// On a short screen, start at the first word of a long new message.
-		if (lines.isConnected)
-			lines.scrollTop = Math.min(
-				previousMessages.getBoundingClientRect().height,
-				lines.scrollHeight - lines.clientHeight,
-			);
-	};
-	new MutationObserver(follow).observe(latest, {
+	archive.className = 'storyArchive';
+	const recent = document.createElement('div');
+	recent.className = 'storyRecent';
+
+	let liveStart = 0;
+	lines.addEventListener('scroll', () => {
+		following = lines.scrollTop >= liveStart - 1;
+	});
+	function follow() {
+		if (!lines.isConnected) return;
+		// Leave the reader in place until they scroll back to the live messages.
+		const previousHeight = previousMessages.getBoundingClientRect().height;
+		const archiveHeight = archive.getBoundingClientRect().height;
+		liveStart = Math.min(
+			archiveHeight + previousHeight,
+			lines.scrollHeight - lines.clientHeight,
+		);
+		if (following) lines.scrollTop = liveStart;
+	}
+	new MutationObserver(follow).observe(lines, {
 		childList: true,
 		subtree: true,
 	});
@@ -115,7 +135,10 @@ export function mountHistory() {
 		if (document.documentElement.dataset.theme === 'mobile') {
 			board.prepend(toggle);
 			board.append(clock, lines);
-			lines.append(previousMessages, latest);
+			recent.append(previousMessages, latest);
+			lines.append(archive, recent);
+			appendOlderMessages();
+			following = true;
 			follow();
 			board.after(panel);
 		} else {
@@ -123,6 +146,7 @@ export function mountHistory() {
 				previousMessages.insertBefore(clock, anchor);
 				board.append(previousMessages, latest);
 				lines.remove();
+				archive.replaceChildren();
 			}
 			toggle.remove();
 			panel.remove();
