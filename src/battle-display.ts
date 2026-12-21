@@ -1,3 +1,4 @@
+import { cadence, every } from './scheduler.js';
 import { combat, research, fleet, industry } from './state.js';
 import { generateBattleName } from './battles.js';
 import { formatCompactNumber } from './numbers.js';
@@ -14,7 +15,7 @@ function initRenderer() {
 	canvas.width = combat.arenaWidth;
 	canvas.height = combat.arenaHeight;
 
-	setInterval(update, 16);
+	every(update, cadence.combat);
 
 	battleRestart();
 

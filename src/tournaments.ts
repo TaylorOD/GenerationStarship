@@ -1,3 +1,4 @@
+import { cadence, every, later } from './scheduler.js';
 import { tournament, computer, run, research } from './state.js';
 import { ui } from './ui.js';
 import { displayMessage } from './messages.js';
@@ -441,9 +442,9 @@ export function round(roundNum: number) {
 	function roundLoop() {
 		if (tournament.roundMoveCount < 10) {
 			runRound();
-			setTimeout(function () {
+			later(function () {
 				clearGrid();
-			}, 50);
+			}, cadence.round);
 		} else {
 			tournament.currentRound++;
 			runTourney();
@@ -456,9 +457,9 @@ export function round(roundNum: number) {
 		ui.payoffCellBA.style.backgroundColor = 'transparent';
 		ui.payoffCellBB.style.backgroundColor = 'transparent';
 
-		setTimeout(function () {
+		later(function () {
 			roundLoop();
-		}, 50);
+		}, cadence.round);
 	}
 
 	function runRound() {
@@ -474,7 +475,7 @@ export function round(roundNum: number) {
 }
 
 export function initTournaments() {
-	window.setInterval(function () {
+	every(function () {
 		tournament.pick = ui.stratPicker.value;
-	}, 100);
+	}, cadence.strategy);
 }
