@@ -135,6 +135,7 @@ test('accessible names and contrast across the mobile game', async (t) => {
 				Object.assign(business, { funds: 100, clipmakerLevel: 1 });
 				Object.assign(computer, {
 					compFlag: 1,
+					quantumUnlocked: 1,
 					memory: 50,
 					operations: 1000,
 					standardOps: 1000,
@@ -186,6 +187,13 @@ test('accessible names and contrast across the mobile game', async (t) => {
 		for (const label of ['Home', 'Lab', 'Projects', 'Systems']) {
 			const button = page.getByRole('button', { name: label, exact: true });
 			await button.click({ timeout: 5000 });
+			if (phase === 'research' && label === 'Lab') {
+				const title = await page.locator('#qComputing b').boundingBox();
+				const chip = await page.locator('#qChip9').boundingBox();
+				const compute = await page.locator('#btnQcompute').boundingBox();
+				assert.equal(compute.x, title.x);
+				assert.ok(compute.y >= chip.y + chip.height);
+			}
 			if (phase === 'industry' && label === 'Home') {
 				for (const id of ['btnHarvesterx1000', 'btnWireDronex1000']) {
 					const button = page.locator('#' + id);
