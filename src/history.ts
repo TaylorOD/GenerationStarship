@@ -1,7 +1,9 @@
+import { announce } from './announcements.js';
 const history: string[] = ['Welcome to Universal Paperclips'];
 const panel = document.createElement('ol');
 const toggle = document.createElement('button');
 export function recordMessage(text: string) {
+	announce(text);
 	history.push(text);
 	if (history.length > 500) history.shift();
 	if (panel.isConnected && !panel.hidden) {
