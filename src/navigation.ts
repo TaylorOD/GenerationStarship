@@ -1,3 +1,4 @@
+import { control, icon } from './components.js';
 const pages = [
 	['Home', 'leftColumn', 'M3 11 12 3l9 8v10h-6v-7H9v7H3z'],
 	['Lab', 'compDiv', 'M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10'],
@@ -41,16 +42,10 @@ export function navigation() {
 	}
 	const observer = new MutationObserver(update);
 	for (const [label, id, path] of pages) {
-		const button = document.createElement('button');
-		const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-		icon.setAttribute('viewBox', '0 0 24 24');
-		icon.setAttribute('aria-hidden', 'true');
-		const shape = document.createElementNS(icon.namespaceURI, 'path');
-		shape.setAttribute('d', path);
-		icon.append(shape);
-		button.append(icon, label);
+		const button = control(label, () => select(id));
+		button.prepend(icon(path));
 		button.setAttribute('aria-controls', id);
-		button.onclick = () => select(id);
+
 		bar.append(button);
 		const section = document.getElementById(id)!;
 		for (const node of id === 'rightColumn' ? section.children : [section])

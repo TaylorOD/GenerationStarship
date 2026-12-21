@@ -1,3 +1,4 @@
+import { projectCard } from './components.js';
 import { recordMessage } from './history.js';
 import { outputIds } from './output-ids.js';
 import { bindOutput } from './render.js';
@@ -21,19 +22,7 @@ export const browser: Platform = {
 	storage: localStorage,
 	message: recordMessage,
 	showProject(project) {
-		const button = document.createElement('button');
-		button.id = project.id;
-		button.className = 'projectButton';
-		button.addEventListener('click', () => project.effect());
-		const title = document.createElement('span');
-		title.style.fontWeight = 'bold';
-		title.textContent = project.title;
-		button.append(
-			title,
-			project.priceTag,
-			document.createElement('div'),
-			project.description,
-		);
+		const button = projectCard(project);
 		elements.projectListTop.append(button);
 		return bindOutput(button);
 	},
