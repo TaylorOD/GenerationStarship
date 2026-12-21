@@ -9,3 +9,6 @@ mountMobile();
 
 import { mountHistory } from './history.js';
 mountHistory();
+
+import { connectAnnouncements } from './announcements.js';
+connectAnnouncements();

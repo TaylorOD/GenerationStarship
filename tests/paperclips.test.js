@@ -189,7 +189,10 @@ async function sample({ page, legacy }, phase) {
 					),
 				),
 				ids: s.projects.map((p) => p.id),
-				text: document.body.innerText,
+				// Compare the visible game. The announcement region is outside the page.
+				text: legacy
+					? document.body.innerText
+					: document.getElementById('page').innerText,
 				projects: s.projects.map((p) => [
 					p.title,
 					p.priceTag,
@@ -346,6 +349,26 @@ test('compare the original patch with the modules', async (t) => {
 				);
 			}
 			assert.deepEqual(errors, []);
+		},
+	);
+	await t.test(
+		'announcements group complete messages without clock chatter',
+		async () => {
+			const { page } = await openGame(browser, false);
+			await page.evaluate(async () => {
+				const { displayMessage } = await import('./src/messages.js');
+				displayMessage('First event');
+				displayMessage('Second event');
+			});
+			assert.equal(
+				await page.getByRole('status').innerText(),
+				'First event • Second event',
+			);
+			await page.evaluate(() => window.advance(100));
+			assert.equal(
+				await page.getByRole('status').innerText(),
+				'First event • Second event',
+			);
 		},
 	);
 	await t.test('keyboard access', async () => {
