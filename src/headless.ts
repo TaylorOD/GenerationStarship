@@ -1,7 +1,6 @@
 import type { Output, Platform } from './ui.js';
 function output(value = ''): Output {
 	return {
-		innerHTML: '',
 		textContent: '',
 		disabled: false,
 		value,

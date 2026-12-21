@@ -87,8 +87,8 @@ export function pickStrats(roundNum: number) {
 	tournament.strategies[tournament.horizontalStrategyIndex].currentPos = 1;
 	tournament.strategies[tournament.verticalStrategyIndex].currentPos = 2;
 
-	ui.vertStrat.innerHTML = String(tournament.verticalStrategy.name);
-	ui.horizStrat.innerHTML = String(tournament.horizontalStrategy.name);
+	ui.vertStrat.textContent = String(tournament.verticalStrategy.name);
+	ui.horizStrat.textContent = String(tournament.horizontalStrategy.name);
 }
 
 export function generateGrid() {
@@ -106,27 +106,27 @@ export function generateGrid() {
 		Math.random() * tournament.choiceANames.length,
 	);
 
-	ui.vLabela.innerHTML = String(tournament.choiceANames[choiceIndex]);
-	ui.vLabelb.innerHTML = String(tournament.choiceBNames[choiceIndex]);
-	ui.hLabela.innerHTML = String(tournament.choiceANames[choiceIndex]);
-	ui.hLabelb.innerHTML = String(tournament.choiceBNames[choiceIndex]);
-	ui.aaPayoffH.innerHTML = String(tournament.payoffGrid.valueAA);
-	ui.aaPayoffV.innerHTML = String(tournament.payoffGrid.valueAA);
-	ui.abPayoffH.innerHTML = String(tournament.payoffGrid.valueAB);
-	ui.abPayoffV.innerHTML = String(tournament.payoffGrid.valueBA);
-	ui.baPayoffH.innerHTML = String(tournament.payoffGrid.valueBA);
-	ui.baPayoffV.innerHTML = String(tournament.payoffGrid.valueAB);
-	ui.bbPayoffH.innerHTML = String(tournament.payoffGrid.valueBB);
-	ui.bbPayoffV.innerHTML = String(tournament.payoffGrid.valueBB);
+	ui.vLabela.textContent = String(tournament.choiceANames[choiceIndex]);
+	ui.vLabelb.textContent = String(tournament.choiceBNames[choiceIndex]);
+	ui.hLabela.textContent = String(tournament.choiceANames[choiceIndex]);
+	ui.hLabelb.textContent = String(tournament.choiceBNames[choiceIndex]);
+	ui.aaPayoffH.textContent = String(tournament.payoffGrid.valueAA);
+	ui.aaPayoffV.textContent = String(tournament.payoffGrid.valueAA);
+	ui.abPayoffH.textContent = String(tournament.payoffGrid.valueAB);
+	ui.abPayoffV.textContent = String(tournament.payoffGrid.valueBA);
+	ui.baPayoffH.textContent = String(tournament.payoffGrid.valueBA);
+	ui.baPayoffV.textContent = String(tournament.payoffGrid.valueAB);
+	ui.bbPayoffH.textContent = String(tournament.payoffGrid.valueBB);
+	ui.bbPayoffV.textContent = String(tournament.payoffGrid.valueBB);
 }
 
 export function toggleAutoTourney() {
 	if (tournament.autoTournamentEnabled == 1) {
 		tournament.autoTournamentEnabled = 0;
-		ui.autoTourneyStatus.innerHTML = 'OFF';
+		ui.autoTourneyStatus.textContent = 'OFF';
 	} else {
 		tournament.autoTournamentEnabled = 1;
-		ui.autoTourneyStatus.innerHTML = 'ON';
+		ui.autoTourneyStatus.textContent = 'ON';
 	}
 }
 
@@ -150,9 +150,9 @@ export function newTourney() {
 	generateGrid();
 
 	ui.btnRunTournament.disabled = false;
-	ui.vertStrat.innerHTML = '&nbsp';
-	ui.horizStrat.innerHTML = '&nbsp';
-	ui.tourneyDisplay.innerHTML = 'Pick strategy, run tournament, gain yomi';
+	ui.vertStrat.textContent = '\u00a0';
+	ui.horizStrat.textContent = '\u00a0';
+	ui.tourneyDisplay.textContent = 'Pick strategy, run tournament, gain yomi';
 }
 
 export function runTourney() {
@@ -258,7 +258,7 @@ export function declareWinner() {
 			tournament.strategies[Number(tournament.pick)].currentScore *
 				tournament.yomiBoost *
 				beatBoost;
-		ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+		ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
 
 		if (run.milestoneFlag < 15) {
 			displayMessage(
@@ -288,7 +288,7 @@ export function declareWinner() {
 					'Selected strategy won the tournament (or tied for first). +50,000 yomi',
 				);
 			}
-			ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+			ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
 		} else if (
 			research.project128.flag == 1 &&
 			tournament.placeScore ==
@@ -300,7 +300,7 @@ export function declareWinner() {
 					'Selected strategy finished in (or tied for) second place. +30,000 yomi',
 				);
 			}
-			ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+			ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
 		} else if (
 			research.project128.flag == 1 &&
 			tournament.showScore ==
@@ -312,7 +312,7 @@ export function declareWinner() {
 					'Selected strategy finished in (or tied for) third place. +20,000 yomi',
 				);
 			}
-			ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+			ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
 		} else {
 			tourneyReport('TOURNAMENT RESULTS (roll over for grid)');
 		}
@@ -339,7 +339,7 @@ export function populateTourneyReport() {
 	//m@ make results array
 
 	for (let i = 0; i < tournament.results.length; i++) {
-		tournament.tourneyResultsElements[i].innerHTML = String(
+		tournament.tourneyResultsElements[i].textContent = String(
 			i +
 				1 +
 				'. ' +
@@ -364,14 +364,14 @@ export function populateTourneyReport() {
 export function displayTourneyReport() {
 	tournament.resultsFlag = 1;
 
-	ui.vertStrat.innerHTML = '&nbsp';
-	ui.horizStrat.innerHTML = '&nbsp';
+	ui.vertStrat.textContent = '\u00a0';
+	ui.horizStrat.textContent = '\u00a0';
 	ui.tournamentTable.style.display = 'none';
 	ui.tournamentResultsTable.style.display = '';
 }
 
 export function tourneyReport(report: string) {
-	ui.tourneyDisplay.innerHTML = String(report);
+	ui.tourneyDisplay.textContent = String(report);
 }
 
 export function revealGrid() {

@@ -23,7 +23,7 @@ export function addProc() {
 			Math.log10(computer.processors) * Math.pow(computer.processors, 1.1) +
 			computer.processors -
 			1;
-		ui.processors.innerHTML = String(computer.processors);
+		ui.processors.textContent = String(computer.processors);
 		if (computer.creativityOn) {
 			displayMessage(
 				'Processor added, operations (or creativity) per sec increased',
@@ -42,7 +42,7 @@ export function addMem() {
 	if (computer.trust > 0 || industry.swarmGifts > 0) {
 		displayMessage('Memory added, max operations increased');
 		computer.memory = computer.memory + 1;
-		ui.memory.innerHTML = String(computer.memory);
+		ui.memory.textContent = String(computer.memory);
 		if (run.humanFlag == 0) {
 			industry.swarmGifts = industry.swarmGifts - 1;
 		}

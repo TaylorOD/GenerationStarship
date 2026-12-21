@@ -20,29 +20,29 @@ export function clipClick(number: number) {
 		business.unusedClips = business.unusedClips + number;
 
 		if (run.humanFlag == 0) {
-			ui.unusedClipsDisplay.innerHTML = String(
+			ui.unusedClipsDisplay.textContent = String(
 				formatLargeNumber(business.unusedClips),
 			);
 		}
 
 		if (run.humanFlag == 0 && run.dismantle < 1) {
-			ui.transWire.innerHTML = String(formatLargeNumber(business.wire));
-			ui.nanoWire.innerHTML = String(formatLargeNumber(business.wire));
+			ui.transWire.textContent = String(formatLargeNumber(business.wire));
+			ui.nanoWire.textContent = String(formatLargeNumber(business.wire));
 		}
 
 		if (run.milestoneFlag < 15) {
-			ui.clips.innerHTML = String(
+			ui.clips.textContent = String(
 				formatWithCommas(Math.ceil(business.clips), 0),
 			);
 		}
-		ui.wire.innerHTML = String(formatWithCommas(business.wire));
-		ui.unsoldClips.innerHTML = String(
+		ui.wire.textContent = String(formatWithCommas(business.wire));
+		ui.unsoldClips.textContent = String(
 			formatWithCommas(business.unsoldClips, 0),
 		);
 	}
 
 	if (run.dismantle >= 4) {
-		ui.transWire.innerHTML = String(formatWithCommas(business.wire));
+		ui.transWire.textContent = String(formatWithCommas(business.wire));
 	}
 }
 
@@ -51,23 +51,25 @@ export function makeClipper() {
 		// thank you @luzi82
 		business.clipmakerLevel = business.clipmakerLevel + 1;
 		business.funds = business.funds - business.clipperCost;
-		ui.clipmakerLevel2.innerHTML = String(business.clipmakerLevel);
+		ui.clipmakerLevel2.textContent = String(business.clipmakerLevel);
 	}
 
 	business.clipperCost = Math.pow(1.1, business.clipmakerLevel) + 5;
-	ui.clipperCost.innerHTML = String(formatWithCommas(business.clipperCost, 2));
+	ui.clipperCost.textContent = String(
+		formatWithCommas(business.clipperCost, 2),
+	);
 }
 
 export function makeMegaClipper() {
 	if (business.funds >= business.megaClipperCost) {
 		business.megaClipperLevel = business.megaClipperLevel + 1;
 		business.funds = business.funds - business.megaClipperCost;
-		ui.megaClipperLevel.innerHTML = String(business.megaClipperLevel);
-		ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
+		ui.megaClipperLevel.textContent = String(business.megaClipperLevel);
+		ui.funds.textContent = String(formatWithCommas(business.funds, 2));
 	}
 
 	business.megaClipperCost = Math.pow(1.07, business.megaClipperLevel) * 1000;
-	ui.megaClipperCost.innerHTML = String(
+	ui.megaClipperCost.textContent = String(
 		formatWithCommas(business.megaClipperCost, 2),
 	);
 }
@@ -92,8 +94,8 @@ export function updateUpgrades() {
 		ndup = 50000;
 	}
 
-	ui.nextFactoryUpgrade.innerHTML = String(formatWithCommas(nfup));
-	ui.nextDroneUpgrade.innerHTML = String(formatWithCommas(ndup));
+	ui.nextFactoryUpgrade.textContent = String(formatWithCommas(nfup));
+	ui.nextDroneUpgrade.textContent = String(formatWithCommas(ndup));
 }
 
 export function initClippers() {

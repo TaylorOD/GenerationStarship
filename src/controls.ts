@@ -32,25 +32,25 @@ export function updateControls() {
 		ui.mdpsDiv.style.display = '';
 	}
 
-	ui.factoryRebootToolTip.innerHTML = String(
+	ui.factoryRebootToolTip.textContent = String(
 		'+' + formatLargeNumber(industry.factoryBill) + ' clips',
 	);
-	ui.harvesterRebootToolTip.innerHTML = String(
+	ui.harvesterRebootToolTip.textContent = String(
 		'+' + formatLargeNumber(industry.harvesterBill) + ' clips',
 	);
-	ui.wireDroneRebootToolTip.innerHTML = String(
+	ui.wireDroneRebootToolTip.textContent = String(
 		'+' + formatLargeNumber(industry.wireDroneBill) + ' clips',
 	);
-	ui.farmRebootToolTip.innerHTML = String(
+	ui.farmRebootToolTip.textContent = String(
 		'+' + formatLargeNumber(industry.farmBill) + ' clips',
 	);
-	ui.batteryRebootToolTip.innerHTML = String(
+	ui.batteryRebootToolTip.textContent = String(
 		'+' + formatLargeNumber(industry.batteryBill) + ' clips',
 	);
 
 	ui.swarmSliderDiv.style.display = industry.swarmFlag == 1 ? '' : 'none';
 
-	ui.clipCountCrunched.innerHTML = String(
+	ui.clipCountCrunched.textContent = String(
 		formatLargeNumber(Math.round(business.clips)),
 	);
 
@@ -118,7 +118,7 @@ export function updateControls() {
 	} else {
 		ui.hazardBodyCount.style.display = '';
 
-		ui.probesLostHazardsDisplay.innerHTML = String(
+		ui.probesLostHazardsDisplay.textContent = String(
 			formatLargeNumber(fleet.probesLostHaz),
 		);
 	}

@@ -82,8 +82,8 @@ export function updateSwarm() {
 		industry.harvesterLevel + industry.wireDroneLevel,
 	);
 
-	ui.swarmSize.innerHTML = String(formatLargeNumber(droneCount));
-	ui.swarmGifts.innerHTML = String(formatWithCommas(industry.swarmGifts, 0));
+	ui.swarmSize.textContent = String(formatLargeNumber(droneCount));
+	ui.swarmGifts.textContent = String(formatWithCommas(industry.swarmGifts, 0));
 
 	if (industry.giftCountdown <= 0) {
 		industry.nextGift = Math.round(
@@ -93,7 +93,9 @@ export function updateSwarm() {
 			industry.nextGift = 1;
 		}
 		industry.swarmGifts = industry.swarmGifts + industry.nextGift;
-		ui.swarmGifts.innerHTML = String(formatWithCommas(industry.swarmGifts, 0));
+		ui.swarmGifts.textContent = String(
+			formatWithCommas(industry.swarmGifts, 0),
+		);
 		if (run.milestoneFlag < 15) {
 			displayMessage(
 				'The swarm has generated a gift of ' +
@@ -147,32 +149,34 @@ export function updateSwarm() {
 			(industry.giftPeriod - industry.giftBits) /
 			industry.giftBitGenerationRate;
 
-		ui.swarmStatus.innerHTML = 'Active';
-		ui.giftCountdown.innerHTML = String(formatDuration(industry.giftCountdown));
+		ui.swarmStatus.textContent = 'Active';
+		ui.giftCountdown.textContent = String(
+			formatDuration(industry.giftCountdown),
+		);
 		ui.giftTimer.style.display = '';
 	} else {
 		ui.giftTimer.style.display = 'none';
 	}
 
 	if (industry.swarmStatus == 3) {
-		ui.swarmEntertainCost.innerHTML = String(
+		ui.swarmEntertainCost.textContent = String(
 			formatWithCommas(industry.entertainCost),
 		);
-		ui.swarmStatus.innerHTML = 'Bored';
+		ui.swarmStatus.textContent = 'Bored';
 		ui.entertainButtonDiv.style.display = '';
 	} else {
 		ui.entertainButtonDiv.style.display = 'none';
 	}
 
 	if (industry.swarmStatus == 5) {
-		ui.swarmStatus.innerHTML = 'Disorganized';
+		ui.swarmStatus.textContent = 'Disorganized';
 		ui.synchButtonDiv.style.display = '';
 	} else {
 		ui.synchButtonDiv.style.display = 'none';
 	}
 
 	if (industry.swarmStatus == 6) {
-		ui.swarmStatus.innerHTML = 'Sleeping';
+		ui.swarmStatus.textContent = 'Sleeping';
 	}
 
 	if (industry.swarmStatus == 7) {
@@ -182,17 +186,17 @@ export function updateSwarm() {
 	}
 
 	if (industry.swarmStatus == 8) {
-		ui.swarmStatus.innerHTML = 'Lonely';
+		ui.swarmStatus.textContent = 'Lonely';
 	}
 
 	if (industry.swarmStatus == 9) {
-		ui.swarmStatus.innerHTML = 'NO RESPONSE...';
+		ui.swarmStatus.textContent = 'NO RESPONSE...';
 	}
 }
 
 export function synchSwarm() {
 	tournament.yomi = tournament.yomi - industry.synchCost;
-	ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+	ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
 	industry.disorganized = 0;
 	industry.disorganizationCounter = 0;
 	industry.disorganizationMessage = 0;

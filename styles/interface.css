@@ -686,3 +686,5 @@ p.hypnoDrone {
 	vertical-align: middle;
 	outline: none;
 }
+
+#hypnoDroneText { white-space: pre-line; }

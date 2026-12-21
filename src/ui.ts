@@ -1,6 +1,5 @@
 import type { Project } from './model.js';
 export interface Output {
-	innerHTML: string;
 	textContent: string | null;
 	disabled: boolean;
 	value: string;

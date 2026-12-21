@@ -11,19 +11,19 @@ export function longBlink(element: Output) {
 		run.longBlinkCounter++;
 
 		if (run.longBlinkCounter > 5 && run.longBlinkCounter < 10) {
-			ui.hypnoDroneText.innerHTML = 'Release';
+			ui.hypnoDroneText.textContent = 'Release';
 		}
 
 		if (run.longBlinkCounter > 30 && run.longBlinkCounter < 40) {
-			ui.hypnoDroneText.innerHTML = '<br /><br /><br />Release';
+			ui.hypnoDroneText.textContent = '\n\n\nRelease';
 		}
 
 		if (run.longBlinkCounter > 45 && run.longBlinkCounter < 55) {
-			ui.hypnoDroneText.innerHTML = '<br />Release';
+			ui.hypnoDroneText.textContent = '\nRelease';
 		}
 
 		if (run.longBlinkCounter > 55) {
-			ui.hypnoDroneText.innerHTML = 'Release<br/>the<br/>Hypno<br/>Drones';
+			ui.hypnoDroneText.textContent = 'Release\nthe\nHypno\nDrones';
 		}
 
 		if (run.longBlinkCounter >= 120) {
@@ -41,20 +41,20 @@ export function longBlink(element: Output) {
 }
 
 export function hypnoDroneEvent() {
-	ui.hypnoDroneText.innerHTML = 'Release';
+	ui.hypnoDroneText.textContent = 'Release';
 	longBlink(ui.hypnoDroneEventDiv);
 }
 
 //  MESSAGES
 export function displayMessage(msg: string) {
-	ui.readout8.innerHTML = String(ui.readout7.innerHTML);
-	ui.readout7.innerHTML = String(ui.readout6.innerHTML);
-	ui.readout6.innerHTML = String(ui.readout5.innerHTML);
-	ui.readout5.innerHTML = String(ui.readout4.innerHTML);
-	ui.readout4.innerHTML = String(ui.readout3.innerHTML);
-	ui.readout3.innerHTML = String(ui.readout2.innerHTML);
-	ui.readout2.innerHTML = String(ui.readout1.innerHTML);
-	ui.readout1.innerHTML = String(msg);
+	ui.readout8.textContent = String(ui.readout7.textContent);
+	ui.readout7.textContent = String(ui.readout6.textContent);
+	ui.readout6.textContent = String(ui.readout5.textContent);
+	ui.readout5.textContent = String(ui.readout4.textContent);
+	ui.readout4.textContent = String(ui.readout3.textContent);
+	ui.readout3.textContent = String(ui.readout2.textContent);
+	ui.readout2.textContent = String(ui.readout1.textContent);
+	ui.readout1.textContent = String(msg);
 }
 
 // BLINK

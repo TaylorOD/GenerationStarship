@@ -104,7 +104,7 @@ export function initProjectsEnding() {
 			run.dismantle = 4;
 
 			business.wire = business.wire + 50;
-			ui.transWire.innerHTML = String(business.wire);
+			ui.transWire.textContent = String(business.wire);
 			displayMessage('Dismantling strategy engine');
 
 			removeProject(research.project213);
@@ -139,7 +139,7 @@ export function initProjectsEnding() {
 			research.project216.priceTag =
 				'(' + computer.standardOps.toLocaleString() + ' ops)';
 			business.wire = business.wire + 20;
-			ui.transWire.innerHTML = String(business.wire);
+			ui.transWire.textContent = String(business.wire);
 			displayMessage('Dismantling processors');
 
 			removeProject(research.project215);
@@ -158,7 +158,7 @@ export function initProjectsEnding() {
 			computer.standardOps = 0;
 			computer.memory = 0;
 			business.wire = business.wire + 20;
-			ui.transWire.innerHTML = String(business.wire);
+			ui.transWire.textContent = String(business.wire);
 			displayMessage('Dismantling memory');
 		},
 	});
@@ -197,11 +197,11 @@ export function initProjectsEnding() {
 		},
 		effect() {
 			computer.memory = 0;
-			ui.memory.innerHTML = String(computer.memory);
+			ui.memory.textContent = String(computer.memory);
 			computer.processors = 0;
 			computer.creativitySpeed = 0;
 			research.project219.uses = research.project219.uses + 1;
-			ui.processors.innerHTML = String(computer.processors);
+			ui.processors.textContent = String(computer.processors);
 			displayMessage('Trust now available for re-allocation');
 		},
 	});

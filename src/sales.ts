@@ -8,9 +8,9 @@ export function buyAds() {
 		business.marketingLevel = business.marketingLevel + 1;
 		business.funds = business.funds - business.adCost;
 		business.adCost = Math.floor(business.adCost * 2);
-		ui.adCost.innerHTML = String(formatWithCommas(business.adCost, 2));
-		ui.funds.innerHTML = String(formatWithCommas(business.funds, 2));
-		ui.marketingLvl.innerHTML = String(business.marketingLevel);
+		ui.adCost.textContent = String(formatWithCommas(business.adCost, 2));
+		ui.funds.textContent = String(formatWithCommas(business.funds, 2));
+		ui.marketingLvl.textContent = String(business.marketingLevel);
 	}
 }
 
@@ -37,14 +37,14 @@ export function sellClips(clipsDemanded: number) {
 
 export function raisePrice() {
 	business.margin = Math.round((business.margin + 0.01) * 100) / 100;
-	ui.demand.innerHTML = String(business.demand.toFixed(2));
-	ui.margin.innerHTML = String(business.margin.toFixed(2));
+	ui.demand.textContent = String(business.demand.toFixed(2));
+	ui.margin.textContent = String(business.margin.toFixed(2));
 }
 
 export function lowerPrice() {
 	if (business.margin >= 0.01) {
 		business.margin = Math.round((business.margin - 0.01) * 100) / 100;
-		ui.demand.innerHTML = String(business.demand.toFixed(2));
-		ui.margin.innerHTML = String(business.margin.toFixed(2));
+		ui.demand.textContent = String(business.demand.toFixed(2));
+		ui.margin.textContent = String(business.margin.toFixed(2));
 	}
 }

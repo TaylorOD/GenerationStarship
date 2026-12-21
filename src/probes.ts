@@ -19,13 +19,13 @@ export function increaseProbeTrust() {
 		fleet.probeTrust < fleet.maxTrust
 	) {
 		tournament.yomi = tournament.yomi - fleet.probeTrustCost;
-		ui.yomiDisplay.innerHTML = String(formatWithCommas(tournament.yomi));
+		ui.yomiDisplay.textContent = String(formatWithCommas(tournament.yomi));
 		fleet.probeTrust++;
 		fleet.probeTrustCost = Math.floor(
 			Math.pow(fleet.probeTrust + 1, 1.47) * 500,
 		);
-		ui.probeTrustDisplay.innerHTML = String(fleet.probeTrust);
-		ui.probeTrustCostDisplay.innerHTML = String(
+		ui.probeTrustDisplay.textContent = String(fleet.probeTrust);
+		ui.probeTrustCostDisplay.textContent = String(
 			formatWithCommas(Math.floor(fleet.probeTrustCost)),
 		);
 		displayMessage('WARNING: Risk of value drift increased');
@@ -35,11 +35,11 @@ export function increaseProbeTrust() {
 export function increaseMaxTrust() {
 	if (combat.honor >= fleet.maxTrustCost) {
 		combat.honor = combat.honor - fleet.maxTrustCost;
-		ui.honorDisplay.innerHTML = String(
+		ui.honorDisplay.textContent = String(
 			formatWithCommas(Math.round(combat.honor)),
 		);
 		fleet.maxTrust = fleet.maxTrust + 10;
-		ui.maxTrustDisplay.innerHTML = String(formatWithCommas(fleet.maxTrust));
+		ui.maxTrustDisplay.textContent = String(formatWithCommas(fleet.maxTrust));
 
 		displayMessage('Maximum trust increased, probe design space expanded');
 	}
@@ -61,16 +61,18 @@ export function adjustProbe(
 export function makeProbe() {
 	if (business.unusedClips > fleet.probeCost) {
 		business.unusedClips = business.unusedClips - fleet.probeCost;
-		ui.unusedClipsDisplay.innerHTML = String(
+		ui.unusedClipsDisplay.textContent = String(
 			formatLargeNumber(business.unusedClips),
 		);
 		fleet.probeLaunchLevel++;
 		fleet.probeCount++;
-		ui.probesLaunchedDisplay.innerHTML = String(
+		ui.probesLaunchedDisplay.textContent = String(
 			formatWithCommas(fleet.probeLaunchLevel),
 		);
 
-		ui.probeCostDisplay.innerHTML = String(formatLargeNumber(fleet.probeCost));
+		ui.probeCostDisplay.textContent = String(
+			formatLargeNumber(fleet.probeCost),
+		);
 	}
 }
 
@@ -97,20 +99,22 @@ export function spawnProbes() {
 	}
 
 	business.unusedClips = business.unusedClips - nextGen * fleet.probeCost;
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
 
 	fleet.probeDescendents = fleet.probeDescendents + nextGen;
 	fleet.probeCount = fleet.probeCount + nextGen;
-	ui.probesBornDisplay.innerHTML = String(
+	ui.probesBornDisplay.textContent = String(
 		formatLargeNumber(fleet.probeDescendents),
 	);
-	ui.probesTotalDisplay.innerHTML = String(formatLargeNumber(fleet.probeCount));
+	ui.probesTotalDisplay.textContent = String(
+		formatLargeNumber(fleet.probeCount),
+	);
 }
 
 export function exploreUniverse() {
-	ui.availableMatterDisplay.innerHTML = String(
+	ui.availableMatterDisplay.textContent = String(
 		formatLargeNumber(industry.availableMatter),
 	);
 	let xRate =
@@ -124,11 +128,11 @@ export function exploreUniverse() {
 	industry.foundMatter = industry.foundMatter + xRate;
 	industry.availableMatter = industry.availableMatter + xRate;
 
-	ui.mdps.innerHTML = String(formatLargeNumber(xRate * 100));
-	ui.availableMatterDisplay.innerHTML = String(
+	ui.mdps.textContent = String(formatLargeNumber(xRate * 100));
+	ui.availableMatterDisplay.textContent = String(
 		formatLargeNumber(industry.availableMatter),
 	);
-	ui.colonizedDisplay.innerHTML = String(
+	ui.colonizedDisplay.textContent = String(
 		(100 / (industry.totalMatter / industry.foundMatter)).toFixed(12),
 	);
 }
@@ -149,10 +153,10 @@ export function encounterHazards() {
 				fleet.probeCount = 0;
 			}
 			fleet.probesLostHaz = fleet.probesLostHaz + amount;
-			ui.probesLostHazardsDisplay.innerHTML = String(
+			ui.probesLostHazardsDisplay.textContent = String(
 				formatLargeNumber(fleet.probesLostHaz),
 			);
-			ui.probesTotalDisplay.innerHTML = String(
+			ui.probesTotalDisplay.textContent = String(
 				formatLargeNumber(fleet.probeCount),
 			);
 		}
@@ -165,10 +169,10 @@ export function encounterHazards() {
 			fleet.probeCount = 0;
 		}
 		fleet.probesLostHaz = fleet.probesLostHaz + amount;
-		ui.probesLostHazardsDisplay.innerHTML = String(
+		ui.probesLostHazardsDisplay.textContent = String(
 			formatLargeNumber(fleet.probesLostHaz),
 		);
-		ui.probesTotalDisplay.innerHTML = String(
+		ui.probesTotalDisplay.textContent = String(
 			formatLargeNumber(fleet.probeCount),
 		);
 	}
@@ -182,12 +186,12 @@ export function spawnFactories() {
 		amount = Math.floor(business.unusedClips / 100000000);
 	}
 	business.unusedClips = business.unusedClips - amount * 100000000;
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
 	industry.factoryLevel = industry.factoryLevel + amount;
 	ui.factoryLevelDisplay;
-	ui.factoryLevelDisplay.innerHTML = String(
+	ui.factoryLevelDisplay.textContent = String(
 		formatLargeNumber(industry.factoryLevel),
 	);
 }
@@ -200,11 +204,11 @@ export function spawnHarvesters() {
 		amount = Math.floor(business.unusedClips / 2000000);
 	}
 	business.unusedClips = business.unusedClips - amount * 2000000;
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
 	industry.harvesterLevel = industry.harvesterLevel + amount;
-	ui.harvesterLevelDisplay.innerHTML = String(
+	ui.harvesterLevelDisplay.textContent = String(
 		formatLargeNumber(industry.harvesterLevel),
 	);
 }
@@ -217,11 +221,11 @@ export function spawnWireDrones() {
 		amount = Math.floor(business.unusedClips / 2000000);
 	}
 	business.unusedClips = business.unusedClips - amount * 2000000;
-	ui.unusedClipsDisplay.innerHTML = String(
+	ui.unusedClipsDisplay.textContent = String(
 		formatLargeNumber(business.unusedClips),
 	);
 	industry.wireDroneLevel = industry.wireDroneLevel + amount;
-	ui.wireDroneLevelDisplay.innerHTML = String(
+	ui.wireDroneLevelDisplay.textContent = String(
 		formatLargeNumber(industry.wireDroneLevel),
 	);
 }
@@ -241,11 +245,13 @@ export function drift() {
 	fleet.drifterCount = fleet.drifterCount + amount;
 	fleet.probesLostDrift = fleet.probesLostDrift + amount;
 
-	ui.probesLostDriftDisplay.innerHTML = String(
+	ui.probesLostDriftDisplay.textContent = String(
 		formatLargeNumber(fleet.probesLostDrift),
 	);
-	ui.probesTotalDisplay.innerHTML = String(formatLargeNumber(fleet.probeCount));
-	ui.drifterCount.innerHTML = String(formatLargeNumber(fleet.drifterCount));
+	ui.probesTotalDisplay.textContent = String(
+		formatLargeNumber(fleet.probeCount),
+	);
+	ui.drifterCount.textContent = String(formatLargeNumber(fleet.drifterCount));
 }
 
 export function war() {

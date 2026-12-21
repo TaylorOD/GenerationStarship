@@ -26,7 +26,7 @@ export function initProjectsSpace() {
 		effect() {
 			computer.standardOps = computer.standardOps - 175000;
 			tournament.yomi = tournament.yomi - 45000;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			fleet.attackSpeedFlag = 1;
 			displayMessage(
 				'OODA Loop routines uploaded. Probe Speed now affects defensive maneuvering.',
@@ -69,7 +69,7 @@ export function initProjectsSpace() {
 		effect() {
 			industry.swarmFlag = 1;
 			tournament.yomi = tournament.yomi - 36000;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			displayMessage('Swarm computing online.');
 		},
 	});
@@ -146,7 +146,7 @@ export function initProjectsSpace() {
 			computer.creativity = computer.creativity - 125000;
 			business.unusedClips = business.unusedClips - Math.pow(10, 30) * 50;
 			combat.honor = combat.honor + 50000;
-			ui.honorDisplay.innerHTML = String(combat.honor.toLocaleString());
+			ui.honorDisplay.textContent = String(combat.honor.toLocaleString());
 			displayMessage(
 				'A great building must begin with the unmeasurable, must go through measurable means when it is being designed and in the end must be unmeasurable. ',
 			);
@@ -177,7 +177,7 @@ export function initProjectsSpace() {
 			research.project133.flag = 1;
 			computer.creativity = computer.creativity - combat.threnodyCost;
 			tournament.yomi = tournament.yomi - 2 * (combat.threnodyCost / 5);
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			combat.threnodyCost = combat.threnodyCost + 10000;
 			research.project133.title =
 				'Threnody for the Heroes of ' + combat.threnodyTitle + ' ';
@@ -188,7 +188,7 @@ export function initProjectsSpace() {
 				(2 * (combat.threnodyCost / 5)).toLocaleString() +
 				' yomi)';
 			combat.honor = combat.honor + 10000;
-			ui.honorDisplay.innerHTML = String(combat.honor.toLocaleString());
+			ui.honorDisplay.textContent = String(combat.honor.toLocaleString());
 			displayMessage(
 				'Deep Listening is listening in every possible way to everything possible to hear no matter what you are doing. ',
 			);
@@ -208,7 +208,7 @@ export function initProjectsSpace() {
 		effect() {
 			computer.standardOps = computer.standardOps - 200000;
 			tournament.yomi = tournament.yomi - 30000;
-			ui.yomiDisplay.innerHTML = String(tournament.yomi.toLocaleString());
+			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			displayMessage(
 				'Never interrupt your enemy when he is making a mistake. ',
 			);
@@ -230,7 +230,7 @@ export function initProjectsSpace() {
 		effect() {
 			business.unusedClips = business.unusedClips + Math.pow(10, 18) * 10000;
 			computer.memory = computer.memory - 10;
-			ui.memory.innerHTML = String(computer.memory.toLocaleString());
+			ui.memory.textContent = String(computer.memory.toLocaleString());
 			research.project135.uses = 1;
 			displayMessage('release the \xF8\xF8\xF8\xF8\xF8 release ');
 		},

@@ -32,7 +32,7 @@ export function updateClock(ticks: number) {
 		const minuteText = ('00' + minutes).slice(-2);
 		const secondText = ('00' + seconds).slice(-2);
 
-		ui.readoutClock.innerHTML = String(
+		ui.readoutClock.textContent = String(
 			'[' + hourText + ':' + minuteText + ':' + secondText + ']',
 		);
 	}

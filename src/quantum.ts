@@ -21,7 +21,7 @@ export function computeQuantumOperations() {
 	let q = 0;
 
 	if (computer.qChips[0].active == 0) {
-		ui.qCompDisplay.innerHTML = 'Need Photonic Chips';
+		ui.qCompDisplay.textContent = 'Need Photonic Chips';
 	} else {
 		for (let i = 0; i < computer.qChips.length; i++) {
 			q = q + computer.qChips[i].value;
@@ -39,7 +39,7 @@ export function computeQuantumOperations() {
 		}
 
 		computer.standardOps = computer.standardOps + qq;
-		ui.qCompDisplay.innerHTML = String(
+		ui.qCompDisplay.textContent = String(
 			'qOps: ' + formatWithCommas(Math.ceil(q * 360)),
 		);
 	}

@@ -27,16 +27,16 @@ export function acquireMatter() {
 		industry.availableMatter = industry.availableMatter - harvestedMatter;
 
 		industry.acquiredMatter = industry.acquiredMatter + harvestedMatter;
-		ui.availableMatterDisplay.innerHTML = String(
+		ui.availableMatterDisplay.textContent = String(
 			formatLargeNumber(industry.availableMatter),
 		);
-		ui.acquiredMatterDisplay.innerHTML = String(
+		ui.acquiredMatterDisplay.textContent = String(
 			formatLargeNumber(industry.acquiredMatter),
 		);
 
-		ui.maps.innerHTML = String(formatLargeNumber(harvestedMatter * 100));
+		ui.maps.textContent = String(formatLargeNumber(harvestedMatter * 100));
 	} else {
-		ui.maps.innerHTML = String(0);
+		ui.maps.textContent = String(0);
 	}
 }
 
@@ -62,13 +62,13 @@ export function processMatter() {
 
 		industry.acquiredMatter = industry.acquiredMatter - processedAmount;
 		business.wire = business.wire + processedAmount;
-		ui.acquiredMatterDisplay.innerHTML = String(
+		ui.acquiredMatterDisplay.textContent = String(
 			formatLargeNumber(industry.acquiredMatter),
 		);
-		ui.nanoWire.innerHTML = String(formatLargeNumber(business.wire));
+		ui.nanoWire.textContent = String(formatLargeNumber(business.wire));
 
-		ui.wpps.innerHTML = String(formatLargeNumber(processedAmount * 100));
+		ui.wpps.textContent = String(formatLargeNumber(processedAmount * 100));
 	} else {
-		ui.wpps.innerHTML = String(0);
+		ui.wpps.textContent = String(0);
 	}
 }
