@@ -1,3 +1,4 @@
+import { host, ui } from './ui.js';
 import { cadence, every } from './scheduler.js';
 import { combat, research, fleet, industry } from './state.js';
 import { generateBattleName } from './battles.js';
@@ -8,12 +9,7 @@ function initRenderer() {
 	battleRestart();
 
 	// Both initial resets consume random numbers in the original patch.
-	const canvas = document.querySelector<HTMLCanvasElement>('#canvas')!;
-
-	const context = canvas.getContext('2d')!;
-
-	canvas.width = combat.arenaWidth;
-	canvas.height = combat.arenaHeight;
+	const context = host.arena(combat.arenaWidth, combat.arenaHeight);
 
 	every(update, cadence.combat);
 
@@ -30,7 +26,7 @@ function initRenderer() {
 		if (combat.battles.length > 0) {
 			if (combat.numLeftShips == 0 || combat.numRightShips == 0) {
 				if (research.project121.flag == 1) {
-					document.getElementById('victoryDiv')!.style.visibility = 'visible';
+					ui.victoryDiv.style.visibility = 'visible';
 
 					if (combat.numLeftShips == 0) {
 						if (combat.honorCount == 0) {
@@ -38,12 +34,10 @@ function initRenderer() {
 							combat.honor = combat.honor - combat.leftFleetSize;
 							combat.honorCount = 1;
 						}
-						document.getElementById('battleResult')!.innerHTML = 'DEFEAT';
-						document.getElementById('battleResultSign')!.innerHTML = '-';
-						document.getElementById('honorAmount')!.innerHTML = String(
-							combat.leftFleetSize,
-						);
-						document.getElementById('honorDisplay')!.innerHTML = String(
+						ui.battleResult.innerHTML = 'DEFEAT';
+						ui.battleResultSign.innerHTML = '-';
+						ui.honorAmount.innerHTML = String(combat.leftFleetSize);
+						ui.honorDisplay.innerHTML = String(
 							Math.round(combat.honor).toLocaleString(),
 						);
 						combat.threnodyTitle = combat.battleName;
@@ -52,9 +46,7 @@ function initRenderer() {
 					if (combat.numRightShips == 0) {
 						if (combat.honorCount == 0) {
 							combat.honorReward = combat.rightFleetSize + combat.bonusHonor;
-							document.getElementById('honorAmount')!.innerHTML = String(
-								combat.honorReward,
-							);
+							ui.honorAmount.innerHTML = String(combat.honorReward);
 							combat.honor = combat.honor + combat.honorReward;
 
 							if (research.project134.flag == 1) {
@@ -64,9 +56,9 @@ function initRenderer() {
 							combat.honorCount = 1;
 						}
 
-						document.getElementById('battleResult')!.innerHTML = 'VICTORY';
-						document.getElementById('battleResultSign')!.innerHTML = '+';
-						document.getElementById('honorDisplay')!.innerHTML = String(
+						ui.battleResult.innerHTML = 'VICTORY';
+						ui.battleResultSign.innerHTML = '+';
+						ui.honorDisplay.innerHTML = String(
 							Math.round(combat.honor).toLocaleString(),
 						);
 					}
@@ -92,7 +84,7 @@ function initRenderer() {
 	}
 
 	function endBattle() {
-		document.getElementById('victoryDiv')!.style.visibility = 'hidden';
+		ui.victoryDiv.style.visibility = 'hidden';
 		combat.honorCount = 0;
 		combat.battleClock = 0;
 		combat.masterBattleClock = 0;
@@ -199,8 +191,9 @@ function initRenderer() {
 							}
 							fleet.probeCount = fleet.probeCount - combat.unitSize;
 							fleet.probesLostCombat = fleet.probesLostCombat + combat.unitSize;
-							document.getElementById('probesLostCombatDisplay')!.innerHTML =
-								String(formatCompactNumber(fleet.probesLostCombat));
+							ui.probesLostCombatDisplay.innerHTML = String(
+								formatCompactNumber(fleet.probesLostCombat),
+							);
 						} else {
 							combat.numRightShips--;
 							if (combat.unitSize > fleet.drifterCount) {
@@ -208,10 +201,10 @@ function initRenderer() {
 							}
 							fleet.drifterCount = fleet.drifterCount - combat.unitSize;
 							fleet.driftersKilled = fleet.driftersKilled + combat.unitSize;
-							document.getElementById('driftersKilled')!.innerHTML = String(
+							ui.driftersKilled.innerHTML = String(
 								formatCompactNumber(fleet.driftersKilled),
 							);
-							document.getElementById('drifterCount')!.innerHTML = String(
+							ui.drifterCount.innerHTML = String(
 								formatCompactNumber(fleet.drifterCount),
 							);
 						}
@@ -356,7 +349,7 @@ function initRenderer() {
 	}
 
 	function clearFrame() {
-		canvas.width = canvas.width;
+		context.clear();
 	}
 }
 
@@ -409,9 +402,7 @@ export function createBattle() {
 	if (combat.unitSize < 1) {
 		combat.unitSize = 1;
 	}
-	document.getElementById('battleScale')!.innerHTML = String(
-		formatCompactNumber(combat.unitSize, 0),
-	);
+	ui.battleScale.innerHTML = String(formatCompactNumber(combat.unitSize, 0));
 
 	let attackingDrifters = Math.random() * fleet.drifterCount;
 	if (attackingDrifters < 1) {
@@ -461,7 +452,7 @@ export function createBattle() {
 		combat.battleName = generateBattleName();
 	}
 
-	document.getElementById('battleName')!.innerHTML = String(combat.battleName);
+	ui.battleName.innerHTML = String(combat.battleName);
 
 	combat.battles.push(newBattle);
 }

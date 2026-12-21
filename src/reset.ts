@@ -1,3 +1,4 @@
+import { host } from './ui.js';
 import { saves } from './save-keys.js';
 import { run } from './state.js';
 import { resetPrestige } from './prestige.js';
@@ -8,7 +9,7 @@ export function reset() {
 	saves.removeItem('saveProjectsFlags');
 	saves.removeItem('saveProjectsActive');
 	saves.removeItem('saveStratsActive');
-	location.reload();
+	host.restart();
 }
 
 export function loadPrestige() {
@@ -18,7 +19,7 @@ export function loadPrestige() {
 }
 
 export function resetButtonClock() {
-	if (confirm('Reset current Universe?')) {
+	if (host.ask('Reset current Universe?')) {
 		reset();
 	}
 
@@ -27,7 +28,7 @@ export function resetButtonClock() {
 		run.prestigeS > 0 ||
 		saves.getItem('savePrestige') != null
 	) {
-		if (confirm('Reset prestige?')) {
+		if (host.ask('Reset prestige?')) {
 			resetPrestige();
 		}
 	}

@@ -1,4 +1,3 @@
-import { ui } from './ui.js';
 import { revealGrid, revealResults } from './tournaments.js';
 import { toggleWireBuyer, buyWire } from './wire.js';
 import { computeQuantumOperations } from './quantum.js';
@@ -88,8 +87,12 @@ const actions: Record<string, () => void> = {
 };
 
 export function initActions() {
-	ui.tournamentStuff.addEventListener('mouseover', revealGrid);
-	ui.tournamentStuff.addEventListener('mouseout', revealResults);
+	document
+		.getElementById('tournamentStuff')!
+		.addEventListener('mouseover', revealGrid);
+	document
+		.getElementById('tournamentStuff')!
+		.addEventListener('mouseout', revealResults);
 	for (const element of document.querySelectorAll<HTMLElement>(
 		'[data-action]',
 	)) {

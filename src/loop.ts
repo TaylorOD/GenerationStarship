@@ -1,3 +1,4 @@
+import { ui } from './ui.js';
 import { cadence, every } from './scheduler.js';
 import { saves } from './save-keys.js';
 import {
@@ -9,7 +10,7 @@ import {
 	industry,
 	research,
 } from './state.js';
-import { ui } from './ui.js';
+
 import { playThrenody } from './audio.js';
 import { adjustWirePrice, buyWire } from './wire.js';
 import { quantumCompute } from './quantum.js';

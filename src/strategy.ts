@@ -1,6 +1,7 @@
+import { host, ui } from './ui.js';
 import { displayMessage } from './messages.js';
 import { tournament } from './state.js';
-import { ui } from './ui.js';
+
 import { findBiggestPayoff, whatBeatsLast } from './tournaments.js';
 
 export function initStrategy() {
@@ -196,7 +197,7 @@ export function addStrategy(index: number) {
 	const strategy = tournament.allStrategies[index];
 	strategy.active = 1;
 	tournament.strategies.push(strategy);
-	ui.stratPicker.add(new Option(strategy.name, String(index)));
+	host.addStrategy(strategy.name, index);
 }
 export function unlockStrategy(index: number) {
 	addStrategy(index);

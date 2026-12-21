@@ -1,3 +1,4 @@
+import { host } from './ui.js';
 import { combat } from './state.js';
 
 // Unofficial patch 2.1 by RandomDude
@@ -9,12 +10,11 @@ export function threnodyLoaded() {
 }
 
 export function loadThrenody() {
-	combat.threnodyAudio.src = 'test.mp3';
-	combat.threnodyAudio.addEventListener('canplaythrough', threnodyLoaded);
+	host.loadMusic(threnodyLoaded);
 }
 
 export function playThrenody() {
 	if (combat.threnodyLoadedBool) {
-		combat.threnodyAudio.play();
+		host.playMusic();
 	}
 }

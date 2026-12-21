@@ -1,5 +1,5 @@
-import { run } from './state.js';
 import { ui } from './ui.js';
+import { run } from './state.js';
 
 export function formatDuration(elapsed: number) {
 	const totalSeconds = elapsed / 100;

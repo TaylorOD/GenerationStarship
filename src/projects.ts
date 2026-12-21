@@ -1,6 +1,7 @@
+import { host } from './ui.js';
 import type { Project, ProjectDefinition } from './model.js';
 import { research } from './state.js';
-import { ui } from './ui.js';
+
 import { blink } from './messages.js';
 
 export function registerProject(definition: ProjectDefinition) {
@@ -28,20 +29,6 @@ export function manageProjects() {
 }
 
 export function displayProject(project: Project) {
-	const button = document.createElement('button');
-	project.element = button;
-	button.id = project.id;
-	button.className = 'projectButton';
-	button.addEventListener('click', () => project.effect());
-	const title = document.createElement('span');
-	title.style.fontWeight = 'bold';
-	title.textContent = String(project.title);
-	button.append(
-		title,
-		project.priceTag,
-		document.createElement('div'),
-		project.description,
-	);
-	ui.projectListTop.append(button);
-	blink(button);
+	project.element = host.showProject(project);
+	blink(project.element);
 }

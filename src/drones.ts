@@ -1,5 +1,6 @@
-import { industry, business } from './state.js';
 import { ui } from './ui.js';
+import { industry, business } from './state.js';
+
 import { formatLargeNumber } from './numbers.js';
 
 // DRONES

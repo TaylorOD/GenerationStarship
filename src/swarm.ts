@@ -1,3 +1,4 @@
+import { ui } from './ui.js';
 import {
 	industry,
 	tournament,
@@ -6,7 +7,7 @@ import {
 	fleet,
 	research,
 } from './state.js';
-import { ui } from './ui.js';
+
 import { displayMessage } from './messages.js';
 import { formatWithCommas } from './currency.js';
 import { formatDuration } from './clock.js';

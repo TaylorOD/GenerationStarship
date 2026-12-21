@@ -1,0 +1,20 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { startGame } from '../dist/src/simulation.js';
+import { headless } from '../dist/src/headless.js';
+import { ManualClock, useClock, stopClock } from '../dist/src/scheduler.js';
+import { clipClick } from '../dist/src/clippers.js';
+import { business, run, research } from '../dist/src/state.js';
+test('simulate and save without a browser', () => {
+	const clock = new ManualClock();
+	useClock(clock);
+	const data = new Map();
+	startGame(headless(data));
+	clipClick(10);
+	clock.advance(5000);
+	assert.equal(run.ticks, 500);
+	assert.equal(business.clips, 10);
+	assert.equal(research.projects.length, 96);
+	assert.equal(JSON.parse(data.get('saveGame')).clips, 10);
+	stopClock();
+});

@@ -1,6 +1,7 @@
+import { ui } from './ui.js';
 import { batchPrice } from './prices.js';
 import { business, industry } from './state.js';
-import { ui } from './ui.js';
+
 import { updateUpgrades } from './clippers.js';
 import { formatWithCommas } from './currency.js';
 import { formatLargeNumber } from './numbers.js';

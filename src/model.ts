@@ -1,3 +1,4 @@
+import { type Output } from './ui.js';
 export interface ProjectDefinition {
 	id: string;
 	title: string;
@@ -8,12 +9,12 @@ export interface ProjectDefinition {
 	effect(): void;
 	uses?: number;
 	flag?: number;
-	element?: HTMLButtonElement | null;
+	element?: Output | null;
 }
 export interface Project extends ProjectDefinition {
 	uses: number;
 	flag: number;
-	element: HTMLButtonElement | null;
+	element: Output | null;
 }
 export interface Strategy {
 	name: string;
