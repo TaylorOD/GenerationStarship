@@ -174,3 +174,16 @@ body:has(.frame) .frame {
 #saveTransfer div button:last-child {
 	border-color: #ed9169;
 }
+
+#preferences #resetGame {
+	display: block;
+	width: 100%;
+	margin-top: 1.25rem;
+	border: 1px solid #ed918d;
+	background: #351f24;
+	color: #ffc2bd;
+	font-weight: 650;
+}
+#preferences #resetGame:hover {
+	background: #52282e;
+}

@@ -632,6 +632,49 @@ test('compare the original patch with the modules', async (t) => {
 			await page.close();
 		},
 	);
+	await t.test(
+		'reset game can be canceled and leaves prestige and preferences intact',
+		async () => {
+			for (const path of ['play.html', 'index.html']) {
+				const { page } = await openGame(browser, false);
+				await page.evaluate(() => {
+					document.querySelector('#btnMakePaperclip').click();
+					window.advance(5100);
+					localStorage.setItem(
+						'savePrestige',
+						JSON.stringify({ prestigeU: 1, prestigeS: 0 }),
+					);
+					localStorage.setItem('saveGame1', 'other slot');
+				});
+				if (path === 'index.html') await page.goto(origin + path);
+				await page.locator('#settingsButton').click();
+				const button = page.getByRole('button', {
+					name: 'Reset game',
+					exact: true,
+				});
+				page.once('dialog', (dialog) => dialog.dismiss());
+				await button.click();
+				assert.equal(
+					await page.evaluate(() => JSON.parse(localStorage.saveGame).clips),
+					1,
+				);
+				page.once('dialog', (dialog) => dialog.accept());
+				await Promise.all([page.waitForEvent('load'), button.click()]);
+				assert.deepEqual(
+					await page.evaluate(() => [
+						localStorage.getItem('saveGame'),
+						localStorage.getItem('paperclips:v1:'),
+						localStorage.getItem('paperclips:messages:'),
+						JSON.parse(localStorage.savePrestige).prestigeU,
+						localStorage.saveGame1,
+						localStorage.getItem('paperclips:theme'),
+					]),
+					[null, null, null, 1, 'other slot', 'classic'],
+				);
+				await page.close();
+			}
+		},
+	);
 	await t.test('a damaged story does not block game progress', async () => {
 		const { page, errors } = await openGame(browser, false);
 		await page.locator('#btnMakePaperclip').click();
