@@ -334,6 +334,9 @@ function updateEnding() {
 		run.milestoneFlag++;
 	}
 
+	if (run.endTimer6 === 950 && run.milestoneFlag === 20) {
+		displayMessage('Mobile and modernization patch by Taylor Dorsett');
+	}
 	if (run.endTimer6 >= 1000 && run.milestoneFlag == 20) {
 		displayMessage('© 2017 Everybody House Games');
 		run.milestoneFlag++;

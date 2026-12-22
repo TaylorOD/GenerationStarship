@@ -249,6 +249,24 @@ test('compare the original patch with the modules', async (t) => {
 				assert.deepEqual(record, JSON.parse(expected.save[key]));
 			}
 			const actual = await sample(current, phase);
+			if (phase === 'ending') {
+				// One extra credit pushes an earlier swarm gift out of the eight line console.
+				const lines = expected.text.split('\n');
+				const gift = lines.findLastIndex((line) =>
+					line.endsWith(
+						'The swarm has generated a gift of 1 additional computational capacity',
+					),
+				);
+				assert.ok(gift >= 0);
+				lines.splice(gift, 1);
+				const patch = lines.findIndex((line) => line.endsWith('by RandomDude'));
+				lines.splice(
+					patch + 1,
+					0,
+					'\u00a0.\u00a0Mobile and modernization patch by Taylor Dorsett',
+				);
+				expected.text = lines.join('\n');
+			}
 			assert.equal(actual.ids.length, 96);
 			if (phase === 'reload' || phase === 'ending') {
 				// The original forgets A100 on reload. Only the saved pick should differ.
