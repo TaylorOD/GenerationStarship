@@ -311,6 +311,8 @@ function valid(records: Records) {
 	for (const { stored, read } of saveFields) {
 		const value = game[stored],
 			initial = read();
+		// The picker returns strings, but older saves also contain numeric choices.
+		if (stored === 'pick' && Number.isFinite(value)) continue;
 		if (typeof initial === 'string' && typeof value !== 'string') return false;
 		if (typeof initial === 'boolean' && typeof value !== 'boolean')
 			return false;
@@ -444,6 +446,17 @@ export function load(slot = '') {
 			addStrategy(i);
 		}
 	}
+
+	// Restore the selection after its options and before the first tournament tick.
+	const pick = String(loadGame.pick);
+	const selected = tournament.strategies.some(
+		(strategy, index) =>
+			String(index) === pick && tournament.allStrategies[index] === strategy,
+	)
+		? pick
+		: '10';
+	tournament.pick = host.inputs.strategy = selected;
+	host.setStrategy?.(selected);
 
 	research.project40b.priceTag = '($' + formatWithCommas(research.bribe) + ')';
 	research.project51.priceTag = '(' + computer.quantumChipCost + ' ops)';

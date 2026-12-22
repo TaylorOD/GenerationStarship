@@ -513,6 +513,9 @@
 	& #containerColumns p {
 		line-height: 1.45;
 	}
+	& #stratPicker {
+		color-scheme: dark;
+	}
 	& #qComputing .qChip + br {
 		clear: both;
 	}
