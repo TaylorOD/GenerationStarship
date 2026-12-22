@@ -546,7 +546,7 @@
 	& #containerColumns p {
 		line-height: 1.45;
 	}
-	& #stratPicker {
+	& :is(#investStrat, #stratPicker) {
 		color-scheme: dark;
 	}
 	& #qComputing .qChip + br {

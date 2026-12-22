@@ -211,6 +211,13 @@ for (const engine of [chromium, firefox, webkit]) {
 					await page
 						.getByRole('button', { name: 'Systems', exact: true })
 						.click();
+				if (theme === 'mobile')
+					assert.equal(
+						await page
+							.locator('#investStrat')
+							.evaluate((el) => getComputedStyle(el).colorScheme),
+						'dark',
+					);
 				await page.locator('#investStrat').selectOption(choice);
 				await page.reload();
 				assert.equal(
