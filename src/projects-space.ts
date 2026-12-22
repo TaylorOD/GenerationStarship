@@ -13,6 +13,17 @@ import {
 import { playThrenody } from './audio.js';
 import { displayMessage } from './messages.js';
 
+export function threnodyLabel() {
+	return {
+		priceTag:
+			'(' +
+			combat.threnodyCost.toLocaleString() +
+			' creat, ' +
+			(2 * (combat.threnodyCost / 5)).toLocaleString() +
+			' yomi)',
+		title: 'Threnody for the Heroes of ' + combat.threnodyTitle + ' ',
+	};
+}
 export function initProjectsSpace() {
 	research.project120 = registerProject('project120', {
 		cost() {
@@ -154,13 +165,7 @@ export function initProjectsSpace() {
 	});
 
 	research.project133 = registerProject('project133', {
-		priceTag:
-			'(' +
-			combat.threnodyCost.toLocaleString() +
-			' creat, ' +
-			(2 * (combat.threnodyCost / 5)).toLocaleString() +
-			' yomi)',
-		title: 'Threnody for the Heroes of ' + combat.threnodyTitle + ' ',
+		...threnodyLabel(),
 		cost() {
 			return (
 				tournament.yomi >= 2 * (combat.threnodyCost / 5) &&
@@ -179,14 +184,7 @@ export function initProjectsSpace() {
 			tournament.yomi = tournament.yomi - 2 * (combat.threnodyCost / 5);
 			ui.yomiDisplay.textContent = String(tournament.yomi.toLocaleString());
 			combat.threnodyCost = combat.threnodyCost + 10000;
-			research.project133.title =
-				'Threnody for the Heroes of ' + combat.threnodyTitle + ' ';
-			research.project133.priceTag =
-				'(' +
-				combat.threnodyCost.toLocaleString() +
-				' creat, ' +
-				(2 * (combat.threnodyCost / 5)).toLocaleString() +
-				' yomi)';
+			Object.assign(research.project133, threnodyLabel());
 			combat.honor = combat.honor + 10000;
 			ui.honorDisplay.textContent = String(combat.honor.toLocaleString());
 			displayMessage(

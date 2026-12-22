@@ -580,6 +580,38 @@ test('compare the original patch with the modules', async (t) => {
 		);
 		assert.deepEqual(errors, []);
 	});
+	await t.test(
+		'restore project labels before drawing active cards',
+		async () => {
+			const { page } = await openGame(browser, false);
+			await page.evaluate(async () => {
+				const { research, combat, computer, run } =
+					await import('./src/state.js');
+				research.projectsFlag = 1;
+				research.project215.flag = 1;
+				combat.threnodyCost = 1250000;
+				combat.threnodyTitle = 'Athens 3';
+				computer.standardOps = computer.operations = 350000;
+				computer.memory = 350;
+				run.dismantle = 6;
+				for (const p of [research.project216, research.project133]) {
+					p.uses = 0;
+					research.activeProjects.push(p);
+				}
+				if (!(await import('./src/storage.js')).save()) throw Error('save');
+			});
+			await page.reload();
+			assert.match(
+				await page.locator('#projectButton216').textContent(),
+				/350,000 ops/,
+			);
+			assert.match(
+				await page.locator('#projectButton133').textContent(),
+				/Athens 3 .*1,250,000 creat, 500,000 yomi/,
+			);
+			await page.close();
+		},
+	);
 	await t.test('mobile values share their button center', async () => {
 		const game = await openGame(browser, false, { width: 390, height: 844 });
 		const { page } = game;
