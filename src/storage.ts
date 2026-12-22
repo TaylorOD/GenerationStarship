@@ -13,6 +13,7 @@ import {
 	research,
 } from './state.js';
 
+import { threnodyLabel } from './projects-space.js';
 import { displayProject } from './projects.js';
 import { formatWithCommas } from './currency.js';
 import { refresh } from './refresh.js';
@@ -486,6 +487,13 @@ export function load(slot = '') {
 		research.projects[i].flag = loadProjectsFlags[i];
 	}
 
+	Object.assign(research.project133, threnodyLabel());
+	if (
+		research.project215.flag ||
+		loadProjectsActive.includes(research.project216.id)
+	)
+		research.project216.priceTag =
+			'(' + computer.standardOps.toLocaleString() + ' ops)';
 	for (let i = 0; i < research.projects.length; i++) {
 		if (loadProjectsActive.indexOf(research.projects[i].id) >= 0) {
 			displayProject(research.projects[i]);
