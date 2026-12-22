@@ -14,7 +14,44 @@ body {
 	display: grid;
 	align-content: center;
 	justify-items: center;
-	gap: 24px;
+	gap: 16px;
+	padding-top: env(safe-area-inset-top);
+}
+.frame .start {
+	display: grid;
+	justify-items: center;
+	text-decoration: none;
+	color: #071619;
+}
+.frame .start img {
+	max-height: min(42dvh, 355px);
+}
+.start span {
+	background: var(--accent, #92efd0);
+	padding: 0.85em 1em;
+	width: min(18rem, 88vw);
+	text-align: center;
+	font:
+		700 1.125rem/1.25 system-ui,
+		sans-serif;
+	border-radius: 0.75rem;
+	border: 1px solid currentColor;
+}
+.start:active span {
+	transform: translateY(2px);
+}
+.start:hover span {
+	text-decoration: underline;
+}
+:root:not([data-theme='paper']) .frame select {
+	color-scheme: dark;
+}
+:root[data-theme='paper'] .frame .start span {
+	background: #203d35;
+	color: white;
+}
+:root[data-theme='contrast'] .frame .start span {
+	background: #ffeb62;
 }
 .frame img {
 	display: block;

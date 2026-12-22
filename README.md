@@ -8,7 +8,7 @@ I wanted to make the code easier to read and the game easier to play on my phone
 
 ## Playing on your phone
 
-Pick **Mobile** on the title screen, choose a text size and tap the box of paperclips.
+Pick **Mobile** on the title screen, choose a text size and tap **Make Paperclips** or the box.
 
 The message board stays at the top. Swipe down on the messages to read earlier ones. Tap the text or **Log** to see the full message history, mute the music or reduce motion. Home, Lab, Projects and Systems stay in the same spot as you unlock them.
 
