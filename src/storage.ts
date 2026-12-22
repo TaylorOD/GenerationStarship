@@ -504,6 +504,14 @@ export function load(slot = '') {
 		research.projects[i].flag = loadProjectsFlags[i];
 	}
 
+	// Earlier builds rearmed Limerick on every reload, even after purchase.
+	const limerick = research.project218;
+	// Xavier can be purchased again, but it must never be offered twice at once.
+	research.project219.uses = loadProjectsActive.includes(research.project219.id)
+		? 0
+		: 1;
+	limerick.uses =
+		limerick.flag || loadProjectsActive.includes(limerick.id) ? 0 : 1;
 	Object.assign(research.project133, threnodyLabel());
 	if (
 		research.project215.flag ||
@@ -512,6 +520,7 @@ export function load(slot = '') {
 		research.project216.priceTag =
 			'(' + computer.standardOps.toLocaleString() + ' ops)';
 	for (let i = 0; i < research.projects.length; i++) {
+		if (research.projects[i] === limerick && limerick.flag) continue;
 		if (loadProjectsActive.indexOf(research.projects[i].id) >= 0) {
 			displayProject(research.projects[i]);
 			research.activeProjects.push(research.projects[i]);
