@@ -34,7 +34,10 @@ test('accessible names and contrast across the mobile game', async (t) => {
 		assert.deepEqual(violations, [], label + ' ' + JSON.stringify(violations));
 	}
 	await page.goto('http://mobile.test/index.html');
-	await page.getByLabel('Theme').selectOption('mobile');
+	assert.equal(
+		await page.evaluate(() => document.documentElement.dataset.theme),
+		'mobile',
+	);
 	await page.addScriptTag({ path: axe });
 	await scan('title');
 	await page.getByRole('link', { name: 'Player guide' }).click();
