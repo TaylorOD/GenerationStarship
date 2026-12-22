@@ -63,7 +63,11 @@ export function initLoop() {
 }
 
 function tick() {
-	if (business.clips > 0 || run.ticks > 0 || business.margin != 0.25) {
+	// The title card advances the milestone to 16. Credits keep their own clock.
+	if (
+		run.milestoneFlag < 16 &&
+		(business.clips > 0 || run.ticks > 0 || business.margin != 0.25)
+	) {
 		run.ticks++;
 	}
 

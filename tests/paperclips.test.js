@@ -259,6 +259,11 @@ test('compare the original patch with the modules', async (t) => {
 			}
 			// Original saves omitted Harvester Drone Production.
 			const saved = JSON.parse(expected.save.saveGame);
+			// This fixture starts after the credits title. Only the original clock adds five seconds.
+			if (phase === 'ending') {
+				saved.ticks -= 500;
+				expected.text = expected.text.replace('[00:00:40]', '[00:00:35]');
+			}
 			saved.probeHarv = 0;
 			expected.save.saveGame = JSON.stringify(saved);
 			assert.deepEqual(actual, expected);
@@ -412,6 +417,48 @@ test('compare the original patch with the modules', async (t) => {
 			await page.close();
 		},
 	);
+	await t.test('only the credits title stops the timer', async () => {
+		const { page } = await openGame(browser, false);
+		await page.evaluate(async () => {
+			const { computer, run, business, research, fleet } =
+				await import('./src/state.js');
+			Object.assign(run, {
+				humanFlag: 0,
+				ticks: 1759800,
+				dismantle: 7,
+				endTimer6: 400,
+				milestoneFlag: 15,
+				finalClips: 100,
+				welcomeIndex: 100,
+			});
+			business.clips = 3e55;
+			business.wire = 0;
+			research.project216.flag = 1;
+			fleet.spaceFlag = 1;
+			computer.processors = 0;
+			computer.memory = 0;
+		});
+		const advance = (ms) => page.evaluate((ms) => window.advance(ms), ms);
+		const timer = page.locator('#readoutClock');
+		await advance(990);
+		assert.equal(await timer.textContent(), '[04:53:18]');
+		await advance(10);
+		assert.equal(await timer.textContent(), '[04:53:19]');
+		assert.equal(
+			await page.locator('#readout1').textContent(),
+			'Universal Paperclips',
+		);
+		await advance(5500);
+		assert.equal(await timer.textContent(), '[04:53:19]');
+		assert.match(
+			await page.locator('#readout1').textContent(),
+			/Everybody House Games/,
+		);
+		await page.reload();
+		await advance(1500);
+		assert.equal(await timer.textContent(), '[04:53:19]');
+		await page.close();
+	});
 	await t.test('repeated output only changes the DOM once', async () => {
 		const changes = await current.page.evaluate(async () => {
 			const { bindOutput } = await import('./src/render.js');
