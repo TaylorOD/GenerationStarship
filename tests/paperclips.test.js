@@ -324,7 +324,7 @@ test('compare the original patch with the modules', async (t) => {
 				await page.goto(origin + 'index.html');
 				await page.getByLabel('Theme').selectOption(theme);
 				await page.locator('a img').click();
-				await page.waitForURL(origin + 'index2.html');
+				await page.waitForURL(origin + 'play.html');
 				await page.reload();
 				assert.equal(
 					await page.evaluate(
@@ -665,8 +665,10 @@ test('compare the original patch with the modules', async (t) => {
 			savePrestige: JSON.stringify({ prestigeU: 5, prestigeS: 6 }),
 		};
 		await page.evaluate((old) => Object.assign(localStorage, old), old);
+		await page.goto(origin + 'index2.html');
+		await page.waitForURL(origin + 'play.html');
 		await page.goto(origin + 'game.html');
-		await page.waitForURL(origin + 'index2.html');
+		await page.waitForURL(origin + 'play.html');
 		await page.locator('#btnMakePaperclip').click();
 		const data = await page.evaluate(() => {
 			window.advance(5000);

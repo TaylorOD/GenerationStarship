@@ -39,7 +39,7 @@ for (const engine of [chromium, firefox, webkit]) {
 			await page.goto(origin + '/index.html');
 			await page.getByLabel('Theme').selectOption(theme);
 			await page.locator('a img').click();
-			await page.waitForURL('**/index2.html');
+			await page.waitForURL('**/play.html');
 			await page.evaluate(() => window.advance(500));
 			const make = page.locator('#btnMakePaperclip');
 			assert.equal(

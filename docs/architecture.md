@@ -2,7 +2,7 @@
 
 ## From a click to a clip
 
-1. [The title screen](../index.html) opens [the game](../index2.html). Both pages load [theme.ts](../src/theme.ts), which stores the display choice under `paperclips:theme`.
+1. [The title screen](../index.html) opens [the game](../play.html). Both pages load [theme.ts](../src/theme.ts), which stores the display choice under `paperclips:theme`.
 2. [main.ts](../src/main.ts) passes the browser to [startGame](../src/simulation.ts) and attaches [actions](../src/actions.ts). The Make Paperclip button uses `data-action="clipClick1"`.
 3. [clipClick](../src/clippers.ts) uses wire and updates inventory in the business group. [state.ts](../src/state.ts) defines nine groups that the game shares. [defaults.ts](../src/defaults.ts) and the individual systems set their starting values.
 4. [loop.ts](../src/loop.ts) runs production every 10 ms and the slower sales and save checks every 100 ms. [scheduler.ts](../src/scheduler.ts) owns timer intervals. Browser timers can slow down in a background tab. Tests use the same callbacks with a manual clock.
