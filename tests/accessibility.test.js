@@ -66,12 +66,18 @@ test('accessible names and contrast across the mobile game', async (t) => {
 	await scan('wire available');
 	await page.locator('#storyToggle').click();
 	await scan('history');
+	const gear = page.getByRole('button', { name: 'Settings', exact: true });
+	await gear.click();
+	await scan('settings');
 	await page.getByLabel('Mute music').check();
 	await page.getByLabel('Reduce motion').check();
 	assert.equal(
 		await page.evaluate(() => localStorage.getItem('paperclips:mute')),
 		'true',
 	);
+	await page.keyboard.press('Escape');
+	await page.locator('dialog').waitFor({ state: 'hidden' });
+	assert.equal(await page.locator('#storyHistory').isVisible(), true);
 	if (process.env.REVIEW) await page.screenshot({ path: '../shots/log.png' });
 	await page.keyboard.press('Escape');
 	assert.equal(

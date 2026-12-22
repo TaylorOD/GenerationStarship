@@ -1,5 +1,5 @@
 import { present } from './presentation.js';
-import { soundtrack } from './soundtrack.js';
+
 import { announce } from './announcements.js';
 const lines = document.createElement('div');
 let following = true;
@@ -82,28 +82,7 @@ export function mountHistory() {
 	panel.ariaLabel = 'Recent messages, newest first';
 	panel.hidden = true;
 	panel.tabIndex = 0;
-	const mute = document.createElement('input');
-	mute.type = 'checkbox';
-	mute.checked = soundtrack.muted;
-	mute.onchange = () => {
-		soundtrack.muted = mute.checked;
-		localStorage.setItem('paperclips:mute', String(mute.checked));
-	};
-	const label = document.createElement('label');
-	label.append(mute, 'Mute music');
-	const steady = document.createElement('input');
-	steady.type = 'checkbox';
-	steady.checked = localStorage.getItem('paperclips:steady') === 'true';
-	function applyMotion() {
-		document.documentElement.classList.toggle('steady', steady.checked);
-	}
-	steady.onchange = () => {
-		localStorage.setItem('paperclips:steady', String(steady.checked));
-		applyMotion();
-	};
-	applyMotion();
-	const motionLabel = document.createElement('label');
-	motionLabel.append(steady, 'Reduce motion');
+	const gear = document.getElementById('settingsButton')!;
 	const jumps = document.createElement('div');
 	jumps.className = 'storyJumps';
 	jumps.hidden = true;
@@ -118,7 +97,7 @@ export function mountHistory() {
 		};
 		jumps.append(button);
 	}
-	panel.append(label, motionLabel, entries, jumps);
+	panel.append(entries, jumps);
 	const size = new ResizeObserver(() => {
 		jumps.hidden =
 			panel.scrollHeight - jumps.offsetHeight <= panel.clientHeight;
@@ -149,7 +128,11 @@ export function mountHistory() {
 	}
 	toggle.onclick = () => show(panel.hidden);
 	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape' && !panel.hidden) {
+		if (
+			e.key === 'Escape' &&
+			!panel.hidden &&
+			!document.querySelector('dialog[open]')
+		) {
 			show(false);
 			toggle.focus();
 		}
@@ -209,7 +192,7 @@ export function mountHistory() {
 	function sync() {
 		show(false);
 		if (document.documentElement.dataset.theme === 'mobile') {
-			board.prepend(toggle);
+			board.prepend(toggle, gear);
 			board.append(clock, lines);
 			recent.append(previousMessages, latest);
 			lines.append(archive, recent);
@@ -224,6 +207,7 @@ export function mountHistory() {
 				lines.remove();
 				archive.replaceChildren();
 			}
+			document.body.append(gear);
 			toggle.remove();
 			panel.remove();
 		}

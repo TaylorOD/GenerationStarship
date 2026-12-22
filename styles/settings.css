@@ -1,0 +1,126 @@
+#settingsButton {
+	position: fixed;
+	z-index: 10;
+	bottom: max(8px, env(safe-area-inset-bottom));
+	right: max(8px, env(safe-area-inset-right));
+	width: 44px;
+	height: 44px;
+	display: inline-grid;
+	place-items: center;
+	border: 1px solid var(--edge, #566475);
+	border-radius: 50%;
+	background: var(--panel, #26353f);
+	color: var(--ink, #fff);
+	cursor: pointer;
+	touch-action: manipulation;
+	padding: 0;
+	margin: 0;
+}
+body:has(.frame) #settingsButton {
+	position: absolute;
+	top: max(1rem, env(safe-area-inset-top));
+	right: max(1rem, env(safe-area-inset-right));
+	bottom: auto;
+}
+body:has(.frame) .frame {
+	padding-top: max(64px, env(safe-area-inset-top));
+	box-sizing: border-box;
+}
+#consoleDiv #settingsButton {
+	position: static;
+	vertical-align: top;
+	border: none;
+	background: transparent;
+	color: var(--accent);
+	outline-offset: -4px;
+}
+#settingsButton:focus-visible,
+#preferences :focus-visible {
+	outline: 3px solid var(--focus, #50bcff);
+	outline-offset: -3px;
+}
+#preferences {
+	box-sizing: border-box;
+	width: min(24rem, 94vw);
+	max-width: 94vw;
+	max-height: 90dvh;
+	overflow: auto;
+	overscroll-behavior: contain;
+	border-radius: 1rem;
+	border: 1px solid var(--edge, #495c68);
+	background: var(--surface, #15171c);
+	color: var(--ink, white);
+	padding: 0 1rem 1rem;
+	color-scheme: dark;
+	font:
+		500 max(1rem, 16px)/1.35 system-ui,
+		sans-serif;
+	text-align: left;
+}
+#preferences::backdrop {
+	background: rgb(0 6 10 / 0.73);
+}
+#preferences h2 {
+	font:
+		700 1.16em/1.3 system-ui,
+		sans-serif;
+	margin: 0;
+	color: inherit;
+}
+#preferences label,
+#preferences .settingsHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4em;
+	flex-wrap: wrap;
+	padding: 0.6rem 0;
+	border-bottom: 1px solid var(--edge, #495c68);
+	min-height: 44px;
+}
+#preferences .settingsHead {
+	position: sticky;
+	top: 0;
+	background: inherit;
+	z-index: 1;
+}
+#preferences :is(select, button) {
+	font: inherit;
+	min-height: 44px;
+	border-radius: 0.6rem;
+	max-width: 100%;
+	padding: 0.4em 0.7em;
+	border: 1px solid var(--edge, #657986);
+	color: inherit;
+	background: var(--panel, #22313c);
+	cursor: pointer;
+}
+#preferences #doneSettings {
+	background: var(--accent, #92efd0);
+	color: #08181e;
+	font-weight: bold;
+}
+#preferences input[type='checkbox'] {
+	width: 26px;
+	height: 26px;
+	accent-color: var(--accent, #92efd0);
+}
+:root[data-theme='paper'] #preferences {
+	color-scheme: light;
+}
+:root:not([data-theme='mobile']) #preferences .mobileSize {
+	display: none;
+}
+:root.steady .pulsate {
+	animation: none;
+}
+@media (max-height: 480px), (max-width: 360px) {
+	#preferences .settingsHead {
+		position: static;
+	}
+}
+@media (max-width: 375px) {
+	:root[data-theme='mobile'] #consoleDiv:has(#storyToggle)::after {
+		display: none;
+	}
+}

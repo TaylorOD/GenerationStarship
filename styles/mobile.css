@@ -1148,21 +1148,6 @@
 		padding: 0;
 		list-style: none;
 	}
-	& #storyHistory label {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		min-height: 48px;
-		margin-right: 1rem;
-	}
-	& #storyHistory input {
-		width: 24px;
-		height: 24px;
-		accent-color: var(--accent);
-	}
-	& #storyHistory label:has(:focus-visible) {
-		outline: 2px solid var(--accent);
-	}
 	& .skipNav {
 		position: fixed;
 		left: 0;
