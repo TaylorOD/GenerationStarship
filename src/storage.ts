@@ -19,6 +19,7 @@ import { refresh } from './refresh.js';
 import { restoreInvestmentRisk } from './investments.js';
 import { restoreMessages } from './messages.js';
 import { countProbeTrust } from './probes.js';
+import { restoreTournament, tournamentSnapshot } from './tournaments.js';
 import { reset } from './reset.js';
 
 // Preserve the original field names and exclude transient UI and timer references.
@@ -281,6 +282,7 @@ function capture() {
 		),
 	};
 
+	Object.assign(records.saveGame, tournamentSnapshot());
 	return records;
 }
 type Records = ReturnType<typeof capture>;
@@ -489,6 +491,7 @@ export function load(slot = '') {
 	}
 
 	refresh();
+	restoreTournament(loadGame);
 	restoreMessages(slot);
 
 	if (!slot && run.resetFlag != 2) {
