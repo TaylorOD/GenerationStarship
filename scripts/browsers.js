@@ -98,6 +98,7 @@ for (const engine of [chromium, firefox, webkit]) {
 			assert.ok(elapsed < 2500, label + ' exceeded the 2500 ms budget');
 			const save = await page.evaluate(() => JSON.parse(localStorage.saveGame));
 			assert.equal(save.clips, 5);
+			const fiveClips = await page.evaluate(() => ({ ...localStorage }));
 			expected ??= save;
 			assert.deepEqual(save, expected, label + ' changed the saved game');
 			await page.reload();
@@ -184,9 +185,11 @@ for (const engine of [chromium, firefox, webkit]) {
 					'Previous message',
 				);
 				// Start the screenshot scenario with the original five clip fixture.
-				await page.evaluate(() =>
-					localStorage.removeItem('paperclips:messages:'),
-				);
+				await page.evaluate((fixture) => {
+					window.dispatchEvent(new Event('pagehide'));
+					localStorage.clear();
+					Object.assign(localStorage, fixture);
+				}, fiveClips);
 				await page.reload();
 			}
 			await captureStages(page, theme, engine.name());
