@@ -102,10 +102,12 @@ export function generateGrid() {
 	tournament.payoffBA = tournament.payoffGrid.valueBA;
 	tournament.payoffBB = tournament.payoffGrid.valueBB;
 
-	const choiceIndex = Math.floor(
-		Math.random() * tournament.choiceANames.length,
-	);
+	gridChoice = Math.floor(Math.random() * tournament.choiceANames.length);
 
+	paintGrid(gridChoice);
+}
+let gridChoice = 0;
+function paintGrid(choiceIndex: number) {
 	ui.vLabela.textContent = String(tournament.choiceANames[choiceIndex]);
 	ui.vLabelb.textContent = String(tournament.choiceBNames[choiceIndex]);
 	ui.hLabela.textContent = String(tournament.choiceANames[choiceIndex]);
@@ -140,6 +142,7 @@ export function newTourney() {
 	tournament.high = 0;
 	tournament.tournamentInProgress = 1;
 	tournament.currentRound = 0;
+	tournament.roundMoveCount = 0;
 	tournament.rounds =
 		tournament.strategies.length * tournament.strategies.length;
 	for (let i = 0; i < tournament.strategies.length; i++) {
@@ -433,9 +436,17 @@ export function calcPayoff(hm: number, vm: number) {
 	}
 }
 
-export function round(roundNum: number) {
-	roundSetup();
-	roundLoop();
+let cancelMove: (() => void) | undefined;
+export function round(roundNum: number, resume = false) {
+	if (resume) {
+		// The saved move already contributed to the score.
+		pickStrats(roundNum);
+		tourneyReport('Round ' + (roundNum + 1));
+		cancelMove = later(roundLoop, cadence.round);
+	} else {
+		roundSetup();
+		roundLoop();
+	}
 
 	function roundSetup() {
 		tournament.roundMoveCount = 0;
@@ -447,9 +458,7 @@ export function round(roundNum: number) {
 	function roundLoop() {
 		if (tournament.roundMoveCount < 10) {
 			runRound();
-			later(function () {
-				clearGrid();
-			}, cadence.round);
+			cancelMove = later(clearGrid, cadence.round);
 		} else {
 			tournament.currentRound++;
 			runTourney();
@@ -462,9 +471,7 @@ export function round(roundNum: number) {
 		ui.payoffCellBA.style.backgroundColor = 'transparent';
 		ui.payoffCellBB.style.backgroundColor = 'transparent';
 
-		later(function () {
-			roundLoop();
-		}, cadence.round);
+		cancelMove = later(roundLoop, cadence.round);
 	}
 
 	function runRound() {
@@ -477,6 +484,88 @@ export function round(roundNum: number) {
 
 		calcPayoff(tournament.horizontalMove, tournament.verticalMove);
 	}
+}
+
+export function tournamentSnapshot() {
+	if (
+		!tournament.tournamentInProgress &&
+		!(tournament.resultsFlag && tournament.autoTournamentUnlocked)
+	)
+		return {};
+	return {
+		gridChoice,
+		tournamentScores: tournament.strategies.map((s) => s.currentScore),
+	};
+}
+
+export function restoreTournament(game: Record<string, unknown>) {
+	cancelMove?.();
+	cancelMove = undefined;
+	tournament.showingResults = false;
+	ui.tournamentResultsTable.style.display = 'none';
+	ui.tournamentTable.style.display = '';
+	ui.btnRunTournament.disabled = true;
+	if (
+		!tournament.tournamentInProgress &&
+		!(tournament.resultsFlag && tournament.autoTournamentUnlocked)
+	)
+		return;
+	const scores = game.tournamentScores;
+	const hasScores =
+		Array.isArray(scores) &&
+		scores.length === tournament.strategies.length &&
+		scores.every((n) => Number.isSafeInteger(n) && n >= 0);
+	tournament.strategies.forEach((strategy, i) => {
+		strategy.currentScore = hasScores ? scores[i] : 0;
+	});
+	const choice = Number(game.gridChoice);
+	gridChoice =
+		Number.isInteger(choice) &&
+		choice >= 0 &&
+		choice < tournament.choiceANames.length
+			? choice
+			: 0;
+	tournament.payoffGrid = {
+		valueAA: tournament.payoffAA,
+		valueAB: tournament.payoffAB,
+		valueBA: tournament.payoffBA,
+		valueBB: tournament.payoffBB,
+	};
+	paintGrid(gridChoice);
+	if (!tournament.tournamentInProgress) {
+		// Rebuild the report without issuing the same Yomi award again.
+		if (hasScores) {
+			pickWinner();
+			populateTourneyReport();
+			tourneyReport('TOURNAMENT RESULTS (roll over for payoff grid)');
+		} else tourneyReport('Tournament complete');
+		displayTourneyReport();
+		return;
+	}
+	if (!hasScores) {
+		// Legacy games saved the paid grid but no scores. Replay it at no cost.
+		tournament.currentRound = 0;
+		tournament.rounds = tournament.strategies.length ** 2;
+		tournament.strategyIndex = 0;
+		if (
+			tournament.autoTournamentUnlocked &&
+			tournament.autoTournamentEnabled &&
+			tournament.pick !== '10'
+		) {
+			runTourney();
+			return;
+		}
+		tournament.roundMoveCount = 0;
+	}
+	if (tournament.roundMoveCount === 0) {
+		ui.btnRunTournament.disabled = false;
+		tourneyReport('Pick strategy, run tournament, gain yomi');
+		return;
+	}
+	// pickStrats increments the vertical index when entering later rows.
+	if (tournament.currentRound >= tournament.strategies.length)
+		tournament.strategyIndex--;
+	round(tournament.currentRound, true);
 }
 
 export function initTournaments() {

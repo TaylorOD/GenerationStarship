@@ -71,9 +71,18 @@ const actions: Record<string, () => void> = {
 	investDeposit,
 	investWithdraw,
 	investUpgrade,
-	runTourney,
-	newTourney,
-	toggleAutoTourney,
+	runTourney: () => {
+		runTourney();
+		save();
+	},
+	newTourney: () => {
+		newTourney();
+		save();
+	},
+	toggleAutoTourney: () => {
+		toggleAutoTourney();
+		save();
+	},
 	makeFarm1: () => makeFarm(1),
 	makeFarm10: () => makeFarm(10),
 	makeFarm100: () => makeFarm(100),

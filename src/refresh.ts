@@ -95,14 +95,15 @@ export function refresh() {
 	ui.newTourneyCost.textContent = String(
 		formatWithCommas(tournament.tournamentCost),
 	);
-	tournament.tournamentInProgress = 0;
+	ui.autoTourneyStatus.textContent = tournament.autoTournamentEnabled
+		? 'ON'
+		: 'OFF';
 	ui.maxTrustDisplay.textContent = String(formatWithCommas(fleet.maxTrust));
 	ui.victoryDiv.style.visibility = 'hidden';
 	ui.probeTrustCostDisplay.textContent = String(
 		formatWithCommas(fleet.probeTrustCost),
 	);
-	tournament.showingResults = false;
-	ui.tournamentResultsTable.style.display = 'none';
+
 	ui.farmCost.textContent = String(formatLargeNumber(industry.farmCost));
 	ui.batteryCost.textContent = String(formatLargeNumber(industry.batteryCost));
 	ui.farmLevel.textContent = String(formatWithCommas(industry.farmLevel));

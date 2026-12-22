@@ -611,6 +611,14 @@ test('compare the original patch with the modules', async (t) => {
 			}
 		},
 	);
+	await t.test(
+		'resume paid rounds, restart automation and preserve OFF',
+		async () => {
+			const { page } = await openGame(browser, false);
+			await checkTournament(page);
+			await page.close();
+		},
+	);
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),
@@ -677,3 +685,72 @@ test('compare the original patch with the modules', async (t) => {
 		assert.deepEqual(errors, []);
 	});
 });
+
+async function checkTournament(page) {
+	const advance = (ms) => page.evaluate((ms) => window.advance(ms), ms);
+	const reload = async () => {
+		await page.reload();
+		await advance(100);
+	};
+	const state = () =>
+		page.evaluate(async () => {
+			const { tournament: t } = await import('./src/state.js');
+			return {
+				level: t.tournamentLevel,
+				round: t.currentRound,
+				yomi: t.yomi,
+				scores: t.strategies.map((s) => s.currentScore),
+				results: t.showingResults,
+				active: t.tournamentInProgress,
+			};
+		});
+	await page.evaluate(async () => {
+		const { tournament: t, computer: c } = await import('./src/state.js');
+		Object.assign(t, {
+			strategyEngineFlag: 1,
+			autoTournamentEnabled: 1,
+			autoTournamentUnlocked: 1,
+		});
+		Object.assign(c, {
+			compFlag: 1,
+			memory: 100,
+			operations: 90000,
+			standardOps: 90000,
+		});
+		(await import('./src/strategy.js')).unlockStrategy(1);
+		window.advance(100);
+		document.querySelector('#btnNewTournament').click();
+	});
+	await reload();
+	assert.equal(await page.locator('#btnRunTournament').isEnabled(), true);
+	await page.evaluate(() => {
+		const picker = document.querySelector('#stratPicker');
+		picker.value = '1';
+		picker.dispatchEvent(new Event('change'));
+		document.querySelector('#btnRunTournament').click();
+	});
+	await advance(2450);
+	const saveNow = () =>
+		page.evaluate(async () => (await import('./src/storage.js')).save());
+	assert.ok(await saveNow());
+	const before = await state();
+	assert.equal(before.round, 2);
+	await page.reload();
+	assert.deepEqual(await state(), before);
+	await advance(2000);
+	const done = await state();
+	assert.ok(done.results && done.yomi > 0);
+	assert.equal(done.level, before.level);
+	assert.ok(await saveNow());
+	await reload();
+	assert.deepEqual(await state(), done);
+	await advance(3000);
+	assert.equal((await state()).level, done.level + 1);
+	await page.evaluate(() =>
+		document.querySelector('#btnToggleAutoTourney').click(),
+	);
+	await reload();
+	assert.equal(await page.locator('#autoTourneyStatus').textContent(), 'OFF');
+	await advance(8200);
+	assert.equal((await state()).level, done.level + 1);
+}
