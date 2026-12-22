@@ -316,7 +316,8 @@ function valid(records: Records) {
 		const value = game[stored],
 			initial = read();
 		// The picker returns strings, but older saves also contain numeric choices.
-		if (stored === 'pick' && Number.isFinite(value)) continue;
+		if ((stored === 'pick' || stored === 'sliderPos') && Number.isFinite(value))
+			continue;
 		if (typeof initial === 'string' && typeof value !== 'string') return false;
 		if (typeof initial === 'boolean' && typeof value !== 'boolean')
 			return false;
@@ -449,6 +450,8 @@ export function load(slot = '') {
 	}
 	countProbeTrust();
 	restoreInvestmentRisk(loadGame.riskiness);
+	host.inputs.swarmBalance = String(industry.swarmSliderPosition);
+	host.setSwarmBalance?.(host.inputs.swarmBalance);
 	for (const project of research.activeProjects) project.element?.remove();
 	research.activeProjects.length = 0;
 	tournament.strategies.length = 1;

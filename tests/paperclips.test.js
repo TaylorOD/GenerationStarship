@@ -528,6 +528,33 @@ test('compare the original patch with the modules', async (t) => {
 		);
 		assert.deepEqual(errors, []);
 	});
+	await t.test('swarm balance survives an immediate reload', async () => {
+		const { page } = await openGame(browser, false);
+		await page.evaluate(async () => {
+			const { run, industry, computer } = await import('./src/state.js');
+			run.humanFlag = 0;
+			industry.swarmFlag = computer.compFlag = 1;
+			industry.harvesterLevel = 500;
+			industry.wireDroneLevel = 500;
+			window.advance(500);
+			const slider = document.querySelector('#slider');
+			slider.value = '75';
+			slider.dispatchEvent(new Event('change'));
+		});
+		await page.reload();
+		assert.deepEqual(
+			await page.evaluate(async () => {
+				const { industry } = await import('./src/state.js');
+				window.advance(500);
+				return [
+					document.querySelector('#slider').value,
+					industry.swarmSliderPosition,
+				];
+			}),
+			['75', '75'],
+		);
+		await page.close();
+	});
 	await t.test('touch controls', async () => {
 		const { page, errors } = await openGame(
 			browser,

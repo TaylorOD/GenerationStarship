@@ -17,6 +17,11 @@ const picker = elements.stratPicker as HTMLSelectElement;
 
 export const browser: Platform = {
 	inputs: playerInputs(),
+	setSwarmBalance(value) {
+		present(() => {
+			(elements.slider as HTMLInputElement).value = value;
+		});
+	},
 	setInvestmentRisk(value) {
 		present(() => {
 			investmentRisk.value = value;
