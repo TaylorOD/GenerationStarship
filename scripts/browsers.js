@@ -42,6 +42,18 @@ for (const engine of [chromium, firefox, webkit]) {
 			await page.waitForURL('**/play.html');
 			await page.evaluate(() => window.advance(500));
 			const make = page.locator('#btnMakePaperclip');
+			if (
+				theme === 'mobile' &&
+				(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches))
+			) {
+				const selectable = (locator) =>
+					locator.evaluate((el) => {
+						const style = getComputedStyle(el);
+						return (style.userSelect || style.webkitUserSelect) !== 'none';
+					});
+				assert.equal(await selectable(make), false);
+				assert.equal(await selectable(page.locator('.storyLines')), true);
+			}
 			assert.equal(
 				await page.evaluate(() => document.documentElement.dataset.theme),
 				theme,
