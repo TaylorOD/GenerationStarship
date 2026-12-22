@@ -46,6 +46,12 @@ async function openGame(browser, legacy, viewport, hasTouch = false) {
 		}[file.split('.').pop()];
 		return route.fulfill({ contentType: type, body: cache.get(key) });
 	});
+	// Run original parity scenarios with the original layout.
+	if (!legacy)
+		await page.addInitScript(() => {
+			if (!localStorage.getItem('paperclips:theme'))
+				localStorage.setItem('paperclips:theme', 'classic');
+		});
 	await page.addInitScript(testClock);
 	await page.goto(origin + 'index.html');
 	await page.locator('a img').click({ timeout: 4000 });
