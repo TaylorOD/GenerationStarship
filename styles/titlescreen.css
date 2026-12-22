@@ -42,3 +42,18 @@ body {
 	outline: 3px solid #55bcff;
 	outline-offset: 3px;
 }
+
+.credits {
+	color: var(--ink, #e7eaef);
+	font:
+		0.875rem/1.65 system-ui,
+		sans-serif;
+	text-align: center;
+	text-wrap: balance;
+	padding: 1rem 0.6rem max(1rem, env(safe-area-inset-bottom));
+	border-top: 1px solid var(--edge, #46505b);
+	max-width: 96vw;
+}
+.credits strong {
+	font-weight: 650;
+}
