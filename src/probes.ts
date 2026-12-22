@@ -74,7 +74,7 @@ export function adjustProbe(
 }
 
 export function makeProbe() {
-	if (business.unusedClips > fleet.probeCost) {
+	if (business.unusedClips >= fleet.probeCost) {
 		business.unusedClips = business.unusedClips - fleet.probeCost;
 		ui.unusedClipsDisplay.textContent = String(
 			formatLargeNumber(business.unusedClips),
