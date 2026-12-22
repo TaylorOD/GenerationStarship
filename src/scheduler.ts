@@ -1,5 +1,5 @@
 import { calculate } from './presentation.js';
-// Use the original browser cadences. A throttled tab must not replay missed turns.
+// Use the original browser cadences.
 export const cadence = {
 	combat: 16,
 	production: 10,
@@ -17,7 +17,7 @@ type Stop = () => void;
 export interface Clock {
 	schedule(task: Task, delay: number, repeat: boolean): Stop;
 }
-const browserClock: Clock = {
+export const browserClock: Clock = {
 	schedule(task, delay, repeat) {
 		if (repeat) {
 			const id = setInterval(task, delay);
@@ -59,6 +59,9 @@ export class ManualClock implements Clock {
 			}
 		}
 		this.time = target;
+	}
+	get now() {
+		return this.time;
 	}
 	get pending() {
 		return this.jobs.size;
