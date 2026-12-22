@@ -4,9 +4,7 @@ import { control } from './components.js';
 import { run, business } from './state.js';
 import { awaySince, currentSave, save } from './storage.js';
 
-function enabled() {
-	return localStorage.getItem('paperclips:progress') !== 'false';
-}
+import { backgroundEnabled as enabled } from './settings.js';
 
 function showProgress(total: number, skip: () => void) {
 	const dialog = document.createElement('dialog');
@@ -115,6 +113,7 @@ export function mountProgress(clock: AwayClock) {
 		}
 		if (remaining < 1000) return finish();
 		clock.pause();
+		run.untimed = true;
 		browser.replaying = true;
 		total = remaining;
 		checkpoint = performance.now() + 5000;

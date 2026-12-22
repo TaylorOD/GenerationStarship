@@ -1,7 +1,10 @@
 import { run, business, computer, research, fleet, industry } from './state.js';
 import { displayMessage } from './messages.js';
-import { formatDuration } from './clock.js';
+import { formatDuration, isUntimed } from './clock.js';
 
+function milestone(text: string) {
+	return isUntimed() ? text : text + ' in ' + formatDuration(run.ticks);
+}
 export function milestoneCheck() {
 	if (run.milestoneFlag == 0 && business.funds >= 5) {
 		run.milestoneFlag = run.milestoneFlag + 1;
@@ -10,11 +13,11 @@ export function milestoneCheck() {
 
 	if (run.milestoneFlag == 1 && Math.ceil(business.clips) >= 500) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage('500 clips created in ' + formatDuration(run.ticks));
+		displayMessage(milestone('500 clips created'));
 	}
 	if (run.milestoneFlag == 2 && Math.ceil(business.clips) >= 1000) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage('1,000 clips created in ' + formatDuration(run.ticks));
+		displayMessage(milestone('1,000 clips created'));
 	}
 
 	if (
@@ -36,34 +39,30 @@ export function milestoneCheck() {
 
 	if (run.milestoneFlag == 3 && Math.ceil(business.clips) >= 10000) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage('10,000 clips created in ' + formatDuration(run.ticks));
+		displayMessage(milestone('10,000 clips created'));
 	}
 	if (run.milestoneFlag == 4 && Math.ceil(business.clips) >= 100000) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage('100,000 clips created in ' + formatDuration(run.ticks));
+		displayMessage(milestone('100,000 clips created'));
 	}
 	if (run.milestoneFlag == 5 && Math.ceil(business.clips) >= 1000000) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage('1,000,000 clips created in ' + formatDuration(run.ticks));
+		displayMessage(milestone('1,000,000 clips created'));
 	}
 
 	if (run.milestoneFlag == 6 && research.project35.flag == 1) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage('Full autonomy attained in ' + formatDuration(run.ticks));
+		displayMessage(milestone('Full autonomy attained'));
 	}
 
 	if (run.milestoneFlag == 7 && Math.ceil(business.clips) >= 1000000000000) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'One Trillion Clips Created in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('One Trillion Clips Created'));
 	}
 
 	if (run.milestoneFlag == 8 && Math.ceil(business.clips) >= 1000000000000000) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'One Quadrillion Clips Created in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('One Quadrillion Clips Created'));
 	}
 
 	if (
@@ -71,9 +70,7 @@ export function milestoneCheck() {
 		Math.ceil(business.clips) >= 1000000000000000000
 	) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'One Quintillion Clips Created in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('One Quintillion Clips Created'));
 	}
 
 	if (
@@ -81,9 +78,7 @@ export function milestoneCheck() {
 		Math.ceil(business.clips) >= 1000000000000000000000
 	) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'One Sextillion Clips Created in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('One Sextillion Clips Created'));
 	}
 
 	if (
@@ -91,9 +86,7 @@ export function milestoneCheck() {
 		Math.ceil(business.clips) >= 1000000000000000000000000
 	) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'One Septillion Clips Created in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('One Septillion Clips Created'));
 	}
 
 	if (
@@ -101,23 +94,17 @@ export function milestoneCheck() {
 		Math.ceil(business.clips) >= 1000000000000000000000000000
 	) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'One Octillion Clips Created in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('One Octillion Clips Created'));
 	}
 
 	if (run.milestoneFlag == 13 && fleet.spaceFlag == 1) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'Terrestrial resources fully utilized in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('Terrestrial resources fully utilized'));
 	}
 
 	if (run.milestoneFlag == 14 && business.clips >= industry.totalMatter) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'Universal Paperclips achieved in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('Universal Paperclips achieved'));
 	}
 
 	if (
@@ -127,8 +114,6 @@ export function milestoneCheck() {
 		business.wire < 1
 	) {
 		run.milestoneFlag = run.milestoneFlag + 1;
-		displayMessage(
-			'Universal Paperclips achieved in ' + formatDuration(run.ticks),
-		);
+		displayMessage(milestone('Universal Paperclips achieved'));
 	}
 }

@@ -35,6 +35,7 @@ export function initDefaults() {
 	business.income = 0;
 	business.incomeTracker = [0];
 	run.ticks = 0;
+	run.untimed = false;
 	business.marketing = 1;
 	business.marketingLevel = 1;
 	computer.processors = 1;

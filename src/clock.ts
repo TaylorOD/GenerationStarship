@@ -1,4 +1,4 @@
-import { ui } from './ui.js';
+import { ui, host } from './ui.js';
 import { run } from './state.js';
 
 export function formatDuration(elapsed: number) {
@@ -16,10 +16,18 @@ export function formatDuration(elapsed: number) {
 	return hourText + minuteText + secondText;
 }
 
+export function isUntimed() {
+	return run.untimed || host.backgroundProgress;
+}
 export function updateClock(ticks: number) {
 	const elapsed = ticks / 100;
 	const seconds = Math.floor((elapsed % 3600) % 60);
 
+	if (isUntimed()) {
+		ui.readoutClock.textContent = '[Untimed]';
+		run.previousSecond = -1;
+		return elapsed;
+	}
 	if (seconds != run.previousSecond) {
 		run.previousSecond = seconds;
 		const hours = Math.floor(elapsed / 3600);
