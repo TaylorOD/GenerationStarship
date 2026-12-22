@@ -137,6 +137,28 @@
 		overflow-wrap: anywhere;
 		outline-offset: -3px;
 	}
+	& .storyJumps:not([hidden]) {
+		position: sticky;
+		bottom: 0;
+		display: flex;
+		gap: 0.5rem;
+		padding-block: 6px;
+		background: var(--surface);
+		border-top: 1px solid var(--edge);
+	}
+	& .storyJumps button {
+		flex: 1;
+		min-height: 44px;
+		border: 1px solid var(--edge);
+		border-radius: 0.7rem;
+		font: 600 1rem/1.2 var(--font);
+		color: var(--accent);
+		background: var(--panel);
+		touch-action: manipulation;
+	}
+	& .storyJumps button:active {
+		background: var(--stripe);
+	}
 	& #storyHistory li {
 		border-bottom: 1px solid var(--edge);
 		padding: 0.75em 0;

@@ -72,7 +72,14 @@ export async function checkStoryScroll(page) {
 		await swipe(page, log, false);
 		assert.ok((await offset(log)) > 15, 'swipe in history ' + width);
 
-		await log.evaluate((el) => (el.scrollTop = el.scrollHeight));
+		await log.getByRole('button', { name: /Oldest/ }).tap();
+		assert.ok(
+			await log.evaluate(
+				(el) => el.scrollHeight - el.clientHeight - el.scrollTop < 1,
+			),
+		);
+		await log.getByRole('button', { name: /Newest/ }).tap();
+		assert.equal(await offset(log), 0);
 		assert.equal(await log.getByText('Message 1', { exact: true }).count(), 1);
 		assert.equal(await log.locator('li').count(), messages + incoming);
 		assert.equal(await log.locator('li').last().textContent(), welcome);
