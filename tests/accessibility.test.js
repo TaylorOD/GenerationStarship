@@ -37,7 +37,7 @@ test('accessible names and contrast across the mobile game', async (t) => {
 	await page.getByLabel('Theme').selectOption('mobile');
 	await page.addScriptTag({ path: axe });
 	await scan('title');
-	await page.locator('a img').click();
+	await page.getByText('Make Paperclips', { exact: true }).click();
 	await page.waitForURL('**/play.html');
 	await page.addScriptTag({ path: axe });
 	await scan('opening');
