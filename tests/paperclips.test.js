@@ -663,6 +663,36 @@ test('compare the original patch with the modules', async (t) => {
 		);
 		await page.close();
 	});
+	await t.test('project dot tracks what the player can buy', async () => {
+		const { page } = await openGame(browser, false);
+		await page.evaluate(async () => {
+			document.documentElement.dataset.theme = 'mobile';
+			const { research, computer, business } = await import('./src/state.js');
+			research.projectsFlag = computer.compFlag = 1;
+			business.clips = 2400;
+			computer.memory = 10;
+			window.advance(100);
+		});
+		const tab = page.locator('[aria-controls="projectsDiv"]');
+		assert.equal(await tab.getAttribute('aria-description'), null);
+		await page.evaluate(async () => {
+			const { computer } = await import('./src/state.js');
+			computer.standardOps = computer.operations = 3000;
+			window.advance(100);
+		});
+		assert.equal(
+			await tab.getAttribute('aria-description'),
+			'Project available to buy',
+		);
+		await tab.click();
+		await page
+			.locator('#projectListTop .projectButton:enabled')
+			.first()
+			.click();
+		await page.evaluate(() => window.advance(100));
+		assert.equal(await tab.getAttribute('aria-description'), null);
+		await page.close();
+	});
 	await t.test('touch controls', async () => {
 		const { page, errors } = await openGame(
 			browser,
