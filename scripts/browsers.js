@@ -190,8 +190,12 @@ for (const engine of [chromium, firefox, webkit]) {
 				await page.reload();
 			}
 			await captureStages(page, theme, engine.name());
+			// Leaving now saves the sample stage. Start fresh for log and investment tests.
+			await Promise.all([
+				page.waitForEvent('load'),
+				page.evaluate(async () => (await import('./src/reset.js')).reset()),
+			]);
 			if (theme === 'mobile' && engine === chromium) {
-				await page.reload();
 				await page.evaluate(() => window.advance(1000));
 				await checkStoryScroll(page);
 			}
