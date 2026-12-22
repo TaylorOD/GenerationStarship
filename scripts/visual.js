@@ -88,6 +88,21 @@ export async function captureStages(page, theme, engine) {
 		business.clipmakerLevel = 1;
 		window.advance(1000);
 	});
+	if (theme === 'mobile') {
+		const [business, manufacturing] = await Promise.all(
+			['#businessDiv', '#manufacturingDiv'].map((id) =>
+				page.locator(id).boundingBox(),
+			),
+		);
+		if (
+			!business ||
+			!manufacturing ||
+			business.y !== manufacturing.y ||
+			Math.abs(business.height - manufacturing.height) > 1 ||
+			Math.abs(business.width - manufacturing.width) > 1
+		)
+			throw Error('Business and Manufacturing should align');
+	}
 	await shot('research');
 	if (theme !== 'mobile') return;
 	await page.setViewportSize({ width: 390, height: 844 });
