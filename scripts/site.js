@@ -3,6 +3,7 @@ for (const file of [
 	'index.html',
 	'index2.html',
 	'play.html',
+	'guide.html',
 	'game.html',
 	'mobile-title.png',
 	'test.mp3',

@@ -1,6 +1,6 @@
 # Universal Paperclips
 
-[Play in your browser](https://www.taylordorsett.com/UniversalPaperclips/) · [Patch notes](https://www.taylordorsett.com/UniversalPaperclips/patchnotes.html)
+[Play in your browser](https://www.taylordorsett.com/UniversalPaperclips/) · [Player guide](https://www.taylordorsett.com/UniversalPaperclips/guide.html) · [Patch notes](https://www.taylordorsett.com/UniversalPaperclips/patchnotes.html)
 
 This is my unofficial patch of [RandomDude4’s unofficial patch](https://github.com/RandomDude4/UniversalPaperclips) of [Universal Paperclips by Frank Lantz](https://www.decisionproblem.com/paperclips/).
 

@@ -75,6 +75,15 @@ body {
 	background: var(--surface, #15171c);
 	color: var(--ink, white);
 }
+.guideLink {
+	color: inherit;
+	padding: 0.65rem 1rem;
+	min-height: 44px;
+	text-underline-offset: 0.22em;
+	font:
+		600 1rem/1.5 system-ui,
+		sans-serif;
+}
 .frame :focus-visible {
 	outline: 3px solid #55bcff;
 	outline-offset: 3px;
