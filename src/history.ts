@@ -195,8 +195,8 @@ export function mountHistory() {
 	function sync() {
 		show(false);
 		if (document.documentElement.dataset.theme === 'mobile') {
-			board.prepend(toggle, gear);
-			board.append(clock, lines);
+			board.prepend(toggle);
+			board.append(clock, gear, lines);
 			recent.append(previousMessages, latest);
 			lines.append(archive, recent);
 			appendOlderMessages();
