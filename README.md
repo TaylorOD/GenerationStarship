@@ -12,7 +12,7 @@ Tap **Make Paperclips** or the box. Open the settings gear on the title screen o
 
 The message board stays at the top. Swipe down on the messages to read earlier ones. Tap the text or **Log** to see the full message history. Home, Lab, Projects and Systems stay in the same spot as you unlock them.
 
-If you prefer the dark layout from RandomDude4’s patch, pick **Classic**. You can also choose **Paper** or **High contrast**.
+Pick **Original** for RandomDude4’s title screen and fixed desktop layout. Tap the box to start. On phones, scroll sideways to reach the other columns. The gear stays available so you can switch back. **Classic** keeps the dark colors and adapts to narrower screens. You can also choose **Paper** or **High contrast**.
 
 ## Saves and resets
 

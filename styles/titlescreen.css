@@ -107,3 +107,24 @@ body {
 .credits strong {
 	font-weight: 650;
 }
+
+:root[data-theme='original'] .frame {
+	position: absolute;
+	inset: 0;
+	display: block;
+	text-align: center;
+	margin: auto;
+	min-height: 0;
+	padding: 0;
+}
+:root[data-theme='original'] .frame img {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	max-height: none;
+	max-width: none;
+	object-fit: fill;
+}
+:root[data-theme='original'] .frame :is(.start span, .guideLink, .credits) {
+	display: none;
+}

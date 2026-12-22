@@ -1,3 +1,4 @@
+import { changedPixels } from '../scripts/visual.js';
 import { testClock } from './test-clock.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -888,6 +889,53 @@ test('compare the original patch with the modules', async (t) => {
 				1,
 			);
 			assert.deepEqual(errors, []);
+			await page.close();
+		},
+	);
+	await t.test(
+		'Original matches RandomDude on a phone and desktop',
+		async () => {
+			const old = await openGame(browser, 'upstream');
+			const game = await openGame(browser, false);
+			const { page } = game;
+			await page.locator('#settingsButton').click();
+			await page.locator('#theme').selectOption('original');
+			await page.locator('#doneSettings').click();
+			for (const path of ['index.html', 'play.html']) {
+				for (const width of [390, 1280]) {
+					for (const sample of [old, game]) {
+						const target = sample.page;
+						await target.setViewportSize({ width, height: 800 });
+						await target.goto(
+							origin +
+								(sample === old && path === 'play.html' ? 'index2.html' : path),
+						);
+						await target.mouse.move(0, 0);
+						await target.evaluate(() => window.advance(500));
+					}
+					assert.ok(await page.locator('#settingsButton').isVisible());
+					assert.equal(await page.locator('#theme').inputValue(), 'original');
+					const shot = {
+						animations: 'disabled',
+						style: '#settingsButton{visibility:hidden!important}',
+					};
+					const difference = await changedPixels(
+						page,
+						await old.page.screenshot(shot),
+						await page.screenshot(shot),
+					);
+					assert.ok(
+						difference <= 100,
+						path + ' ' + width + ' changed ' + difference + ' pixels',
+					);
+				}
+			}
+			await page.locator('#settingsButton').click();
+			await page.locator('#theme').selectOption('mobile');
+			await page.locator('#doneSettings').click();
+			assert.ok(await page.locator('.mobileNav').isVisible());
+			assert.deepEqual(game.errors, []);
+			await old.page.close();
 			await page.close();
 		},
 	);

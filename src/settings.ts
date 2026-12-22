@@ -13,7 +13,7 @@ function mountSettings() {
 	dialog.setAttribute('aria-labelledby', 'settingsTitle');
 	dialog.innerHTML = `
     <div class="settingsHead"><h2 id="settingsTitle">Settings</h2><button type="button" id="doneSettings">Done</button></div>
-    <label>Theme<select aria-label="Theme" id="theme"><option value="mobile">Mobile</option><option value="classic">Classic</option><option value="paper">Paper</option><option value="contrast">High contrast</option></select></label>
+    <label>Theme<select aria-label="Theme" id="theme"><option value="mobile">Mobile</option><option value="original">Original</option><option value="classic">Classic</option><option value="paper">Paper</option><option value="contrast">High contrast</option></select></label>
     <label class="mobileSize">Text size<select aria-label="Text size" id="size"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
     <label>Mute music<input type="checkbox" id="muteMusic"></label>
     <label>Reduce motion<input type="checkbox" id="reduceMotion"></label>
@@ -41,10 +41,19 @@ function mountSettings() {
 	function applyTheme() {
 		const saved = localStorage.getItem(key);
 		const theme =
-			saved === 'classic' || saved === 'paper' || saved === 'contrast'
+			saved === 'original' ||
+			saved === 'classic' ||
+			saved === 'paper' ||
+			saved === 'contrast'
 				? saved
 				: 'mobile';
 		if (root.dataset.theme !== theme) root.dataset.theme = theme;
+		const original = document.querySelector<HTMLLinkElement>('#originalLayout');
+		const modern = document.querySelector<HTMLLinkElement>('#modernLayout');
+		if (original && modern) {
+			original.media = theme === 'original' ? 'all' : 'not all';
+			modern.media = theme === 'original' ? 'not all' : 'all';
+		}
 		picker.value = theme;
 		const value = localStorage.getItem(sizeKey);
 		size.value = value && ['125', '150', '200'].includes(value) ? value : '100';
