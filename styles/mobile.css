@@ -189,7 +189,8 @@
 	}
 	& #readoutClock {
 		position: absolute;
-		right: 0;
+		right: 47px;
+		margin-right: 0 !important;
 		top: 0;
 		line-height: 44px;
 		color: var(--quiet);
@@ -951,7 +952,6 @@
 		}
 		& #readoutClock {
 			font-size: min(0.92rem, 4.6vw);
-			margin-right: 4px !important;
 		}
 		& #storyToggle {
 			font-size: min(0.9rem, 5vw);

@@ -136,6 +136,16 @@ for (const engine of [chromium, firefox, webkit]) {
 						await page
 							.locator('#containerColumns')
 							.evaluate((el) => (el.scrollTop = el.scrollHeight));
+						const gear = await page.locator('#settingsButton').boundingBox();
+						const timer = await page.locator('#readoutClock').boundingBox();
+						assert.ok(
+							gear.width >= 44 &&
+								gear.height >= 44 &&
+								gear.x >= timer.x + timer.width - 1 &&
+								gear.x + gear.width <= width &&
+								gear.y === timer.y,
+							label + ' timer and settings at ' + width,
+						);
 						assert.equal(
 							(await board.boundingBox()).y,
 							0,
