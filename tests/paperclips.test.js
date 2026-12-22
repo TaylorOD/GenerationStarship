@@ -819,6 +819,40 @@ test('compare the original patch with the modules', async (t) => {
 			}
 		},
 	);
+	await t.test(
+		'the game mounts its gear even without a separate theme script',
+		async () => {
+			const { page, errors } = await openGame(browser, false);
+			await page.route('**/play.html', (route) =>
+				route.fulfill({
+					contentType: 'text/html',
+					body: readFileSync('dist/play.html', 'utf8').replace(
+						'<script type="module" src="src/settings.js"></script>',
+						'',
+					),
+				}),
+			);
+			await page.evaluate(() =>
+				localStorage.setItem('paperclips:theme', 'mobile'),
+			);
+			await page.reload();
+			for (const theme of ['classic', 'mobile', 'paper', 'mobile']) {
+				await page.locator('#settingsButton').click();
+				await page.locator('#theme').selectOption(theme);
+				await page.locator('#doneSettings').click();
+				assert.doesNotMatch(
+					await page.locator('body').innerText(),
+					/null|undefined/,
+				);
+			}
+			assert.equal(
+				await page.locator('#consoleDiv #settingsButton').count(),
+				1,
+			);
+			assert.deepEqual(errors, []);
+			await page.close();
+		},
+	);
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),

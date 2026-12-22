@@ -1,5 +1,6 @@
 import {
 	captureStages,
+	checkReadouts,
 	compare,
 	verifyScreenshots,
 	changedPixels,
@@ -61,6 +62,7 @@ for (const engine of [chromium, firefox, webkit]) {
 				theme,
 			);
 			const label = engine.name() + ' ' + theme;
+			await checkReadouts(page, label + ' opening');
 			const screenshot = () =>
 				page.screenshot({
 					animations: 'disabled',
@@ -130,6 +132,7 @@ for (const engine of [chromium, firefox, webkit]) {
 					await page.setViewportSize({ width, height });
 					for (const name of ['Lab', 'Projects', 'Systems', 'Home']) {
 						await page.getByRole('button', { name, exact: true }).click();
+						await checkReadouts(page, label + ' ' + name);
 						await page
 							.locator('#containerColumns')
 							.evaluate((el) => (el.scrollTop = el.scrollHeight));

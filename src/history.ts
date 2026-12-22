@@ -1,3 +1,4 @@
+import { gear } from './settings.js';
 import { present } from './presentation.js';
 
 import { announce } from './announcements.js';
@@ -85,7 +86,6 @@ export function mountHistory() {
 	panel.ariaLabel = 'Recent messages, newest first';
 	panel.hidden = true;
 	panel.tabIndex = 0;
-	const gear = document.getElementById('settingsButton')!;
 	const jumps = document.createElement('div');
 	jumps.className = 'storyJumps';
 	jumps.hidden = true;
