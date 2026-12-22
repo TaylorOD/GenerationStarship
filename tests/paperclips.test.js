@@ -604,6 +604,44 @@ test('compare the original patch with the modules', async (t) => {
 		);
 		await page.close();
 	});
+	await t.test(
+		'Limerick can only be purchased once across reloads',
+		async () => {
+			const { page } = await openGame(browser, false);
+			await page.evaluate(async () => {
+				const { computer, research } = await import('./src/state.js');
+				computer.creativity = 5000000;
+				research.projectsFlag = 1;
+				window.advance(500);
+				(await import('./src/storage.js')).save();
+			});
+			const button = page.locator('#projectButton218');
+			for (let i = 0; i < 2; i++) {
+				await page.reload();
+				await page.evaluate(() => window.advance(1500));
+				assert.equal(await button.count(), 1);
+				assert.equal(await page.locator('#projectButton219').count(), 1);
+			}
+			await button.click();
+			await page.evaluate(async () => {
+				const { research } = await import('./src/state.js');
+				// Simulate an old save that left a duplicate card behind.
+				research.activeProjects.push(research.project218);
+				research.project218.uses = 1;
+				(await import('./src/storage.js')).save();
+			});
+			await page.reload();
+			await page.evaluate(() => window.advance(100));
+			assert.equal(await button.count(), 0);
+			assert.equal(
+				await page.evaluate(
+					async () => (await import('./src/state.js')).computer.creativity,
+				),
+				4000000,
+			);
+			await page.close();
+		},
+	);
 	await t.test('keyboard access', async () => {
 		const { page, errors } = await openGame(browser, false);
 		await page.keyboard.press('Tab');

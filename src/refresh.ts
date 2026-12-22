@@ -125,9 +125,6 @@ export function refresh() {
 		loadThrenody();
 	}
 
-	research.project218.uses = 1;
-	research.project219.uses = 1;
-
 	if (combat.battles.length > 0) {
 		combat.battles.splice(0, 1);
 	}
