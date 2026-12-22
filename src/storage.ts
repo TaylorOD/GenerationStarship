@@ -498,3 +498,18 @@ export function load(slot = '') {
 		reset();
 	}
 }
+
+export function snapshot() {
+	if (blocked.has('')) throw Error('Unreadable current game');
+	return capture();
+}
+export function parseSnapshot(raw: string) {
+	const records = decode(raw);
+	// File imports must carry a complete game, unlike older local saves.
+	if (
+		!records ||
+		!saveFields.every(({ stored }) => Object.hasOwn(records.saveGame, stored))
+	)
+		return;
+	return records;
+}

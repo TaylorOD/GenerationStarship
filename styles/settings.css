@@ -124,3 +124,24 @@ body:has(.frame) .frame {
 		display: none;
 	}
 }
+#saveTransfer h3 {
+	font:
+		700 1em/1.4 system-ui,
+		sans-serif;
+	margin: 1rem 0 0.3rem;
+}
+#saveTransfer button {
+	margin: 0.25rem 0.5rem 0.25rem 0;
+}
+#saveTransfer p {
+	margin: 0.5rem 0;
+	color: inherit;
+	font: inherit;
+	overflow-wrap: anywhere;
+}
+#saveTransfer p:empty {
+	display: none;
+}
+#saveTransfer div button:last-child {
+	border-color: #ed9169;
+}
