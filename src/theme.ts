@@ -5,9 +5,9 @@ const size = document.querySelector<HTMLSelectElement>('#size');
 function applyTheme() {
 	const saved = localStorage.getItem(key);
 	const theme =
-		saved === 'mobile' || saved === 'paper' || saved === 'contrast'
+		saved === 'classic' || saved === 'paper' || saved === 'contrast'
 			? saved
-			: 'classic';
+			: 'mobile';
 	document.documentElement.dataset.theme = theme;
 	const value = localStorage.getItem(sizeKey);
 	const scale = value && ['125', '150', '200'].includes(value) ? value : '100';
