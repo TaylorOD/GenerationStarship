@@ -37,7 +37,9 @@ for (const engine of [chromium, firefox, webkit]) {
 			});
 			await page.addInitScript(testClock);
 			await page.goto(origin + '/index.html');
+			await page.getByRole('button', { name: 'Settings', exact: true }).click();
 			await page.getByLabel('Theme').selectOption(theme);
+			await page.getByRole('button', { name: 'Done', exact: true }).click();
 			await page.locator('a img').click();
 			await page.waitForURL('**/play.html');
 			await page.evaluate(() => window.advance(500));

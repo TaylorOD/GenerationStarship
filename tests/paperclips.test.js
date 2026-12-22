@@ -46,6 +46,12 @@ async function openGame(browser, legacy, viewport, hasTouch = false) {
 		}[file.split('.').pop()];
 		return route.fulfill({ contentType: type, body: cache.get(key) });
 	});
+	// Run original parity scenarios with the original layout.
+	if (!legacy)
+		await page.addInitScript(() => {
+			if (!localStorage.getItem('paperclips:theme'))
+				localStorage.setItem('paperclips:theme', 'classic');
+		});
 	await page.addInitScript(testClock);
 	await page.goto(origin + 'index.html');
 	await page.locator('a img').click({ timeout: 4000 });
@@ -262,7 +268,11 @@ test('compare the original patch with the modules', async (t) => {
 				const before = await original.page.screenshot({
 						animations: 'disabled',
 					}),
-					after = await current.page.screenshot({ animations: 'disabled' });
+					// The original has no floating settings control.
+					after = await current.page.screenshot({
+						animations: 'disabled',
+						style: '#settingsButton {visibility:hidden!important}',
+					});
 				if (process.env.SHOTS)
 					writeFileSync(process.env.SHOTS + '/' + phase + '.png', after);
 				assert.ok(before.equals(after), 'browser screenshots differ');
@@ -322,7 +332,11 @@ test('compare the original patch with the modules', async (t) => {
 				['classic', 'rgb(21, 23, 28)'],
 			]) {
 				await page.goto(origin + 'index.html');
+				await page
+					.getByRole('button', { name: 'Settings', exact: true })
+					.click();
 				await page.getByLabel('Theme').selectOption(theme);
+				await page.getByRole('button', { name: 'Done', exact: true }).click();
 				await page.locator('a img').click();
 				await page.waitForURL(origin + 'play.html');
 				await page.reload();
