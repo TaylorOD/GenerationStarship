@@ -36,6 +36,7 @@ export interface Platform {
 	};
 	showProject: (project: Project) => Output;
 	resetStrategies: () => void;
+	setStrategy?: (value: string) => void;
 	addStrategy: (name: string, index: number) => void;
 	ask: (message: string) => boolean;
 	restart: () => void;

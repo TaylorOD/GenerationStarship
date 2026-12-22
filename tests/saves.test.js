@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { headless } from '../dist/src/headless.js';
 import { startGame } from '../dist/src/simulation.js';
 import { ManualClock, useClock, stopClock } from '../dist/src/scheduler.js';
-import { business } from '../dist/src/state.js';
+import { unlockStrategy } from '../dist/src/strategy.js';
+import { business, tournament } from '../dist/src/state.js';
 import { save, load } from '../dist/src/storage.js';
 test('upgrade old saves, recover a broken snapshot and preserve unreadable data', () => {
 	const data = new Map();
@@ -52,6 +53,30 @@ test('each slot restores its own risk before the next quote, including legacy sa
 			load(slot);
 			clock.advance(100);
 			assert.equal(game.inputs.investmentRisk, choice);
+		}
+	} finally {
+		stopClock();
+	}
+});
+
+test('tournament picks follow the unlocked strategies in each slot', () => {
+	const clock = new ManualClock();
+	useClock(clock);
+	const game = headless();
+	try {
+		startGame(game);
+		tournament.pick = 1;
+		assert.ok(save('1'));
+		unlockStrategy(1);
+		assert.ok(save('2'));
+		for (const [slot, expected] of [
+			['1', '10'],
+			['2', '1'],
+		]) {
+			load(slot);
+			assert.equal(game.inputs.strategy, expected);
+			clock.advance(100);
+			assert.equal(tournament.pick, expected);
 		}
 	} finally {
 		stopClock();

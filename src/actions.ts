@@ -4,6 +4,7 @@ import { control } from './components.js';
 import { revealGrid, revealResults } from './tournaments.js';
 import { toggleWireBuyer, buyWire } from './wire.js';
 import { computeQuantumOperations } from './quantum.js';
+import { host } from './ui.js';
 import { save } from './storage.js';
 import {
 	applyInvestmentRisk,
@@ -96,6 +97,12 @@ const actions: Record<string, () => void> = {
 };
 
 export function initActions() {
+	document.getElementById('stratPicker')!.addEventListener('change', () =>
+		calculate(() => {
+			strategyState.pick = host.inputs.strategy;
+			save();
+		}),
+	);
 	// Save a deliberate selection even if the player reloads before the next tick.
 	document.getElementById('investStrat')!.addEventListener('change', () =>
 		calculate(() => {

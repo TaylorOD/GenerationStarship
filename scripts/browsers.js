@@ -214,6 +214,35 @@ for (const engine of [chromium, firefox, webkit]) {
 					label,
 				);
 			}
+			await page.evaluate(async () => {
+				const { tournament } = await import('./src/state.js');
+				const { unlockStrategy } = await import('./src/strategy.js');
+				tournament.strategyEngineFlag = 1;
+				for (let i = 1; i <= 7; i++) unlockStrategy(i);
+				window.advance(100);
+			});
+			for (const pick of ['7', '0', '10']) {
+				if (theme === 'mobile')
+					await page
+						.getByRole('button', { name: 'Systems', exact: true })
+						.click();
+				await page.locator('#stratPicker').selectOption(pick);
+				await page.reload();
+				assert.equal(
+					await page.locator('#stratPicker').inputValue(),
+					pick,
+					label,
+				);
+				assert.equal(
+					await page.evaluate(async () => {
+						window.advance(5100);
+						const { tournament } = await import('./src/state.js');
+						return tournament.pick;
+					}),
+					pick,
+					label,
+				);
+			}
 			assert.deepEqual(errors, []);
 			console.log(label, 'passed');
 			await page.close();

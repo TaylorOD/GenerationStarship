@@ -43,6 +43,11 @@ export const browser: Platform = {
 			picker.options.length = 2;
 		});
 	},
+	setStrategy(value) {
+		present(() => {
+			picker.value = value;
+		});
+	},
 	addStrategy(name, index) {
 		present(() => picker.add(new Option(name, String(index))));
 	},

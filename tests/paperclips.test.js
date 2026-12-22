@@ -244,6 +244,13 @@ test('compare the original patch with the modules', async (t) => {
 			}
 			const actual = await sample(current, phase);
 			assert.equal(actual.ids.length, 96);
+			if (phase === 'reload' || phase === 'ending') {
+				// The original forgets A100 on reload. Only the saved pick should differ.
+				const game = JSON.parse(expected.save.saveGame);
+				assert.equal(game.pick, '10');
+				game.pick = '1';
+				expected.save.saveGame = JSON.stringify(game);
+			}
 			assert.deepEqual(actual, expected);
 			for (const game of [original, current, upstream])
 				assert.deepEqual(game.errors, []);
