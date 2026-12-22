@@ -475,6 +475,27 @@ test('compare the original patch with the modules', async (t) => {
 		assert.deepEqual(errors, []);
 		await page.close();
 	});
+	await t.test('launch with exactly the probe cost', async () => {
+		const { page } = await openGame(browser, false);
+		await page.evaluate(async () => {
+			const { run, fleet, business } = await import('./src/state.js');
+			run.humanFlag = 0;
+			fleet.spaceFlag = 1;
+			business.unusedClips = fleet.probeCost;
+			window.advance(100);
+		});
+		assert.deepEqual(
+			await page.evaluate(async () => {
+				const { fleet, business } = await import('./src/state.js');
+				const launch = document.querySelector('#btnMakeProbe');
+				launch.click();
+				launch.click();
+				return [fleet.probeLaunchLevel, business.unusedClips];
+			}),
+			[1, 0],
+		);
+		await page.close();
+	});
 	await t.test('keyboard access', async () => {
 		const { page, errors } = await openGame(browser, false);
 		await page.keyboard.press('Tab');
