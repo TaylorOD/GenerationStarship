@@ -145,6 +145,14 @@ body:has(.frame) .frame {
 		display: none;
 	}
 }
+#timingNote {
+	display: block;
+	margin-top: 0.5rem;
+	font:
+		400 0.875em/1.4 system-ui,
+		sans-serif;
+	color: inherit;
+}
 #saveTransfer h3 {
 	font:
 		700 1em/1.4 system-ui,

@@ -3,6 +3,9 @@ import { soundtrack } from './soundtrack.js';
 export const gear =
 	document.querySelector<HTMLButtonElement>('#settingsButton') ??
 	mountSettings();
+export function backgroundEnabled() {
+	return localStorage.getItem('paperclips:progress') === 'true';
+}
 function mountSettings() {
 	const root = document.documentElement;
 	const dialog = document.createElement('dialog');
@@ -14,7 +17,8 @@ function mountSettings() {
     <label class="mobileSize">Text size<select aria-label="Text size" id="size"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
     <label>Mute music<input type="checkbox" id="muteMusic"></label>
     <label>Reduce motion<input type="checkbox" id="reduceMotion"></label>
-    <label>Background progress<input type="checkbox" id="backgroundProgress"></label>`;
+    <label>Background progress<input type="checkbox" id="backgroundProgress" aria-describedby="timingNote"></label>
+<small id="timingNote">Disables the speedrun timer. Once the game catches up, this run stays untimed.</small>`;
 	const gear = document.createElement('button');
 	gear.id = 'settingsButton';
 	gear.type = 'button';
@@ -48,7 +52,7 @@ function mountSettings() {
 		else delete root.dataset.size;
 		mute.checked = soundtrack.muted =
 			localStorage.getItem('paperclips:mute') === 'true';
-		progress.checked = localStorage.getItem('paperclips:progress') !== 'false';
+		progress.checked = backgroundEnabled();
 		steady.checked = localStorage.getItem('paperclips:steady') === 'true';
 		root.classList.toggle('steady', steady.checked);
 	}

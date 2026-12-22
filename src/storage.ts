@@ -284,6 +284,7 @@ function capture() {
 	};
 
 	Object.assign(records.saveGame, tournamentSnapshot());
+	if (run.untimed) records.saveGame.untimed = true;
 	return records;
 }
 type Records = ReturnType<typeof capture>;
@@ -450,6 +451,7 @@ export function load(slot = '') {
 		saveStratsActive: loadStratsActive,
 	} = records;
 
+	run.untimed = loadGame.untimed === true;
 	for (const { stored, restore } of saveFields)
 		if (Object.hasOwn(loadGame, stored)) restore(loadGame[stored]);
 	// Older saves counted Harvester trust but omitted the allocation itself.

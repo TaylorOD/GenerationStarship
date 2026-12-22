@@ -415,6 +415,7 @@ export interface RunState {
 	milestoneFlag: number;
 	prestigeS: number;
 	prestigeU: number;
+	untimed: boolean;
 	previousSecond: number;
 	resetFlag: number;
 	autosaveTicks: number;

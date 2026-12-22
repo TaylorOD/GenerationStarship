@@ -85,7 +85,11 @@ export const browser: Platform = {
 export let restarting = false;
 let steady = false;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const background = document.querySelector<HTMLInputElement>(
+	'#backgroundProgress',
+);
 function sample() {
+	browser.backgroundProgress = background?.checked ?? false;
 	browser.inputs.swarmBalance = (elements.slider as HTMLInputElement).value;
 	browser.inputs.strategy = picker.value;
 	browser.inputs.investmentRisk = investmentRisk.value;

@@ -331,6 +331,29 @@ test('compare the original patch with the modules', async (t) => {
 				visibility(false);
 				return before;
 			};
+			const toggle = page.locator('#backgroundProgress');
+			assert.equal(await toggle.isChecked(), false);
+			// Trying the setting without any missed turns should leave a timed run intact.
+			await page.locator('#settingsButton').click();
+			await toggle.check();
+			await page.evaluate(() => window.advance(100));
+			const clock = page.locator('#readoutClock');
+			assert.equal(await clock.textContent(), '[Untimed]');
+			await toggle.uncheck();
+			await page.evaluate(() => window.advance(100));
+			assert.equal(await clock.textContent(), '[00:00:00]');
+			await page.locator('#doneSettings').click();
+			const initial = await page.evaluate(simulateAbsence, 5000);
+			assert.equal(
+				await page.evaluate(
+					async () => (await import('./src/state.js')).run.ticks,
+				),
+				initial,
+			);
+			await page.evaluate(async () => {
+				(await import('./src/state.js')).business.wire = 1000;
+				document.querySelector('#backgroundProgress').click();
+			});
 			const before = await page.evaluate(simulateAbsence, 10000);
 			await page.locator('#catchUp').waitFor({ state: 'detached' });
 			const totals = () =>
@@ -341,11 +364,25 @@ test('compare the original patch with the modules', async (t) => {
 			assert.deepEqual(await totals(), [before + 1000, 1001]);
 			await page.evaluate(() => {
 				window.advance(100);
-				localStorage.setItem('paperclips:progress', 'false');
+				document.querySelector('#backgroundProgress').click();
 			});
 			assert.deepEqual(await totals(), [before + 1010, 1001]);
 			const disabled = await page.evaluate(simulateAbsence, 5000);
 			assert.equal((await totals())[0], disabled);
+			assert.equal(
+				await page.evaluate(async () => {
+					const { exportGame, readGame } = await import('./src/transfer.js');
+					return readGame(exportGame(['Test'])).records.saveGame.untimed;
+				}),
+				true,
+			);
+			await page.reload();
+			await page.evaluate(() => window.advance(100));
+			assert.equal(await toggle.isChecked(), false);
+			assert.equal(
+				await page.locator('#readoutClock').textContent(),
+				'[Untimed]',
+			);
 			assert.deepEqual(errors, []);
 			await page.close();
 		},
@@ -358,6 +395,7 @@ test('compare the original patch with the modules', async (t) => {
 			await page.evaluate(async () => {
 				const { business } = await import('./src/state.js');
 				business.clips = 1;
+				document.querySelector('#backgroundProgress').click();
 				business.clipmakerLevel = 10;
 				window.advance(100);
 				Date.now = () => 15000;
