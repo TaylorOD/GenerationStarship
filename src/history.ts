@@ -104,7 +104,27 @@ export function mountHistory() {
 	applyMotion();
 	const motionLabel = document.createElement('label');
 	motionLabel.append(steady, 'Reduce motion');
-	panel.append(label, motionLabel, entries);
+	const jumps = document.createElement('div');
+	jumps.className = 'storyJumps';
+	jumps.hidden = true;
+	for (const [text, bottom] of [
+		['↑ Newest', false],
+		['↓ Oldest', true],
+	] as const) {
+		const button = document.createElement('button');
+		button.textContent = text;
+		button.onclick = () => {
+			panel.scrollTop = bottom ? panel.scrollHeight : 0;
+		};
+		jumps.append(button);
+	}
+	panel.append(label, motionLabel, entries, jumps);
+	const size = new ResizeObserver(() => {
+		jumps.hidden =
+			panel.scrollHeight - jumps.offsetHeight <= panel.clientHeight;
+	});
+	size.observe(panel);
+	size.observe(entries);
 	toggle.id = 'storyToggle';
 	toggle.setAttribute('aria-controls', panel.id);
 	function show(open: boolean) {
