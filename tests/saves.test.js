@@ -4,7 +4,7 @@ import { headless } from '../dist/src/headless.js';
 import { startGame } from '../dist/src/simulation.js';
 import { ManualClock, useClock, stopClock } from '../dist/src/scheduler.js';
 import { unlockStrategy } from '../dist/src/strategy.js';
-import { business, tournament } from '../dist/src/state.js';
+import { fleet, business, tournament } from '../dist/src/state.js';
 import { save, load } from '../dist/src/storage.js';
 test('upgrade old saves, recover a broken snapshot and preserve unreadable data', () => {
 	const data = new Map();
@@ -77,6 +77,40 @@ test('tournament picks follow the unlocked strategies in each slot', () => {
 			assert.equal(game.inputs.strategy, expected);
 			clock.advance(100);
 			assert.equal(tournament.pick, expected);
+		}
+	} finally {
+		stopClock();
+	}
+});
+
+test('restore Harvester production and recover the missing trust from old saves', () => {
+	const data = new Map();
+	useClock(new ManualClock());
+	try {
+		startGame(headless(data));
+		Object.assign(fleet, {
+			probeTrust: 20,
+			probeUsedTrust: 20,
+			probeSpeed: 17,
+			probeHarv: 3,
+		});
+		assert.ok(save());
+		fleet.probeHarv = 0;
+		load();
+		assert.equal(fleet.probeHarv, 3);
+		const old = JSON.parse(data.get('paperclips:v1:'));
+		delete old.records.saveGame.probeHarv;
+		for (const [used, expected] of [
+			[20, 3],
+			[17, 0],
+			[25, 0],
+		]) {
+			old.records.saveGame.probeUsedTrust = used;
+			data.set('paperclips:v1:', JSON.stringify(old));
+			fleet.probeHarv = 9;
+			load();
+			assert.equal(fleet.probeHarv, expected);
+			assert.equal(fleet.probeUsedTrust, 17 + expected);
 		}
 	} finally {
 		stopClock();

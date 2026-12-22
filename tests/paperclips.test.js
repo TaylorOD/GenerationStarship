@@ -251,6 +251,10 @@ test('compare the original patch with the modules', async (t) => {
 				game.pick = '1';
 				expected.save.saveGame = JSON.stringify(game);
 			}
+			// Original saves omitted Harvester Drone Production.
+			const saved = JSON.parse(expected.save.saveGame);
+			saved.probeHarv = 0;
+			expected.save.saveGame = JSON.stringify(saved);
 			assert.deepEqual(actual, expected);
 			for (const game of [original, current, upstream])
 				assert.deepEqual(game.errors, []);
@@ -611,10 +615,12 @@ test('compare the original patch with the modules', async (t) => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),
 			b = await openGame(browser, false, viewport);
-		assert.deepEqual(
-			(await sample(b, 'opening')).save,
-			(await sample(a, 'opening')).save,
-		);
+		const originalSave = (await sample(a, 'opening')).save;
+		originalSave.saveGame = JSON.stringify({
+			...JSON.parse(originalSave.saveGame),
+			probeHarv: 0,
+		});
+		assert.deepEqual((await sample(b, 'opening')).save, originalSave);
 		const after = await b.page.screenshot({ animations: 'disabled' });
 		if (process.env.SHOTS)
 			writeFileSync(process.env.SHOTS + '/phone.png', after);

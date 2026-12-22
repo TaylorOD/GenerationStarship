@@ -18,6 +18,7 @@ import { formatWithCommas } from './currency.js';
 import { refresh } from './refresh.js';
 import { restoreInvestmentRisk } from './investments.js';
 import { restoreMessages } from './messages.js';
+import { countProbeTrust } from './probes.js';
 import { reset } from './reset.js';
 
 // Preserve the original field names and exclude transient UI and timer references.
@@ -265,6 +266,7 @@ const saveFields = [
 	field(fleet, 'probeTrustCost'),
 	field(fleet, 'probeLaunchLevel'),
 	field(fleet, 'probeCost'),
+	field(fleet, 'probeHarv'),
 ] as const;
 function capture() {
 	const records = {
@@ -431,6 +433,19 @@ export function load(slot = '') {
 
 	for (const { stored, restore } of saveFields)
 		if (Object.hasOwn(loadGame, stored)) restore(loadGame[stored]);
+	// Older saves counted Harvester trust but omitted the allocation itself.
+	if (!Object.hasOwn(loadGame, 'probeHarv')) {
+		fleet.probeHarv = 0;
+		countProbeTrust();
+		const used = Number(loadGame.probeUsedTrust);
+		if (
+			Number.isSafeInteger(used) &&
+			used > fleet.probeUsedTrust &&
+			used <= fleet.probeTrust
+		)
+			fleet.probeHarv = used - fleet.probeUsedTrust;
+	}
+	countProbeTrust();
 	restoreInvestmentRisk(loadGame.riskiness);
 	for (const project of research.activeProjects) project.element?.remove();
 	research.activeProjects.length = 0;
