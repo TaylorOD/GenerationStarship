@@ -45,6 +45,7 @@ export function navigation() {
 			if (locked && id === area.dataset.view) fallback = true;
 		}
 		if (fallback) select('leftColumn');
+		updateBadge();
 	}
 	const observer = new MutationObserver(update);
 	for (const [label, id, path] of pages) {
@@ -61,6 +62,24 @@ export function navigation() {
 		for (const node of id === 'rightColumn' ? section.children : [section])
 			observer.observe(node, { attributes: true, attributeFilter: ['style'] });
 	}
+	const projects = bar.querySelector<HTMLButtonElement>(
+		'[aria-controls="projectsDiv"]',
+	)!;
+	const list = document.getElementById('projectListTop')!;
+	function updateBadge() {
+		const ready =
+			!projects.disabled && !!list.querySelector('.projectButton:enabled');
+		projects.classList.toggle('affordable', ready);
+		if (ready)
+			projects.setAttribute('aria-description', 'Project available to buy');
+		else projects.removeAttribute('aria-description');
+	}
+	new MutationObserver(updateBadge).observe(list, {
+		childList: true,
+		subtree: true,
+		attributes: true,
+		attributeFilter: ['disabled'],
+	});
 	function syncBar() {
 		if (document.documentElement.dataset.theme === 'mobile') {
 			area.before(skip);

@@ -303,6 +303,21 @@
 		overflow-wrap: anywhere;
 		outline-offset: -4px;
 	}
+	& .mobileNav button.affordable {
+		position: relative;
+	}
+	& .mobileNav button.affordable::after {
+		content: '';
+		position: absolute;
+		top: 4px;
+		left: calc(50% + 8px);
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--accent);
+		box-shadow: 0 0 0 2px #152127;
+		pointer-events: none;
+	}
 	& .mobileNav button:disabled {
 		color: #a6b6bb;
 		background: transparent;
