@@ -102,6 +102,13 @@ export async function captureStages(page, theme, engine) {
 			Math.abs(business.width - manufacturing.width) > 1
 		)
 			throw Error('Business and Manufacturing should align');
+		const make = await page.locator('#btnMakePaperclip').boundingBox();
+		if (
+			!make ||
+			Math.abs(make.x - business.x) > 1 ||
+			Math.abs(make.x + make.width - manufacturing.x - manufacturing.width) > 1
+		)
+			throw Error('Make Paperclip should span both columns');
 	}
 	await shot('research');
 	if (theme !== 'mobile') return;

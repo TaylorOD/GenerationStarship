@@ -794,10 +794,6 @@
 		& #probeDesignDiv {
 			grid-row: span 3;
 		}
-		& #page > #btnMakePaperclip {
-			align-self: center;
-			max-width: 30rem;
-		}
 	}
 	@media (max-height: 540px) {
 		& #consoleDiv {
