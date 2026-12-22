@@ -26,6 +26,17 @@
 	& * {
 		box-sizing: border-box;
 	}
+	/* Keep repeated taps on a control or its nearby counter from selecting text. */
+	@media (any-pointer: coarse) {
+		& :is(button, .mobileNav, #containerColumns, #topDiv, .start) {
+			-webkit-user-select: none;
+			user-select: none;
+		}
+		& :is(input, textarea, [contenteditable='true']) {
+			-webkit-user-select: text;
+			user-select: text;
+		}
+	}
 	& #page {
 		height: 100vh;
 		height: 100dvh;
