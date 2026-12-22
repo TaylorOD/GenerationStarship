@@ -8,9 +8,9 @@ I wanted to make the code easier to read and the game easier to play on my phone
 
 ## Playing on your phone
 
-Pick **Mobile** on the title screen, choose a text size and tap **Make Paperclips** or the box.
+Tap **Make Paperclips** or the box. Open the settings gear on the title screen or during play to change the theme, Mobile text size, music or motion.
 
-The message board stays at the top. Swipe down on the messages to read earlier ones. Tap the text or **Log** to see the full message history, mute the music or reduce motion. Home, Lab, Projects and Systems stay in the same spot as you unlock them.
+The message board stays at the top. Swipe down on the messages to read earlier ones. Tap the text or **Log** to see the full message history. Home, Lab, Projects and Systems stay in the same spot as you unlock them.
 
 If you prefer the dark layout from RandomDude4’s patch, pick **Classic**. You can also choose **Paper** or **High contrast**.
 
