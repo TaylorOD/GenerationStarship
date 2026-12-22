@@ -354,9 +354,7 @@ test('compare the original patch with the modules', async (t) => {
 		'suspended save catches up after a fresh page load',
 		async () => {
 			const { page, errors } = await openGame(browser, false);
-			await page.addInitScript(() => {
-				Date.now = () => 20000;
-			});
+
 			await page.evaluate(async () => {
 				const { business } = await import('./src/state.js');
 				business.clips = 1;

@@ -113,11 +113,11 @@ export function mountProgress(clock: AwayClock) {
 			browser.replaying = false;
 			return clock.resume();
 		}
+		if (remaining < 1000) return finish();
 		clock.pause();
 		browser.replaying = true;
 		total = remaining;
 		checkpoint = performance.now() + 5000;
-		if (remaining < 1000) return finish();
 		replay();
 	}
 
