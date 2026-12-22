@@ -38,6 +38,7 @@
 		}
 	}
 	& #page {
+		--card-inset: 1rem;
 		height: 100vh;
 		height: 100dvh;
 		max-width: 48rem;
@@ -342,7 +343,7 @@
 		min-height: 0;
 		overflow: auto;
 		white-space: normal;
-		padding: 0 1rem 1rem;
+		padding: 0 var(--card-inset) 1rem;
 		scroll-padding: 8px;
 	}
 	& :is(#leftColumn, #middleColumn, #rightColumn) {
@@ -520,8 +521,8 @@
 		touch-action: manipulation;
 	}
 	& #page > #btnMakePaperclip {
-		width: calc(100% - 2rem);
-		margin: 0.35rem 1rem 0.65rem;
+		width: calc(100% - 2 * var(--card-inset));
+		margin: 0.35rem var(--card-inset) 0.65rem;
 		order: 2;
 		border: none;
 	}
@@ -794,10 +795,6 @@
 		& #probeDesignDiv {
 			grid-row: span 3;
 		}
-		& #page > #btnMakePaperclip {
-			align-self: center;
-			max-width: 30rem;
-		}
 	}
 	@media (max-height: 540px) {
 		& #consoleDiv {
@@ -829,8 +826,8 @@
 		}
 	}
 	@media (max-width: 360px) {
-		& #containerColumns {
-			padding-inline: 0.5rem;
+		& #page {
+			--card-inset: 0.5rem;
 		}
 		& #containerColumns > div > div {
 			padding: 0.65rem;
@@ -971,8 +968,8 @@
 		& #storyToggle {
 			font-size: min(0.9rem, 5vw);
 		}
-		& #containerColumns {
-			padding-inline: 8px;
+		& #page {
+			--card-inset: 8px;
 		}
 		& #containerColumns > div > div {
 			padding: 10px;
@@ -1112,10 +1109,6 @@
 		min-width: 0;
 		padding-block: 0;
 		max-height: 16dvh;
-	}
-	:root[data-theme='mobile'] #page #btnMakePaperclip {
-		width: calc(100% - 16px);
-		margin-inline: 8px;
 	}
 	:root[data-theme='mobile'] #consoleDiv {
 		min-height: 84px;
