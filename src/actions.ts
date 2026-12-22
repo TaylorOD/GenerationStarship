@@ -29,11 +29,17 @@ import { addProc, addMem } from './computing.js';
 import {
 	increaseProbeTrust,
 	increaseMaxTrust,
-	adjustProbe,
+	adjustProbe as changeProbe,
+	countProbeTrust,
 	makeProbe,
 } from './probes.js';
 import { resetButtonClock } from './reset.js';
 
+function adjustProbe(...args: Parameters<typeof changeProbe>) {
+	changeProbe(...args);
+	countProbeTrust();
+	save();
+}
 const actions: Record<string, () => void> = {
 	resetButtonClock,
 	clipClick1: () => clipClick(1),

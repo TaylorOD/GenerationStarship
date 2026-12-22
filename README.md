@@ -18,7 +18,7 @@ If you prefer the dark layout from RandomDude4’s patch, pick **Classic**. You 
 
 The console keeps your messages when you refresh or reopen the game. Starting a new universe clears the Log.
 
-The game saves in your browser every five seconds and whenever you change your tournament strategy or investment risk. Use the same site and browser profile to keep playing. A local copy has its own saves.
+The game saves in your browser every five seconds and whenever you change your probe design, tournament strategy or investment risk. Use the same site and browser profile to keep playing. A local copy has its own saves.
 
 Select the clock to open the reset options. With a keyboard, tab to the clock and press Enter.
 
