@@ -184,14 +184,14 @@ for (const engine of [chromium, firefox, webkit]) {
 					await page.locator('#readout2').textContent(),
 					'Previous message',
 				);
-				// Start the screenshot scenario with the original five clip fixture.
-				await page.evaluate((fixture) => {
-					window.dispatchEvent(new Event('pagehide'));
-					localStorage.clear();
-					Object.assign(localStorage, fixture);
-				}, fiveClips);
-				await page.reload();
 			}
+			// Start the screenshot scenario with the original five clip fixture.
+			await page.evaluate((fixture) => {
+				window.dispatchEvent(new Event('pagehide'));
+				localStorage.clear();
+				Object.assign(localStorage, fixture);
+			}, fiveClips);
+			await page.reload();
 			await captureStages(page, theme, engine.name());
 			// Leaving now saves the sample stage. Start fresh for log and investment tests.
 			await Promise.all([
