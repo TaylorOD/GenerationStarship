@@ -5,6 +5,7 @@ import { resetPrestige } from './prestige.js';
 
 export function reset() {
 	host.story?.reset();
+	host.storage.removeItem('paperclips:beforeImport');
 	for (const key of ['v1', 'backup', 'slot'])
 		host.storage.removeItem('paperclips:' + key + ':');
 	saves.removeItem('saveGame');

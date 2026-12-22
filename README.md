@@ -16,6 +16,8 @@ If you prefer the dark layout from RandomDude4’s patch, pick **Classic**. You 
 
 ## Saves and resets
 
+Open Settings during play and choose **Export save** to download your current game and full Log as a JSON file. On the other device, open the game, choose **Import save** and check the preview before replacing progress. The previous game stays available under **Download previous save** until the next import or reset. Keep a copy somewhere safe. Theme, text size, music and motion stay on the device.
+
 The console keeps your messages when you refresh or reopen the game. Starting a new universe clears the Log.
 
 The game saves in your browser every five seconds and whenever you change your probe design, tournament strategy or investment risk. Use the same site and browser profile to keep playing. A local copy has its own saves.

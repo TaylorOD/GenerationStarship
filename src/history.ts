@@ -6,6 +6,9 @@ let following = true;
 const archive = document.createElement('div');
 const welcome = 'Welcome to Universal Paperclips';
 let history: string[] = [welcome];
+export function currentMessages(): readonly string[] {
+	return history;
+}
 const storyKey = (slot: string) => 'paperclips:messages:' + slot;
 let dirty = false;
 let activeSlotChanged = false;

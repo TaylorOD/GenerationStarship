@@ -633,6 +633,42 @@ test('compare the original patch with the modules', async (t) => {
 			await page.close();
 		},
 	);
+	await t.test(
+		'transfer preview can be canceled before replacing the save',
+		async () => {
+			const { page } = await openGame(browser, false);
+			try {
+				await page.locator('#btnMakePaperclip').click();
+				await page.evaluate(() => window.advance(100));
+				const gear = page.locator('#settingsButton');
+				const button = (name) =>
+					page.getByRole('button', { name, exact: true });
+				await gear.click();
+				const download = page.waitForEvent('download');
+				await button('Export save').click();
+				const path = await (await download).path();
+				await button('Done').click();
+				await page.locator('#btnMakePaperclip').click();
+				await page.evaluate(() => window.advance(100));
+				await gear.click();
+				const file = page.locator('#saveTransfer input');
+				await file.setInputFiles(path);
+				await button('Cancel').click();
+				assert.equal(await page.locator('#clips').textContent(), '2');
+				await file.setInputFiles(path);
+				await Promise.all([
+					page.waitForEvent('load'),
+					button('Replace current game').click(),
+				]);
+				await page.evaluate(() => window.advance(100));
+				assert.equal(await page.locator('#clips').textContent(), '1');
+				await gear.click();
+				assert.ok(await button('Download previous save').isVisible());
+			} finally {
+				await page.close();
+			}
+		},
+	);
 	await t.test('phone layout', async () => {
 		const viewport = { width: 390, height: 844 };
 		const a = await openGame(browser, true, viewport),
