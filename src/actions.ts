@@ -1,5 +1,5 @@
 import { calculate } from './presentation.js';
-import { tournament as strategyState } from './state.js';
+import { industry, tournament as strategyState } from './state.js';
 import { control } from './components.js';
 import { revealGrid, revealResults } from './tournaments.js';
 import { toggleWireBuyer, buyWire } from './wire.js';
@@ -112,6 +112,12 @@ const actions: Record<string, () => void> = {
 };
 
 export function initActions() {
+	document.getElementById('slider')!.addEventListener('change', () =>
+		calculate(() => {
+			industry.swarmSliderPosition = host.inputs.swarmBalance;
+			save();
+		}),
+	);
 	document.getElementById('stratPicker')!.addEventListener('change', () =>
 		calculate(() => {
 			strategyState.pick = host.inputs.strategy;
