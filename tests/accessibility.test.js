@@ -85,6 +85,18 @@ test('accessible names and contrast across the mobile game', async (t) => {
 		'storyToggle',
 	);
 	await page.locator('.skipNav').focus();
+	// A delayed dialog close event must not steal focus from the next control.
+	await page.evaluate(
+		() =>
+			new Promise((resolve) =>
+				requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+			),
+	);
+	assert.ok(
+		await page
+			.locator('.skipNav')
+			.evaluate((el) => el === document.activeElement),
+	);
 	await page.keyboard.press('Enter');
 	assert.equal(
 		await page.evaluate(() => document.activeElement.textContent),

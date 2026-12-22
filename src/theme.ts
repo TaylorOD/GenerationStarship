@@ -19,7 +19,6 @@ gear.innerHTML = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" st
 document.body.append(gear, dialog);
 gear.onclick = () => dialog.showModal();
 dialog.querySelector('button')!.onclick = () => dialog.close();
-dialog.addEventListener('close', () => gear.focus({ preventScroll: true }));
 const key = 'paperclips:theme';
 const sizeKey = 'paperclips:textSize';
 const picker = dialog.querySelector<HTMLSelectElement>('#theme')!;
