@@ -38,7 +38,7 @@ test('accessible names and contrast across the mobile game', async (t) => {
 	await page.addScriptTag({ path: axe });
 	await scan('title');
 	await page.locator('a img').click();
-	await page.waitForURL('**/index2.html');
+	await page.waitForURL('**/play.html');
 	await page.addScriptTag({ path: axe });
 	await scan('opening');
 	const purchase = page.locator('#btnBuyWire');

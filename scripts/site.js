@@ -2,6 +2,7 @@ import { cpSync } from 'node:fs';
 for (const file of [
 	'index.html',
 	'index2.html',
+	'play.html',
 	'game.html',
 	'mobile-title.png',
 	'test.mp3',
