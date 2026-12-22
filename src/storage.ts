@@ -376,11 +376,16 @@ function migrate(slot: string) {
 	) as Records;
 	return valid(records) ? records : undefined;
 }
-export function save(slot = '') {
+let lastPrimary: string | null = null;
+export let awaySince: number | undefined;
+export function currentSave() {
+	return host.storage.getItem(primary('')) === lastPrimary;
+}
+export function save(slot = '', away?: number) {
 	if (blocked.has(slot)) return false;
 	try {
 		const records = capture();
-		const raw = JSON.stringify({ version: 1, records });
+		const raw = JSON.stringify({ version: 1, records, away });
 		if (!decode(raw)) return false;
 		const previous = host.storage.getItem(primary(slot));
 		if (previous === raw) {
@@ -397,6 +402,7 @@ export function save(slot = '') {
 		} else if (decode(previous)) host.storage.setItem(backup(slot), previous);
 		host.storage.setItem('paperclips:slot:' + slot, slotPrefix(slot));
 		host.storage.setItem(primary(slot), raw);
+		if (!slot) lastPrimary = raw;
 		// Keep the old patch readable even after upgrading.
 		for (const [key, value] of Object.entries(records))
 			saves.setItem(key + slot, JSON.stringify(value));
@@ -411,13 +417,22 @@ export function load(slot = '') {
 	let records: Records | undefined;
 	const raw = host.storage.getItem(primary(slot)),
 		prior = host.storage.getItem(backup(slot));
+	if (!slot) {
+		lastPrimary = raw;
+		awaySince = undefined;
+	}
 	if (!raw && !prior && !saves.getItem('saveGame' + slot)) {
 		blocked.delete(slot);
 		if (!slot) restoreMessages(slot);
 		return;
 	}
 	try {
-		records = decode(raw) ?? decode(prior) ?? migrate(slot);
+		records = decode(raw);
+		if (!slot && records && raw) {
+			const { away } = JSON.parse(raw);
+			if (Number.isSafeInteger(away) && away > 0) awaySince = away;
+		}
+		records ??= decode(prior) ?? migrate(slot);
 	} catch {
 		records = undefined;
 	}

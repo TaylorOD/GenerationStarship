@@ -304,6 +304,76 @@ test('compare the original patch with the modules', async (t) => {
 			assert.ok(result);
 		},
 	);
+	await t.test(
+		'missed production runs once and respects the background setting',
+		async () => {
+			const { page, errors } = await openGame(browser, false);
+			const simulateAbsence = async (ms) => {
+				const { business, run } = await import('./src/state.js');
+				business.clips = 1;
+				business.clipmakerLevel = 100;
+				window.advance(100);
+				const before = run.ticks;
+				const start = Date.now();
+				Date.now = () => start;
+				const visibility = (hidden) => {
+					Object.defineProperty(document, 'hidden', {
+						value: hidden,
+						configurable: true,
+					});
+					document.dispatchEvent(new Event('visibilitychange'));
+				};
+				visibility(true);
+				window.advance(ms);
+				if (run.ticks !== before) throw Error('hidden timers');
+				Date.now = () => start + ms;
+				visibility(false);
+				visibility(false);
+				return before;
+			};
+			const before = await page.evaluate(simulateAbsence, 10000);
+			await page.locator('#catchUp').waitFor({ state: 'detached' });
+			const totals = () =>
+				page.evaluate(async () => {
+					const { business, run } = await import('./src/state.js');
+					return [run.ticks, business.clips];
+				});
+			assert.deepEqual(await totals(), [before + 1000, 1001]);
+			await page.evaluate(() => {
+				window.advance(100);
+				localStorage.setItem('paperclips:progress', 'false');
+			});
+			assert.deepEqual(await totals(), [before + 1010, 1001]);
+			const disabled = await page.evaluate(simulateAbsence, 5000);
+			assert.equal((await totals())[0], disabled);
+			assert.deepEqual(errors, []);
+			await page.close();
+		},
+	);
+	await t.test(
+		'suspended save catches up after a fresh page load',
+		async () => {
+			const { page, errors } = await openGame(browser, false);
+
+			await page.evaluate(async () => {
+				const { business } = await import('./src/state.js');
+				business.clips = 1;
+				business.clipmakerLevel = 10;
+				window.advance(100);
+				Date.now = () => 15000;
+				window.dispatchEvent(new Event('pagehide'));
+			});
+			await page.reload();
+			await page.locator('#catchUp').waitFor({ state: 'detached' });
+			const ticks = () =>
+				page.evaluate(async () => (await import('./src/state.js')).run.ticks);
+			assert.equal(await ticks(), 510);
+			await page.reload();
+			assert.equal(await ticks(), 510);
+			assert.deepEqual(errors, []);
+			await page.close();
+		},
+	);
 	await t.test('repeated output only changes the DOM once', async () => {
 		const changes = await current.page.evaluate(async () => {
 			const { bindOutput } = await import('./src/render.js');

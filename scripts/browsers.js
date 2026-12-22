@@ -98,6 +98,7 @@ for (const engine of [chromium, firefox, webkit]) {
 			assert.ok(elapsed < 2500, label + ' exceeded the 2500 ms budget');
 			const save = await page.evaluate(() => JSON.parse(localStorage.saveGame));
 			assert.equal(save.clips, 5);
+			const fiveClips = await page.evaluate(() => ({ ...localStorage }));
 			expected ??= save;
 			assert.deepEqual(save, expected, label + ' changed the saved game');
 			await page.reload();
@@ -183,15 +184,21 @@ for (const engine of [chromium, firefox, webkit]) {
 					await page.locator('#readout2').textContent(),
 					'Previous message',
 				);
-				// Start the screenshot scenario with the original five clip fixture.
-				await page.evaluate(() =>
-					localStorage.removeItem('paperclips:messages:'),
-				);
-				await page.reload();
 			}
+			// Start the screenshot scenario with the original five clip fixture.
+			await page.evaluate((fixture) => {
+				window.dispatchEvent(new Event('pagehide'));
+				localStorage.clear();
+				Object.assign(localStorage, fixture);
+			}, fiveClips);
+			await page.reload();
 			await captureStages(page, theme, engine.name());
+			// Leaving now saves the sample stage. Start fresh for log and investment tests.
+			await Promise.all([
+				page.waitForEvent('load'),
+				page.evaluate(async () => (await import('./src/reset.js')).reset()),
+			]);
 			if (theme === 'mobile' && engine === chromium) {
-				await page.reload();
 				await page.evaluate(() => window.advance(1000));
 				await checkStoryScroll(page);
 			}

@@ -1,6 +1,8 @@
 export function testClock() {
 	let seed = 1;
 	Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+	// A slow browser reload must not count as simulated time away.
+	Date.now = () => 20000;
 	let now = 0;
 	const jobs = new Map();
 	let nextId = 0;

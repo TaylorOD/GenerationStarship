@@ -39,6 +39,7 @@ body:has(.frame) .frame {
 	outline: 3px solid var(--focus, #50bcff);
 	outline-offset: -3px;
 }
+#catchUp,
 #preferences {
 	box-sizing: border-box;
 	width: min(24rem, 94vw);
@@ -57,15 +58,29 @@ body:has(.frame) .frame {
 		sans-serif;
 	text-align: left;
 }
+#catchUp::backdrop,
 #preferences::backdrop {
 	background: rgb(0 6 10 / 0.73);
 }
+#catchUp h2,
 #preferences h2 {
 	font:
 		700 1.16em/1.3 system-ui,
 		sans-serif;
 	margin: 0;
 	color: inherit;
+}
+#catchUp {
+	padding: 1.3rem;
+}
+#catchUp progress {
+	display: block;
+	width: 100%;
+	accent-color: var(--accent, #92efd0);
+	margin: 1rem 0;
+}
+#catchUp button {
+	width: 100%;
 }
 #preferences label,
 #preferences .settingsHead {
@@ -84,6 +99,7 @@ body:has(.frame) .frame {
 	background: inherit;
 	z-index: 1;
 }
+#catchUp :is(select, button),
 #preferences :is(select, button) {
 	font: inherit;
 	min-height: 44px;

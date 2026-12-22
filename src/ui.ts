@@ -24,6 +24,7 @@ export function playerInputs() {
 	return { swarmBalance: '0', investmentRisk: 'low', strategy: '10' };
 }
 export interface Platform {
+	replaying?: boolean;
 	inputs: ReturnType<typeof playerInputs>;
 	setSwarmBalance?: (value: string) => void;
 	setInvestmentRisk?: (value: string) => void;

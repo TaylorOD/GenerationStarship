@@ -57,7 +57,10 @@ export const browser: Platform = {
 		present(() => picker.add(new Option(name, String(index))));
 	},
 	ask: (message) => confirm(message),
-	restart: () => location.reload(),
+	restart: () => {
+		restarting = true;
+		location.reload();
+	},
 	loadMusic(ready) {
 		present(() => {
 			music.src = 'test.mp3';
@@ -79,6 +82,7 @@ export const browser: Platform = {
 		return (frame) => present(() => paintBattle(canvas, frame));
 	},
 };
+export let restarting = false;
 let steady = false;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 function sample() {

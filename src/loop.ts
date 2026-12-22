@@ -1,3 +1,4 @@
+import { host } from './ui.js';
 import { advanceAutoTournament } from './tournaments.js';
 import { countProbeTrust } from './probes.js';
 import { checkForBattles } from './battles.js';
@@ -234,7 +235,7 @@ function slowTick() {
 	// Auto-Save (every 5 seconds)
 	run.autosaveTicks++;
 	if (run.autosaveTicks >= 50) {
-		save();
+		if (!host.replaying) save();
 		run.autosaveTicks = 0;
 	}
 }

@@ -8,7 +8,8 @@ dialog.innerHTML = `
     <label>Theme<select aria-label="Theme" id="theme"><option value="mobile">Mobile</option><option value="classic">Classic</option><option value="paper">Paper</option><option value="contrast">High contrast</option></select></label>
     <label class="mobileSize">Text size<select aria-label="Text size" id="size"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
     <label>Mute music<input type="checkbox" id="muteMusic"></label>
-    <label>Reduce motion<input type="checkbox" id="reduceMotion"></label>`;
+    <label>Reduce motion<input type="checkbox" id="reduceMotion"></label>
+    <label>Background progress<input type="checkbox" id="backgroundProgress"></label>`;
 const gear = document.createElement('button');
 gear.id = 'settingsButton';
 gear.type = 'button';
@@ -25,6 +26,7 @@ const picker = dialog.querySelector<HTMLSelectElement>('#theme')!;
 const size = dialog.querySelector<HTMLSelectElement>('#size')!;
 const mute = dialog.querySelector<HTMLInputElement>('#muteMusic')!;
 const steady = dialog.querySelector<HTMLInputElement>('#reduceMotion')!;
+const progress = dialog.querySelector<HTMLInputElement>('#backgroundProgress')!;
 function applyTheme() {
 	const saved = localStorage.getItem(key);
 	const theme =
@@ -39,6 +41,7 @@ function applyTheme() {
 	else delete root.dataset.size;
 	mute.checked = soundtrack.muted =
 		localStorage.getItem('paperclips:mute') === 'true';
+	progress.checked = localStorage.getItem('paperclips:progress') !== 'false';
 	steady.checked = localStorage.getItem('paperclips:steady') === 'true';
 	root.classList.toggle('steady', steady.checked);
 }
@@ -47,7 +50,13 @@ window.addEventListener('pageshow', applyTheme);
 window.addEventListener('storage', (event) => {
 	if (
 		!event.key ||
-		[key, sizeKey, 'paperclips:mute', 'paperclips:steady'].includes(event.key)
+		[
+			key,
+			sizeKey,
+			'paperclips:progress',
+			'paperclips:mute',
+			'paperclips:steady',
+		].includes(event.key)
 	)
 		applyTheme();
 });
@@ -55,6 +64,7 @@ for (const [input, name] of [
 	[picker, key],
 	[size, sizeKey],
 	[mute, 'paperclips:mute'],
+	[progress, 'paperclips:progress'],
 	[steady, 'paperclips:steady'],
 ] as const) {
 	input.onchange = () => {
