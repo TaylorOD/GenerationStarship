@@ -27,12 +27,17 @@ body:has(.frame) .frame {
 	box-sizing: border-box;
 }
 #consoleDiv #settingsButton {
-	position: static;
-	vertical-align: top;
+	position: absolute;
+	top: 0;
+	right: 3px;
 	border: none;
 	background: transparent;
 	color: var(--accent);
 	outline-offset: -4px;
+}
+#consoleDiv #settingsButton svg {
+	width: 16px;
+	height: 16px;
 }
 #settingsButton:focus-visible,
 #preferences :focus-visible {
