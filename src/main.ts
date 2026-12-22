@@ -13,3 +13,6 @@ mountHistory();
 
 import { connectAnnouncements } from './announcements.js';
 connectAnnouncements();
+
+import { mountTransfer } from './save-controls.js';
+mountTransfer();
