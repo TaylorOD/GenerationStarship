@@ -333,6 +333,16 @@ test('compare the original patch with the modules', async (t) => {
 			};
 			const toggle = page.locator('#backgroundProgress');
 			assert.equal(await toggle.isChecked(), false);
+			// Trying the setting without any missed turns should leave a timed run intact.
+			await page.locator('#settingsButton').click();
+			await toggle.check();
+			await page.evaluate(() => window.advance(100));
+			const clock = page.locator('#readoutClock');
+			assert.equal(await clock.textContent(), '[Untimed]');
+			await toggle.uncheck();
+			await page.evaluate(() => window.advance(100));
+			assert.equal(await clock.textContent(), '[00:00:00]');
+			await page.locator('#doneSettings').click();
 			const initial = await page.evaluate(simulateAbsence, 5000);
 			assert.equal(
 				await page.evaluate(
@@ -359,6 +369,13 @@ test('compare the original patch with the modules', async (t) => {
 			assert.deepEqual(await totals(), [before + 1010, 1001]);
 			const disabled = await page.evaluate(simulateAbsence, 5000);
 			assert.equal((await totals())[0], disabled);
+			assert.equal(
+				await page.evaluate(async () => {
+					const { exportGame, readGame } = await import('./src/transfer.js');
+					return readGame(exportGame(['Test'])).records.saveGame.untimed;
+				}),
+				true,
+			);
 			await page.reload();
 			await page.evaluate(() => window.advance(100));
 			assert.equal(await toggle.isChecked(), false);
