@@ -61,8 +61,15 @@ export async function compare(page, name, actual) {
 export function verifyScreenshots() {
 	if (failures.length) throw Error(failures.join('\n'));
 }
+export async function checkReadouts(page, label) {
+	const invalid = (await page.locator('body').innerText()).match(
+		/null|undefined|NaN|Infinity|\[object Object\]|\uFFFD/,
+	);
+	if (invalid) throw Error(label + ' displayed ' + invalid[0]);
+}
 export async function captureStages(page, theme, engine) {
 	const shot = async (name) => {
+		await checkReadouts(page, engine + ' ' + theme + ' ' + name);
 		await page.mouse.move(0, 0);
 		await page.evaluate(() => document.fonts.ready.then(() => true));
 		await compare(
