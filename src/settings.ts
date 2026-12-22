@@ -1,3 +1,4 @@
+import { clearCurrentGame } from './save-keys.js';
 import { soundtrack } from './soundtrack.js';
 // A cached page may already have mounted Settings before the game loads.
 export const gear =
@@ -19,6 +20,25 @@ function mountSettings() {
     <label>Reduce motion<input type="checkbox" id="reduceMotion"></label>
     <label>Background progress<input type="checkbox" id="backgroundProgress" aria-describedby="timingNote"></label>
 <small id="timingNote">Disables the speedrun timer. Once the game catches up, this run stays untimed.</small>`;
+	const resetButton = document.createElement('button');
+	resetButton.type = 'button';
+	resetButton.id = 'resetGame';
+	resetButton.textContent = 'Reset game';
+	resetButton.onclick = () => {
+		if (
+			!confirm(
+				'Reset this game? This clears the current game, its Log and any previous import backup. Your prestige and settings will stay. This cannot be undone.',
+			)
+		)
+			return;
+		if (document.getElementById('page')) {
+			import('./reset.js').then(({ reset }) => reset());
+		} else {
+			clearCurrentGame(localStorage);
+			location.reload();
+		}
+	};
+	dialog.append(resetButton);
 	const gear = document.createElement('button');
 	gear.id = 'settingsButton';
 	gear.type = 'button';

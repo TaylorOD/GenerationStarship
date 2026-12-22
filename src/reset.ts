@@ -1,18 +1,11 @@
 import { host } from './ui.js';
-import { saves } from './save-keys.js';
+import { saves, clearCurrentGame, slotPrefix } from './save-keys.js';
 import { run } from './state.js';
 import { resetPrestige } from './prestige.js';
 
 export function reset() {
 	host.story?.reset();
-	host.storage.removeItem('paperclips:beforeImport');
-	for (const key of ['v1', 'backup', 'slot'])
-		host.storage.removeItem('paperclips:' + key + ':');
-	saves.removeItem('saveGame');
-	saves.removeItem('saveProjectsUses');
-	saves.removeItem('saveProjectsFlags');
-	saves.removeItem('saveProjectsActive');
-	saves.removeItem('saveStratsActive');
+	clearCurrentGame(host.storage, slotPrefix(''));
 	host.restart();
 }
 

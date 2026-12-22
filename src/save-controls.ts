@@ -89,6 +89,6 @@ export function mountTransfer() {
 	const old = previousSave();
 	if (old)
 		section.append(control('Download previous save', () => download(old)));
-	dialog.append(section);
+	dialog.insertBefore(section, dialog.querySelector('#resetGame'));
 	dialog.addEventListener('close', clear);
 }
